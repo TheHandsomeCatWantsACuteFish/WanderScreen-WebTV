@@ -1,5 +1,7 @@
-export interface Channel { id: string; name: string; group: string; urls: string[]; code?: string; art?: number; country?:string; groups?:string[]; website?:string }
+import {religious} from './scope'
+export interface Channel { id: string; name: string; group: string; urls: string[]; code?: string; art?: number; country?:string; groups?:string[]; website?:string; pages?:string[]; provider?:string }
 export interface Source {
+  partial?:boolean
   id: string; name: string; url: string; channels: Channel[]; updated: number
   attempted?: number; error?: string; failures?: number; disabled?: boolean; via?:string
 }
@@ -20,6 +22,7 @@ export function parse(text:string, base='', title='直播频道',limit=12000): C
     return webUrl(base) ? [{id:'direct', name:title, group:'直播', urls:[base]}] : []
   }
   const result = new Map<string,Channel>()
+  const excluded = new Set<string>()
   let info: {name:string, id:string, group:string, country?:string}|undefined
   let category = '其他'
   function add(name:string, group:string, id:string, raw:string, country?:string) {
@@ -28,6 +31,8 @@ export function parse(text:string, base='', title='直播频道',limit=12000): C
     name=name.trim().slice(0,100)
     group=group.trim().slice(0,200)||'其他'
     const key = id.trim().slice(0,160) || [group,name].join('|')
+    if(religious({id:key,group})){excluded.add(key);result.delete(key);return}
+    if(excluded.has(key))return
     const channel:Channel = result.get(key) || {id:key,name,group,urls:[]}
     if(country)channel.country=country.trim().slice(0,64)
     if(!channel.urls.includes(url) && channel.urls.length<12) channel.urls.push(url)
@@ -71,6 +76,7 @@ export function due(s:Source, hours:number, now=Date.now()){
 }
 
 export function accept(s:Source, channels:Channel[], now=Date.now()):Source{
+  channels=channels.filter(ch=>!religious(ch))
   if(!channels.length) throw Error('没有有效频道，请检查清单格式')
   if(s.channels.length>=5 && channels.length<s.channels.length/2) throw Error('频道数减少过半，已保留旧版')
   return {...s, channels,updated:now,attempted:now,failures:0,error:undefined}

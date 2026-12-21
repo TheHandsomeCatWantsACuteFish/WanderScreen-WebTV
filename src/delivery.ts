@@ -1,8 +1,9 @@
+import {editions,webFeed,parseEdition} from './regional'
 import {chinaFeeds} from './mainland'
 import {freeURL,newsURL,worldId,regionPrefix} from './world'
 import {indexURL} from './global'
 import {directory} from './catalog'
-import type {Source} from './playlist'
+import {accept,type Source} from './playlist'
 
 export type Mode='auto'|'cdn'|'origin'
 export type Delivery={mode:Mode;mirror:string}
@@ -15,18 +16,27 @@ export function mirrorRoot(raw:string){
 }
 
 const files=new Map<string,string>([
+  [webFeed.url,'qq994865664/WebViewTV@main/config/tv-config.json'],
   [freeURL,'Free-TV/IPTV@master/playlist.m3u8'],
   [chinaFeeds[0].url,'ralph2009/live@main/output/live.m3u'],
   [chinaFeeds[1].url,'vbskycn/iptv@master/tv/iptv4.m3u'],
   [chinaFeeds[2].url,'Guovin/iptv-api@gd/output/result.m3u']
 ])
+for(const {inputs} of editions)for(const {url} of inputs){
+  if(url.startsWith('https://raw.githubusercontent.com/')){
+    files.set(url,url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/([^/]+)\//,'$1@$2/'))
+  }
+  if(url.startsWith('https://nexonic-technologies.github.io/'))files.set(url,'nexonic-technologies/nexonic-iptv@main/playlists/countries/'+url.split('/').pop())
+}
 // Only fixed public paths can be looked up on a mirror. Never send personal addresses,
 // playback URLs, guide URLs or subscription tokens to any third party.
 export function resourcePath(url:string){
-  const match=url.match(/^https:\/\/iptv-org\.github\.io\/iptv\/(index\.m3u|categories\/news\.m3u|countries\/[a-z]{2}\.m3u|languages\/[a-z]{3}\.m3u)$/)
+  const match=url.match(/^https:\/\/iptv-org\.github\.io\/iptv\/(index\.m3u|categories\/news\.m3u|(?:raw|countries)\/[a-z]{2}\.m3u|languages\/[a-z]{3}\.m3u)$/)
   return match?'iptv-org/iptv@gh-pages/'+match[1]:files.get(url)
 }
 export function managed(source:Source,url:string){
+  if(source.id===webFeed.id)return url===webFeed.url
+  if(editions.some(e=>e.id===source.id&&e.inputs.some(i=>i.url===url)))return true
   if(source.id===worldId)return url===freeURL||url===newsURL
   if(source.id==='public')return url===directory
   if(source.id==='global-index')return url===indexURL
@@ -38,10 +48,10 @@ export function candidates(source:Source,url:string,config:Delivery){
   const path=resourcePath(url)
   if(!path||!managed(source,url)||config.mode==='origin')return [url]
   const options=['https://cdn.jsdelivr.net/gh/'+path,'https://fastly.jsdelivr.net/gh/'+path]
-  const github=/^https:\/\/(?:raw\.githubusercontent\.com|iptv-org\.github\.io)\//.test(url)
+  const github=/^https:\/\/(?:raw\.githubusercontent\.com|[a-z0-9-]+\.github\.io)\//.test(url)
   if(!github||config.mode!=='cdn')options.unshift(url)
   if(config.mode==='auto'&&source.via){
-    const last=source.via.split('、')
+    const last=source.via.split(' · ')[0].split('、')
     options.sort((a,b)=>Number(last.includes(new URL(b).hostname))-Number(last.includes(new URL(a).hostname)))
   }
   if(config.mirror){
@@ -60,7 +70,12 @@ export async function delivered<T>(source:Source,url:string,config:Delivery,down
   const check=async(address:string,index:number)=>{
     try{
       const {text,base}=await download(address,index===0&&choices.length>1?10000:20000)
-      if(managed(source,url)&&(!base.startsWith('https://')||!text.trimStart().startsWith('#EXTM3U')||!/^#EXTINF:/m.test(text)))throw Error('不是有效的频道清单')
+      if(managed(source,url)){
+        if(!base.startsWith('https://'))throw Error('清单必须通过 HTTPS 更新')
+        if(source.id===webFeed.id){
+          if(!text.trimStart().startsWith('{'))throw Error('网页频道目录格式异常')
+        }else if(!text.trimStart().startsWith('#EXTM3U')||!/^#EXTINF:/m.test(text))throw Error('不是有效的频道清单')
+      }
       const data=verify(text,base)
       return {data,host:new URL(address).hostname}
     }catch(error){
@@ -91,4 +106,37 @@ export async function delivered<T>(source:Source,url:string,config:Delivery,down
     if(result)return result
   }
   throw Error(choices.length===1?errors[0]:choices.length+' 个更新地址均未通过，'+errors[errors.length-1])
+}
+
+const labels:Record<string,string>={
+  org:'IPTV-org',raw:'IPTV-org Raw',free:'Free-TV',nex:'Nexonic',ocean:'澳新目录',daily:'IPTV Daily',
+  satellite:'卫视精选',checked:'AdeelWajid',korean:'韩国直播',localtv:'Kodinerds',japan:'日本直播',doubo:'Doubo',
+  ccsh:'CCSH',usa1:'Free IPTV 1',usa2:'Free IPTV 2'
+}
+
+export async function refreshEdition(source:Source,pack:typeof editions[number],config:Delivery,
+  download:Download,active:()=>boolean){
+  const channels:Source['channels']=[]
+  const hosts=new Set<string>()
+  const missing:string[]=[]
+  for(const {provider,url} of pack.inputs){
+    if(!active())throw Error('模式已切换')
+    const previous=source.channels.filter(ch=>ch.provider===provider)
+    try{
+      const next=await delivered(source,url,config,download,(text,base)=>{
+        const rows=parseEdition(text,pack.code,provider,base)
+        return accept({...source,channels:previous},rows).channels
+      })
+      hosts.add(next.host)
+      channels.push(...next.data)
+    }catch{
+      channels.push(...previous)
+      missing.push(labels[provider]||provider)
+    }
+  }
+  if(!active())throw Error('模式已切换')
+  if(!hosts.size)throw Error('地区清单更新失败，保留原频道')
+  channels.push(...source.channels.filter(c=>c.provider==='extra'))
+  const via=[...hosts].join('、')+' · '+(pack.inputs.length-missing.length)+'/'+pack.inputs.length+' 份已更新'
+  return {...accept(source,channels),via:via+(missing.length?' · 未更新 '+missing.join('、'):'')}
 }

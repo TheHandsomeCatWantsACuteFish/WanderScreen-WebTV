@@ -3,6 +3,7 @@ import {ChevronRight, Globe2, Plus, Search, LoaderCircle, Check, X} from 'lucide
 import {Modal} from './Manage'
 import {options,subscribedSource,worldId,type Kind} from './world'
 import {update} from './platform'
+import {inScope} from './scope'
 import {chinaRegions,countryOptions,labelRegion,type Item} from './global'
 import type {Library} from './library'
 
@@ -13,7 +14,7 @@ export function World({lib,items,filter,close,show}:{lib:Library;items:Item[];fi
   const [message,setMessage]=useState('')
   const alive=useRef(true)
   useEffect(()=>()=>{alive.current=false},[])
-  const catalog=useMemo(()=>options(kind==='languages'?'languages':'countries'),[kind])
+  const catalog=useMemo(()=>options(kind==='languages'?'languages':'countries').filter(o=>!lib.lite||inScope(o.code)),[kind,lib.lite])
   const counts=useMemo(()=>countryOptions(items),[items])
   const areas=useMemo(()=>chinaRegions.map(code=>({code,name:labelRegion(code),
     count:items.filter(c=>c.region===code).length})),[items])
@@ -45,7 +46,8 @@ export function World({lib,items,filter,close,show}:{lib:Library;items:Item[];fi
     {world&&<button className="featuredWorld" disabled={!!busy} onClick={()=>select(worldId,world.url,world.name)}>
       <Globe2 size={26}/><span><strong>国际新闻 · {world.channels.length} 台</strong>
       <small>ABC News Live、BBC News、NHK 等</small></span><div className="spacer"/><ChevronRight size={19}/></button>}
-    <div className="segments">{(['browse','countries','languages'] as const).map(k=>
+    {lib.lite&&<p>精简模式已开启。关闭后可浏览其他国家和语言订阅。</p>}
+    <div className="segments">{(['browse','countries','languages'] as const).filter(k=>!lib.lite||k!=='languages').map(k=>
       <button key={k} aria-pressed={k===kind} onClick={()=>{setKind(k);setQ('');setMessage('')}}>
         {k==='browse'?'按国家选台':k==='countries'?'地区订阅':'语言订阅'}</button>)}</div>
     <div className="search"><Search size={17}/><input aria-label="搜索全球频道库" value={q} onChange={e=>setQ(e.target.value)}

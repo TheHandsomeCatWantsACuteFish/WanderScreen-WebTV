@@ -111,6 +111,7 @@ function App(){
   function reset(){
     pickCountry('');setGroup('');setQuery('');setScope('')
   }
+  useEffect(()=>{reset()},[lib.lite])
 
   const watched=useRef('')
   const previous=map.get(last)
@@ -285,7 +286,7 @@ function App(){
               <span className="number">{String(c.number).padStart(2,'0')}</span>
               <Mark item={c}/><span className="channelText"><span className="name">{c.name}</span>
               <small className="region">{c.country!=='未标注'&&c.country+' · '}{group||c.group}</small></span>
-              {!c.urls.length&&c.website?<span className="webBadge">官网</span>:<LineStatus urls={c.urls} results={lib.health.results}/>}
+              {c.pages?.includes(c.urls[0])?<span className="webBadge">内嵌</span>:<LineStatus urls={c.urls.filter(url=>!c.pages?.includes(url))} results={lib.health.results}/>}
               {c.uid===current?.uid&&<span className={'equalizer '+(playing?'run':'')}><i/><i/><i/><i/></span>}
             </button>
             <button className={fav.has(c.uid)?'liked':''} aria-label={(fav.has(c.uid)?'取消收藏 ':'收藏 ')+c.name} onClick={()=>heart(c)}>
@@ -309,7 +310,7 @@ function App(){
       <div className="setting"><strong>在本机记录最近观看</strong><input type="checkbox" checked={record} onChange={()=>setRecord(!record)}/></div>
       <div className="setting"><button onClick={()=>setDialog('clear')}>清空观看记录</button><button className="accent" onClick={sources}>管理电视源</button></div>
       <h3>此时天涯</h3>
-      <p>版本 0.7.0</p>
+      <p>版本 0.8.1</p>
       <p>公益播放器，无广告、无需登录。收藏和订阅保存在本机，关闭应用后不在后台更新。封面为 AI 示意图。</p>
       {mobile&&<p>全屏上下滑动换台，点锁形按钮防止误触。搜索时输入 # 加台号可以精确定位。</p>}
       {!mobile&&<p>上下键换台，左右键调节音量，空格播放或暂停。F 全屏，M 静音，L 返回上一台，Ctrl + F 搜索，Esc 返回。</p>}

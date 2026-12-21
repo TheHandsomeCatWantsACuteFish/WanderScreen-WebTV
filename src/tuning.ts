@@ -38,11 +38,44 @@ export function rememberLine(url:string){
   recentLines.set(url,Date.now())
   if(recentLines.size>80)recentLines.delete(recentLines.keys().next().value!)
 }
+
+export function pageLabel(url:string){
+  const host=new URL(url).hostname
+  const names:Record<string,string>={
+    'tv.cctv.com':'央视网','www.yangshipin.cn':'央视频','m-live.cctvnews.cctv.com':'央视新闻',
+    'media.heanet.ie':'议会电视','www.channelnewsasia.com':'CNA',
+    'www.cbsnews.com':'CBS News','www.bloomberg.com':'Bloomberg'
+  }
+  return names[host]||host.replace(/^www\./,'')
+}
 export function playOrder(urls:string[],results?:Results,first=-1){
   const lines=routeOrder(urls,results,first)
-  if(first>=0)return lines
-  const rank=(line:typeof lines[number])=>line.rank===2?2:recentLines.has(line.url)?-1:line.rank
-  return lines.sort((a,b)=>rank(a)-rank(b)||(recentLines.get(b.url)||0)-(recentLines.get(a.url)||0))
+  const rank=(line:typeof lines[number])=>first>=0||line.rank===2?line.rank:recentLines.has(line.url)?-1:line.rank
+  if(first<0)lines.sort((a,b)=>rank(a)-rank(b)||(recentLines.get(b.url)||0)-(recentLines.get(a.url)||0))
+  // Try a different server before another bitrate from the same server. Keep manual
+  // choices, health tiers, official page positions and the original line numbers.
+  const seen=new Set<string>()
+  const host=(url:string)=>/^https?:\/\/([^/]+)\/[^?#]*\.m3u8(?:[?#]|$)/i.exec(url)?.[1].toLowerCase()
+  for(let i=0;i<lines.length;){
+    const current=lines[i],server=host(current.url)
+    if(!server||rank(current)<0){
+      if(server)seen.add(server)
+      i++
+      continue
+    }
+    const preferred:typeof lines=[],other:typeof lines=[]
+    let end=i
+    while(end<lines.length&&rank(lines[end])===rank(current)){
+      const key=host(lines[end].url)
+      if(!key)break
+      if(seen.has(key))other.push(lines[end])
+      else{seen.add(key);preferred.push(lines[end])}
+      end++
+    }
+    lines.splice(i,end-i,...preferred,...other)
+    i=end
+  }
+  return lines
 }
 
 export function searchMatch(index:string,number:number,terms:string[]){

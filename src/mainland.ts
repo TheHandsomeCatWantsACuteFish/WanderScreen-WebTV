@@ -7,6 +7,7 @@ export const chinaFeeds=[
   {id:'cn-api',name:'国内地方台 · IPTV API',url:'https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u'}
 ]
 export const isChinaFeed=(id:string)=>chinaFeeds.some(f=>f.id===id)
+const cctvPid=['600001859','600001800','600001801','600001814','600001818','600001817','600108442','600004092','600001803','600004078','600001805','600001806','600001807','600001811','600001809','600001815','600098637','600001810']
 const national=[
   ['1','综合'],['2','财经'],['3','综艺'],['4','中文国际（亚洲）'],['5','体育'],['5+','体育赛事'],
   ['6','电影'],['7','国防军事'],['8','电视剧'],['9','纪录'],['10','科教'],['11','戏曲'],
@@ -28,7 +29,8 @@ const standard:Record<string,string>={
 const pages:Record<string,string>={'5+':'cctv5plus','9':'cctvjilu','14':'cctvchild'}
 export const official:Source={
   id:officialId,name:'央视与卫视官网',url:'',updated:0,channels:[
-    ...national.map(([num,title])=>({id:'CCTV'+num+'.cn',country:'CN',name:'CCTV-'+num+' '+title,code:num,
+    ...national.map(([num,title],i)=>({id:'CCTV'+num+'.cn',country:'CN',name:'CCTV-'+num+' '+title,code:num,
+      pages:['https://www.yangshipin.cn/tv/home?pid='+cctvPid[i]],
       group:'央视',groups:['央视',standard[num]||'综合'],urls:[],
       website:'https://tv.cctv.com/live/'+(pages[num]||'cctv'+num)+'/'})),
     ...Object.entries(satellite).map(([area,pid])=>({id:area+'卫视.cn',country:'CN',name:area+'卫视',
@@ -53,7 +55,8 @@ export function localName(ch:Channel){
   return Object.prototype.hasOwnProperty.call(localized,id)?localized[id]:ch.name
 }
 export function domesticKey(ch:Channel){
-  return localName(ch).replace(/\s*·\s*(限地区|非全天).*$/,'').replace(/(?:高清|4K)$/,'').trim()
+  return localName(ch).replace(/\s*·\s*(限地区|非全天).*$/,'')
+    .replace(/卫视\s*[（(](?:4K|高清)[)）]$/i,'卫视').replace(/(?:高清|4K)$/,'').trim()
 }
 export function extraCategories(ch:Channel){
   const name=localName(ch)
@@ -83,7 +86,7 @@ function eligible(url:string){
     (hosts.has(u.hostname)||u.hostname.endsWith('.live.sxmty.com'))&&/\.m3u8$/i.test(u.pathname)&&
     !/\/(?:vod|replay|audio)\//i.test(u.pathname)
 }
-function classify(name:string){
+export function classify(name:string){
   if(name.includes('卫视'))return '卫视'
   if(/新闻|资讯/.test(name))return '新闻'
   if(/影视|电影/.test(name))return '影视'

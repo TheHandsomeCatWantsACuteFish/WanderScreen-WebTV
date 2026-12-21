@@ -45,3 +45,12 @@ test('精确台号可以与名称组合搜索，不误匹配其他编号',()=>{
   assert.equal(searchMatch('浙江国际 004',4004,terms),false)
   assert.equal(searchMatch('广州综合',4,terms),false)
 })
+test('等状态直连优先切换服务器，不移动官网、手选或失败线路',()=>{
+  const urls=['https://a.example/1.m3u8','https://a.example/2.m3u8',
+    'https://b.example/play.m3u8?region=gb','https://c.example/stream.m3u8','https://example.org/player']
+  assert.deepEqual(playOrder(urls).map(r=>r.index),[0,2,3,1,4])
+  assert.deepEqual(playOrder(urls,undefined,1).map(r=>r.index),[1,2,3,0,4])
+  const failed=new Map([[urls[2],{ok:false,at:Date.now()}]])
+  assert.deepEqual(playOrder(urls,failed).map(r=>r.index),[0,3,1,4,2])
+  assert.equal(playOrder(['https://tv.cctv.com/live/cctv1/',...urls])[0].index,0)
+})

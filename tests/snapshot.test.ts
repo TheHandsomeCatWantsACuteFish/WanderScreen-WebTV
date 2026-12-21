@@ -16,10 +16,10 @@ test('发布快照只保留可公开的整条地址，不裁剪签名后伪造�
 })
 
 test('仓库中的全球与国内快照均经过发布过滤', () => {
-  for (const file of ['channels','mainland']) {
+  for (const file of ['channels','mainland','regions']) {
     const snapshot: Record<string, Channel[]> = JSON.parse(readFileSync('public/'+file+'.json','utf8'))
     for (const [id,channels] of Object.entries(snapshot)) {
-      assert.ok(channels.length > 0,id)
+      if(file!=='regions'||id.startsWith('pack/'))assert.ok(channels.length > 0,id)
       assert.deepEqual(publicSnapshot(channels), channels, id)
     }
   }

@@ -15,23 +15,41 @@ const assert=require('node:assert/strict')
     await field('类别').selectOption(cat)
     console.log(cat,await page.locator('.listHead small').textContent())
     await page.locator('.channel').filter({has:page.getByText(title,{exact:true})}).click()
-    await page.getByText('打开官网直播',{exact:true}).waitFor()
-    await page.screenshot({path:'.tools/cn6-'+(cat==='央视'?'cctv':'sat')+'.png'})
-    const next=app.waitForEvent('window')
-    await page.getByText('打开官网直播',{exact:true}).click()
-    const child=await next
-    await child.waitForURL('https://'+host+'/**',{waitUntil:'domcontentloaded',timeout:30000})
-    assert.equal(await child.evaluate(()=>!!window.desktop||!!window.require),false)
-    console.log(title,child.url(),await child.title())
-    await child.close()
+    await page.waitForFunction(()=>document.querySelector('.screen .controls'))
+    const end=Date.now()+32000
+    let result
+    do {
+      await page.waitForTimeout(350)
+      result=await app.evaluate(async({BrowserWindow})=>{
+        const [win]=BrowserWindow.getAllWindows()
+        const wc=win.contentView.children[0]?.webContents
+        if(!wc||!wc.getURL())return null
+        const data=await wc.executeJavaScript("({bridge:!!window.desktop||!!window.require,frame:document.querySelector('video')?.videoWidth||0})").catch(()=>null)
+        return data?{...data,host:new URL(wc.getURL()).host}:null
+      })
+      if(result?.host===host)break
+    }while(Date.now()<end)
+    // Playwright counts embedded WebContentsView pages as well as native windows.
+    assert.deepEqual(await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()
+      .map(win=>win.contentView.children.length)),[1])
+    assert.equal(result?.host,host)
+    assert.equal(result?.bridge,false)
+    console.log('inline',title,result)
   }
+  await field('类别').selectOption('卫视')
   for(const title of ['浙江卫视','河北卫视','黑龙江卫视','东方卫视']){
     await page.locator('.channel').filter({has:page.getByText(title,{exact:true})}).click()
     const size=await page.waitForFunction(()=>{
       const v=document.querySelector('video')
       return v.videoWidth>0&&!v.paused&&v.getVideoPlaybackQuality().totalVideoFrames>=6?[v.videoWidth,v.videoHeight]:false
     },undefined,{timeout:17000}).then(r=>r.jsonValue()).catch(()=>null)
-    console.log('Video',title,size)
+    // A failed direct connection can transfer playback to an embedded station.
+    const embedded=size?null:await app.evaluate(async({BrowserWindow})=>{
+      const wc=BrowserWindow.getAllWindows()[0].contentView.children[0]?.webContents
+      if(!wc)return null
+      return wc.executeJavaScript("Array.from(document.querySelectorAll('video')).filter(v=>v.videoWidth&&!v.paused&&v.currentTime>0).map(v=>[location.hostname,v.videoWidth,v.videoHeight])[0]||null").catch(()=>null)
+    })
+    console.log('Video',title,size||embedded||'No decoded frame within the sample window')
   }
  }finally{await app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

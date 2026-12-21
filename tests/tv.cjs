@@ -27,7 +27,7 @@ async function test(){
     })
     await page.addInitScript(()=>{
       localStorage.interval='0'
-      window.log={start:[],transport:[],bounds:[],station:[],edit:[],resizeVideo:[]}
+      window.log={start:[],inlineStart:[],transport:[],bounds:[],station:[],edit:[],resizeVideo:[]}
       window.Xiaoju=Object.fromEntries(Object.keys(log).map(k=>[k,(...xs)=>log[k].push(xs)]))
       window.LivingRoom=window.Xiaoju
     })
@@ -79,7 +79,9 @@ async function test(){
     assert.match(await read('.filters'),/中国[\s\S]*中国大陆[\s\S]*央视/)
     assert.match(await selected(),/CCTV-1/)
     await key('ok')
-    assert.equal((await log()).station.length,1)
+    assert.equal((await log()).station.length,0)
+    assert.match((await log()).inlineStart.at(-1)[1],/^https:\/\/tv\.cctv\.com\/live\/cctv1\//)
+    await state('playing',(await log()).inlineStart.at(-1)[0])
     assert.equal((await log()).start.length,0)
     await key('back','0','0','4','ok')
     assert.equal((await log()).start.length,1)
@@ -130,7 +132,9 @@ async function test(){
     await key('stop','search')
     await enter('search','no-channels-like-this-123456789')
     await page.waitForSelector('.empty.focus')
-    await key('ok','menu','down','down','down','down','down','down','ok','down','ok','back')
+    await key('ok','menu','down','down','down','down')
+    assert.match(await selected(),/精简模式/)
+    await key('down','down','down','ok','down','ok','back')
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.delivery).mode),'cdn')
     await key('menu','ok','back')
     await page.reload()

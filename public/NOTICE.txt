@@ -21,6 +21,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 此时天涯-webTV / Third-party software notices
+Doubo Public Channel Directory / https://github.com/streamline-iptv/iptv-playlists
+Selected playlist entries, translated, filtered and merged / CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Additional national directories (filtered links and station metadata, no third-party programs):
+https://github.com/gchust/iptv-daily and https://github.com/best-fan/iptv-sources
+https://github.com/CCSH/IPTV and https://github.com/bstillitano/free-iptv
+https://github.com/AdeelWajid/iptv_validated_list and https://github.com/GoonhoLee/koreaiptv-auto-updater
+https://github.com/jnk22/kodinerds-iptv and https://github.com/skinred78/jp-iptv-epg
+Japanese station references cross-checked with https://github.com/wanghailing0119/IPTV-JAPAN-M3U
+Additional public directory references: https://github.com/iptv-org/api, https://github.com/nexonic-technologies/nexonic-iptv, https://github.com/zero-context/tv
+Public broadcaster page directory: https://github.com/qq994865664/WebViewTV (data only, loaded at runtime)
+Web player approach inspired by https://github.com/hxh19950701/WebViewTvLive and WebView TV by vasthread.
+Additional official players: https://oireachtas.heanet.ie/players/ and https://www.channelnewsasia.com/watch
+US official players: https://www.cbsnews.com/live/ and https://www.bloomberg.com/live/us
 International listings: https://github.com/Free-TV/IPTV and https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md
 Regional listing references: https://github.com/ralph2009/live, https://github.com/vbskycn/iptv, https://github.com/Guovin/iptv-api
 Official web players: https://tv.cctv.com/live/ and https://www.yangshipin.cn/tv/home

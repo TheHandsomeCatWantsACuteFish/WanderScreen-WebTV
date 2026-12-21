@@ -146,6 +146,8 @@ input::placeholder{color:#878a98}
 .line{gap:10px}
 .setting{padding:16px 0;justify-content:space-between;border-top:1px solid var(--line);gap:12px}
 .setting p{margin:5px 0 0}
+.setting summary{font-size:13px;color:var(--accent);cursor:pointer;margin-top:7px}
+.setting details p{line-height:1.75;max-width:38em}
 .setting select{flex-shrink:0}
 .setting input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}
 .lineCheck{display:flex;justify-content:space-between;align-items:center;gap:7px;margin:9px 0 0 28px;padding-top:7px;border-top:1px solid var(--line);font-size:.9em;color:var(--silver)}

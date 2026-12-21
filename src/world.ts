@@ -1,4 +1,5 @@
 import lists from './directory.json'
+import {religious} from './scope'
 import type { Channel, Source } from './playlist'
 
 export const newsURL='https://iptv-org.github.io/iptv/categories/news.m3u'
@@ -10,7 +11,7 @@ export type Kind=typeof directoryGroups[number]
 // The public preset reads the China playlist, but only selects a few stations.
 // A subscription to the full country list is a separate choice.
 export function subscribedSource(sources:Source[],url:string){
-  return sources.find(s=>s.id!=='public'&&s.id!==worldId&&s.url===url)
+  return sources.find(s=>s.id!=='public'&&s.id!==worldId&&!s.id.startsWith('pack/')&&s.url===url)
 }
 const pinned={
   countries:['us','uk','jp','kr','fr','de','ca','au','sg','in','es','it','cn','hk','tw','br','qa','tr'],
@@ -26,7 +27,7 @@ export const categories:Record<string,string>={
   News:'新闻',Business:'财经',General:'综合',Sports:'体育',Movies:'电影',Series:'剧集',
   Documentary:'纪录',Music:'音乐',Kids:'少儿',Entertainment:'娱乐',Education:'教育',
   Culture:'文化',Travel:'旅游',Weather:'天气',Science:'科学',Animation:'动画',Comedy:'喜剧',
-  Lifestyle:'生活',Cooking:'美食',Shop:'购物',Legislative:'议会',Religious:'宗教',
+  Lifestyle:'生活',Cooking:'美食',Shop:'购物',Legislative:'议会',
   Undefined:'其他',Outdoor:'户外',Family:'家庭',Classic:'经典',Public:'公共',Auto:'汽车',
   Relax:'休闲',Interactive:'互动',History:'历史',Nature:'自然'
 }
@@ -34,6 +35,7 @@ export const categories:Record<string,string>={
 // A public directory can include channels for other players, and feeds requiring a local network.
 export function compatible(items:Channel[]){
   return items.flatMap(ch=>{
+    if(religious(ch))return []
     const urls=ch.urls.filter(raw=>{
       const u=new URL(raw)
       return u.protocol==='https:' && !/^(?:localhost$|.*\.local$|\[|[\d.]+$)/i.test(u.hostname)

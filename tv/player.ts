@@ -40,9 +40,9 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
     health.onPlayback('')
     setFull(false)
   }
-  function watchdog(request:number){
+  function watchdog(request:number,web=false){
     clearTimeout(timeout.current)
-    timeout.current=window.setTimeout(()=>signal(request,'network',0),12000)
+    timeout.current=window.setTimeout(()=>signal(request,'network',0),web?21000:12000)
   }
   function attempt(s:Session,at:number){
     clearTimeout(timeout.current)
@@ -54,8 +54,13 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
     }
     const request=++sequence.current
     show({...s,at,request,interrupted:false,quality:0,status:'loading'})
-    watchdog(request)
-    mobile?.start(request,s.plan[at].url)
+    const url=s.plan[at].url
+    const web=s.item.pages?.includes(url)
+    watchdog(request,web)
+    if(web){
+      if(mobile?.inlineStart)mobile.inlineStart(request,url)
+      else signal(request,'error',0)
+    }else mobile?.start(request,url)
   }
   function tune(item:Item,first=-1){
     if(!item.urls.length)return
@@ -84,7 +89,7 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
       }
       return
     }
-    if(!['network','ended','error'].includes(kind))return
+    if(!['network','ended','error','unavailable'].includes(kind))return
     if(s.status==='paused'||!navigator.onLine||document.hidden){
       attempt({...s,interrupted:s.status!=='paused'&&!document.hidden},s.plan.length)
     }else if(kind==='network'&&s.at+1===s.plan.length&&!s.retried){

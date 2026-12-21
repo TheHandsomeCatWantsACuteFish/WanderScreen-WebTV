@@ -1,6 +1,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react'
 import { Check, CloudDownload, FileUp, ListPlus, LoaderCircle, RefreshCw, Trash2, X, Globe2, ChevronRight } from 'lucide-react'
 import {worldId} from './world'
+import {liteDescription} from './scope'
 import {builtIn} from './global'
 import {officialId} from './mainland'
 import {mirrorRoot,type Mode} from './delivery'
@@ -23,7 +24,11 @@ export function Schedule({lib}:{lib:Library}){
   const {enabled,setEnabled,progress,cancel}=lib.health
   const [root,setRoot]=useState(lib.delivery.mirror)
   const [feedback,setFeedback]=useState('')
-  return <><div className="setting"><div><strong>自动更新</strong><p>启动、回到前台和使用期间检查到期订阅</p></div>
+  return <><div className="setting"><div><strong>精简模式</strong>
+    <p>{lib.lite?'仅显示、更新和检测 15 个国家及未标注频道。':'已显示完整频道库。开启后暂停范围外订阅，保留收藏。'}</p>
+    <details><summary>查看精简范围</summary><p>{liteDescription}</p></details></div>
+    <input type="checkbox" aria-label="精简模式" checked={lib.lite} onChange={e=>lib.setLite(e.target.checked)}/></div>
+  <div className="setting"><div><strong>自动更新</strong><p>启动、回到前台和使用期间检查到期订阅</p></div>
     <select aria-label="自动更新" value={lib.interval} onChange={e=>lib.setIntervalHours(Number(e.target.value))}>
       {[1,6,12,24,0].map(n=><option key={n} value={n}>{n?'每 '+n+' 小时':'关闭'}</option>)}
     </select>
@@ -114,13 +119,13 @@ export function Manage({lib,close,added,openWorld,show}:{lib:Library;show:(id:st
       <div className="line">
         <button title={s.disabled?'启用':'停用'} className={'checkbox '+(!s.disabled?'checked':'')} onClick={()=>lib.replace({...s,disabled:!s.disabled})}>
           {!s.disabled&&<Check size={14}/>}</button>
-        <button className="feedName" title={s.disabled?'此源已停用':'查看频道'} disabled={s.disabled} onClick={()=>show(s.id)}><strong>{s.name}</strong><small>{s.channels.length} 台</small><ChevronRight size={14}/></button>
+        <button className="feedName" title={s.disabled?'此源已停用':'查看频道'} disabled={s.disabled} onClick={()=>show(s.id)}><strong>{s.name}</strong><small>{s.channels.length} 条记录</small><ChevronRight size={14}/></button>
         <div className="spacer"/>
         {s.url&&<button aria-label={'更新 '+s.name} disabled={s.disabled||lib.busy.includes(s.id)} onClick={()=>lib.refresh(s.id)}>
           <RefreshCw size={17} className={lib.busy.includes(s.id)?'spin':''}/></button>}
         {!builtIn(s.id)&&<button title="删除电视源" onClick={()=>setConfirm(confirm===s.id?'':s.id)}><Trash2 size={17}/></button>}
       </div>
-      <p>{s.id===officialId?'央视网与央视频 · 官方页面':s.via?'上次成功 · '+s.via:s.id===worldId?'IPTV-org + Free-TV':s.url?new URL(s.url).host:'本地文件'} · {s.disabled?'已停用':s.updated?(s.url?'更新于 ':'导入于 ')+new Date(s.updated).toLocaleString('zh-CN'):'内置清单'}</p>
+      <p>{s.id===officialId?'央视网与央视频 · 内嵌播放':s.id===worldId&&lib.lite?'由地区清单补充线路':s.via?'上次成功 · '+s.via:s.id===worldId?'IPTV-org + Free-TV':s.url?new URL(s.url).host:s.id.startsWith('global-')?'内置快照':'本地文件'} · {s.disabled?'已停用':s.updated?(s.url?'更新于 ':'导入于 ')+new Date(s.updated).toLocaleString('zh-CN'):'内置清单'}</p>
       {s.error&&<p className="warning">{s.error} · 继续使用原清单</p>}
       <LineSummary source={s} health={lib.health}/>
       {confirm===s.id&&<button className="warning" onClick={()=>lib.remove(s.id)}>确认删除此源和缓存</button>}

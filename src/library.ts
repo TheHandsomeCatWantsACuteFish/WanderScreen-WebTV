@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { directory, preset } from './catalog'
 import { due, rejected, type Source } from './playlist'
 import { read, save, sources, update } from './platform'
 import { includeWorld,subscribedSource } from './world'
-import {globalFeeds,includeGlobal,indexChannels} from './global'
+import {includeEditions} from './regional'
+import {religious} from './scope'
+import {globalFeeds,includeGlobal,indexChannels,selectFeeds,scopedChannel} from './global'
 import {chinaFeeds,includeChina} from './mainland'
 import { useHealth } from './useHealth'
 import {defaultDelivery,type Delivery} from './delivery'
@@ -30,7 +32,23 @@ export function useLocal<T>(key:string,initial:T){
 }
 
 export function useLibrary(notify:(s:string)=>void){
-  const [list,setList]=useState<Source[]>([])
+  const [raw,setList]=useState<Source[]>([])
+  const [lite,setMode]=useState(()=>read<boolean>('lite',true)!==false)
+  const generation=useRef(0)
+  const list=useMemo(()=>selectFeeds(raw,lite),[raw,lite])
+  async function setLite(value:boolean){
+    if(value===lite)return
+    if(!value&&current.current.some(s=>s.partial)){
+      try{
+        const full=await (await fetch('./channels.json')).json()
+        await commit(items=>items.map(s=>s.partial?{...s,partial:false,channels:full[s.id]}:s))
+      }catch{notify('无法载入完整频道库');return}
+    }
+    generation.current++
+    localStorage.setItem('lite',JSON.stringify(value))
+    setMode(value)
+    notify(value?'精简模式已开启，范围外的订阅已暂停':'已恢复完整频道库')
+  }
   const [ready,setReady]=useState(false)
   const [interval,setIntervalHours]=useLocal('interval',6)
   const [delivery,setConfig]=useState(()=>read<Delivery>('delivery',defaultDelivery))
@@ -57,6 +75,7 @@ export function useLibrary(notify:(s:string)=>void){
   }
   function remove(id:string){return commit(items=>items.filter(x=>x.id!==id))}
   function add(s:Source){
+    if(!selectFeeds([s],read('lite',true)).length)throw Error('该清单没有当前模式可用的频道')
     if(s.url && subscribedSource(current.current,s.url))throw Error('该订阅地址已经添加')
     return commit(items=>[s,...items])
   }
@@ -65,7 +84,10 @@ export function useLibrary(notify:(s:string)=>void){
       if(force)notify('网络未连接，仍可浏览本地频道')
       return
     }
-    const targets=current.current.filter(s=>s.url && !s.disabled && (!id||s.id===id) &&
+    const epoch=generation.current
+    const active=()=>epoch===generation.current
+    const available=new Map(selectFeeds(current.current,lite).filter(s=>s.url).map(s=>[s.id,s]))
+    const targets=current.current.filter(s=>available.has(s.id)).filter(s=>s.url && !s.disabled && (!id||s.id===id) &&
       (force||due(s,interval)) && !working.current.has(s.id))
     if(!targets.length)return
     targets.forEach(s=>working.current.add(s.id))
@@ -80,7 +102,7 @@ export function useLibrary(notify:(s:string)=>void){
       if(!staged.size)return
       const changes=staged
       staged=new Map()
-      void commit(items=>items.map(item=>changes.get(item)??item)).catch(()=>{
+      void commit(items=>active()?items.map(item=>changes.get(item)??item):items).catch(()=>{
         failures+=changes.size
       }).finally(()=>{
         for(const item of changes.keys())working.current.delete(item.id)
@@ -91,7 +113,14 @@ export function useLibrary(notify:(s:string)=>void){
       while(pending.length){
         const prev=pending.shift()!
         let next:Source
-        try{next=await update(prev)}
+        if(!active()){working.current.delete(prev.id);continue}
+        try{
+          next=await update(available.get(prev.id)!,lite,active)
+          if(lite&&next.channels!==prev.channels){
+            const hidden=prev.channels.filter(ch=>!scopedChannel(ch,prev.id,true))
+            if(hidden.length)next={...next,channels:[...next.channels,...hidden]}
+          }
+        }
         catch(e){failures++;next=rejected(prev,(e as Error).message)}
         // Select the batch after awaiting. A previous batch may have flushed during the request.
         staged.set(prev,next)
@@ -101,20 +130,33 @@ export function useLibrary(notify:(s:string)=>void){
     await Promise.all(Array.from({length:Math.min(3,targets.length)},worker))
     flush()
     await writes.current
-    if(force)notify(failures?failures+' 个源更新失败，已保留原频道':'电视源已更新')
+    setBusy([...working.current])
+    if(force&&active())notify(failures?failures+' 个源更新失败，已保留原频道':'电视源已更新')
   }
   useEffect(()=>{
     async function load(){
       const items=includeWorld(await sources().catch(()=>{notify('读取本地数据失败');return undefined})??[initial])
       async function snapshot(feeds:{id:string}[],path:string,name:string){
-        if(!feeds.some(f=>!items.some(s=>s.id===f.id)))return {}
+        if(!feeds.some(f=>!items.some(s=>s.id===f.id&&!s.partial)))return {}
         try{return await (await fetch(path)).json()}
         catch{notify('未能读取'+name+'频道快照，请更新电视源');return {}}
       }
-      const [cached,domestic]=await Promise.all([
-        snapshot(globalFeeds,'./channels.json','全球'),snapshot(chinaFeeds,'./mainland.json','国内')
+      const [cached,domestic,regional]=await Promise.all([
+        lite?Promise.resolve({}):snapshot(globalFeeds,'./channels.json','全球'),snapshot(chinaFeeds,'./mainland.json','国内'),
+        fetch('./regions.json').then(r=>r.json()).catch(()=>({}))
       ])
-      current.current=includeChina(includeGlobal(items,cached),domestic)
+      const base=includeGlobal(items,lite?regional:cached).map(s=>{
+        if(!globalFeeds.some(f=>s.id===f.id))return s
+        if(lite&&!items.includes(s))return {...s,partial:true}
+        if(!lite&&s.partial&&cached[s.id])return {...s,partial:false,channels:cached[s.id]}
+        return s
+      })
+      const loaded=includeEditions(includeChina(base,domestic),regional)
+      current.current=loaded.map(source=>{
+        const channels=source.channels.filter(c=>!religious(c))
+        return channels.length===source.channels.length?source:{...source,channels}
+      })
+      if(loaded.some((s,i)=>s.channels.length>current.current[i].channels.length))void save(current.current).catch(()=>notify('旧清单清理未能保存'))
       setList(current.current)
       setReady(true)
     }
@@ -130,8 +172,8 @@ export function useLibrary(notify:(s:string)=>void){
       window.clearInterval(timer)
       for(const ev of ['resume','online','focus','visibilitychange'])window.removeEventListener(ev,tick,true)
     }
-  },[interval,ready])
+  },[interval,ready,lite])
   const health=useHealth(list,ready,interval,!!busy.length,notify)
-  return {list,ready,interval,setIntervalHours,refresh,busy,add,remove,replace,health,delivery,setDelivery}
+  return {list,ready,lite,setLite,interval,setIntervalHours,refresh,busy,add,remove,replace,health,delivery,setDelivery}
 }
 export type Library=ReturnType<typeof useLibrary>

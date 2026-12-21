@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import {pageLabel} from './tuning'
 import { Play, Pause, SkipBack, SkipForward, RotateCw, Maximize, Minimize, Volume2, VolumeX, LoaderCircle, TriangleAlert, ChevronLeft, PictureInPicture2, Radio, Heart, LockKeyhole, LockKeyholeOpen, Ellipsis, Timer, Square, X, Undo2 } from 'lucide-react'
 import { mobile, read } from './platform'
 import type { Channel } from './playlist'
@@ -53,7 +54,12 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   const playing=state==='playing', loading=state==='loading', failed=state==='error'
   const userPaused=useRef(false)
   const locked=panel==='locked'
+  const [pages]=useState(item?.pages)
+  const inline=!!route&&!!pages?.includes(route.url)
+  const webId=useRef(0)
   const show=!panel&&(visible||!playing)
+  const showTools=useRef(show)
+  showTools.current=show
   const [hasFrame,setHasFrame]=useState(false)
   const swipe=useRef<{x:number;y:number}|null>(null)
   const waiting=networkError&&failed&&!userPaused.current
@@ -131,7 +137,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     }
     function event(kind:string,value=0){
       if(dead||handled)return
-      if(kind==='error'||kind==='ended'||kind==='network') {fail(kind==='network');return}
+      if(kind==='error'||kind==='ended'||kind==='network'||kind==='unavailable') {fail(kind==='network');return}
       if(kind==='quality'){setQuality(value);return}
       if(kind==='paused')userPaused.current=true
       if(kind==='playing')userPaused.current=false
@@ -145,13 +151,43 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
         setHint('')
         latest.current()
       }
-      if(kind==='loading')timer=window.setTimeout(()=>fail(true),position+1<plan.length?10000:15000)
+      if(kind==='loading')timer=window.setTimeout(()=>fail(true),inline?21000:position+1<plan.length?10000:15000)
     }
     event('loading')
     if(mobile){
       window.mobileState=(i,kind,data)=>{if(i===id)event(kind,data)}
-      mobile.start(id,url)
+      if(inline){
+        if(mobile.inlineStart)mobile.inlineStart(id,url)
+        else fail()
+      }else mobile.start(id,url)
       teardown=()=>{delete window.mobileState;mobile?.transport('stop')}
+    }else if(inline){
+      const bridge=window.desktop
+      if(!bridge?.inlineStart){fail();return}
+      webId.current=id
+      const receive=(e:Event)=>{
+        const data=(e as CustomEvent).detail
+        if(data.id===id)event(data.state)
+      }
+      const layout=()=>{
+        const r=box.current?.getBoundingClientRect()
+        const obscured=document.querySelector('.shade,.drawer,.toolShade,.playerSheet')
+        const above=showTools.current?50:0
+        const below=showTools.current?58:0
+        bridge.inlineControl(id,'bounds',!r||obscured||!watched?[0,0,0,0]:
+          [r.left,r.top+above,r.width,Math.max(1,r.height-above-below)])
+      }
+      window.addEventListener('broadcast-state',receive)
+      window.addEventListener('broadcast-move',reveal)
+      bridge.inlineStart(id,url)
+      bridge.inlineControl(id,'style',[viewer.fit,volume])
+      monitor=window.setInterval(layout,120)
+      teardown=()=>{
+        window.removeEventListener('broadcast-state',receive)
+        window.removeEventListener('broadcast-move',reveal)
+        bridge.inlineControl(id,'stop')
+        webId.current=0
+      }
     }else{
       // Some renderers freeze without a waiting event. Watch media time, not wall-clock playback duration.
       let lastTime=0,changed=performance.now()
@@ -202,6 +238,9 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   },[session,url,position,plan,route,retried])
 
   useEffect(()=>{
+    if(webId.current)window.desktop?.inlineControl(webId.current,'style',[viewer.fit,volume])
+  },[volume,viewer.fit])
+  useEffect(()=>{
     if(failed){
       if(mobile) mobile.transport('stop')
       else film.current?.pause()
@@ -225,6 +264,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     if(loading){onStop();return}
     userPaused.current=playing
     if(mobile)mobile.transport(playing?'pause':'play')
+    else if(inline)window.desktop?.inlineControl(webId.current,playing?'pause':'play')
     else {
       const v=film.current!
       if(playing)v.pause()
@@ -292,7 +332,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     </div>}
     {item?.website&&(webOnly||failed)?<div className="problem officialPage">
       <strong>{item.name}</strong>
-      <span>{failed?'直连暂不可用 · ':''}{item.website.includes('cctv.com')?'央视网':'央视频'}官方直播页 · 部分节目需登录或有地区限制</span>
+      <span>{failed?'内嵌播放暂不可用 · ':''}{item.website.includes('cctv.com')?'央视网':'央视频'}官方直播页 · 部分节目需登录或有地区限制</span>
       <div><button className="primary" onClick={()=>visit()}>打开官网直播</button>
         <button className="secondary" onClick={()=>visit(true)}>浏览器打开</button>
         {failed&&<button className="secondary" title={waiting?'取消重试':'重试直连'} onClick={waiting?onStop:start}>{waiting?<Square size={15}/>:<RotateCw size={16}/>}</button>}</div>
@@ -324,12 +364,12 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
           }}>
           {[...choices].sort((a,b)=>a.index-b.index).map(c=>{
             const status=recentCheck(c.url,results)
-            return <option key={c.url} value={c.index}>线路 {c.index+1} · {status===true?'清单可达':status===false?'清单异常':'未检测'}</option>
+              return <option key={c.url} value={c.index}>线路 {c.index+1} · {pages?.includes(c.url)?'内嵌 '+pageLabel(c.url):status===true?'清单可达':status===false?'清单异常':'未检测'}</option>
           })}
         </select>
       </label>}
       <button className="retry" title="重新连接" onClick={start}><RotateCw size={19}/></button>
-      {!mobile&&document.pictureInPictureEnabled&&playing&&<button title="画中画" onClick={async()=>{
+        {!mobile&&!inline&&document.pictureInPictureEnabled&&playing&&<button title="画中画" onClick={async()=>{
         try{if(document.pictureInPictureElement)await document.exitPictureInPicture()
         else await film.current?.requestPictureInPicture()}catch{setHint('当前无法使用画中画')}
       }}><PictureInPicture2/></button>}

@@ -13,11 +13,13 @@ async function main(){
     page.on('pageerror',err=>errors.push(err.message))
     page.setDefaultTimeout(6000)
     let late=false,fast=false
+    const requested=new Set()
     await page.route('**/*',async route=>{
       const url=new URL(route.request().url())
       if(url.host!=='player.localhost'||url.pathname==='/favicon.ico')return route.abort()
       if(url.pathname==='/playlist'){
         const feed=url.searchParams.get('url')
+        requested.add(feed)
         if(feed.includes('live.zbds.top')){
           await new Promise(r=>setTimeout(r,1300))
           late=true
@@ -27,13 +29,17 @@ async function main(){
       return route.fulfill({path:resolve(__dirname,'../dist',url.pathname.slice(1))})
     })
     await page.addInitScript(()=>{
-      window.calls={start:[],bounds:[],volume:[],resizeVideo:[],transport:[],fullscreen:[],station:[]}
+      window.calls={start:[],inlineStart:[],bounds:[],volume:[],resizeVideo:[],transport:[],fullscreen:[],station:[]}
       window.Xiaoju=Object.fromEntries(Object.keys(calls).map(k=>[k,(...args)=>calls[k].push(args)]))
     })
     await page.goto('http://player.localhost/index.html')
     await page.waitForSelector('.top .spin')
     await page.waitForSelector('.top .spin',{state:'detached'})
     assert.ok(late&&fast)
+    assert.ok([...requested].some(url=>url.includes('/countries/ie.m3u')))
+    assert.ok(![...requested].some(url=>/\/index\.m3u$|\/playlist\.m3u8$|\/categories\/|\/languages\/|\/countries\/es\.m3u/.test(url)))
+    const field=name=>page.getByLabel(name,{exact:true})
+    assert.equal(await field('国家').locator('option').count(),17)
     const setting=page.getByTitle('播放设置',{exact:true})
     const search=page.getByLabel('搜索频道',{exact:true})
     const signal=s=>page.evaluate(s=>window.mobileState(calls.start.at(-1)[0],s,0),s)
@@ -72,6 +78,27 @@ async function main(){
     assert.deepEqual(await page.evaluate(()=>calls.transport.at(-1)),['stop'])
     await page.evaluate(()=>window.dispatchEvent(new Event('online')))
     assert.equal(await starts(),2)
+    await field('设置').click()
+    assert.ok(await field('精简模式').isChecked())
+    await field('自动更新').selectOption('0')
+    await field('精简模式').click()
+    await page.waitForFunction(()=>document.querySelectorAll('[aria-label="国家"] option').length>100)
+    assert.equal(await field('精简模式').isChecked(),false)
+    await field('关闭').click()
+    await page.reload()
+    await page.waitForFunction(()=>document.querySelectorAll('[aria-label="国家"] option').length>100)
+    await field('设置').click()
+    await field('精简模式').check()
+    await field('关闭').click()
+    await page.waitForFunction(()=>document.querySelectorAll('[aria-label="国家"] option').length===17)
+    await field('搜索频道').fill('CCTV-1 综合')
+    await field('搜索频道').press('Enter')
+    await page.waitForFunction(()=>calls.inlineStart.length===1)
+    const first=await page.evaluate(()=>calls.inlineStart[0])
+    assert.equal(first[1],'https://tv.cctv.com/live/cctv1/')
+    assert.equal(await page.evaluate(()=>calls.station.length),0)
+    await page.evaluate(id=>window.mobileState(id,'playing',0),first[0])
+    await page.getByTitle('暂停',{exact:true}).waitFor()
     assert.deepEqual(errors,[])
     console.log('PASS delayed batch flush, compact tools, exact number, picture fit, network recovery, paused player and timer')
   }finally{await browser.close()}

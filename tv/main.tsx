@@ -8,7 +8,7 @@ import {mobile,update} from '../src/platform'
 import {webUrl} from '../src/playlist'
 import {mirrorRoot} from '../src/delivery'
 import {durationName,durations,sizes,sizing,useViewer} from '../src/viewer'
-import {searchMatch,recentCheck,searchTerms} from '../src/tuning'
+import {searchMatch,recentCheck,searchTerms,pageLabel} from '../src/tuning'
 import {clamp,keys,step,windowStart,type Field} from './remote'
 import {usePlayer} from './player'
 import {settings,choice,type Panel,type SettingsPage} from './settings'
@@ -171,6 +171,10 @@ function App(){
   function cancelZap(){
     clearTimeout(tuneTimer.current);setZapping(undefined)
   }
+  useEffect(()=>{
+    clear();cancelZap()
+    if(active&&!map.has(active.uid))player.stop()
+  },[lib.lite])
   function watch(item:Item){
     cancelZap()
     if(!item.urls.length){
@@ -255,7 +259,7 @@ function App(){
     if(key==='lines'&&active)return {title:'选择线路',entries:active.urls.map((url,i)=>{
       const ok=recentCheck(url,lib.health.results)
       return choice('线路 '+(i+1),()=>{player.tune(active,i);setStack([]);reveal()},
-        ok===undefined?'未检测':ok?'检测通过':'近期异常',line?.index===i)
+        active.pages?.includes(url)?'内嵌 · '+pageLabel(url):ok===undefined?'未检测':ok?'检测通过':'近期异常',line?.index===i)
     }),note:'播放失败时自动尝试其他线路。'}
     if(key==='quick'&&featured){
       const item=featured
@@ -278,7 +282,7 @@ function App(){
       choice('清空观看记录',()=>open('clearHistory'),history.length+' 条'))
     return result
   },[viewer.fit,viewer.minutes,history,record,page?.key,active,playing,featured,prev,feedId,favSet,controlText,line,lib.list,lib.busy,lib.health.progress,
-     lib.health.enabled,lib.health.results,lib.delivery,lib.interval,autoplay,reverse,located,searched,country,region,genre])
+     lib.health.enabled,lib.health.results,lib.delivery,lib.interval,lib.lite,autoplay,reverse,located,searched,country,region,genre])
   const options=panel?.entries||[]
   const pointer=clamp(page?.at===-1?options.findIndex(o=>o.selected):page?.at||0,options.length)
   const top=windowStart(pointer,options.length,7)
@@ -462,7 +466,7 @@ function App(){
             <span className="number">{fmt(c.number)}</span>
             <b>{c.name}</b>
             {saved(c)&&<Heart className="loved"/>}
-            {!c.urls.length&&<em>官网</em>}
+            {c.pages?.includes(c.urls[0])&&<em>内嵌</em>}
             {c===playing?<Signal/>:<small>{c.country}</small>}
           </div>)}
       </div>

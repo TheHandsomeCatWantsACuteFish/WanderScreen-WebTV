@@ -1,3 +1,5 @@
+import {webFeed,isPack} from './regional'
+import {religious,nations,inScope,channelKey} from './scope'
 import {parse,type Channel,type Source} from './playlist'
 import {categories,compatible,freeURL,regionPrefix,worldId} from './world'
 import lists from './directory.json'
@@ -11,8 +13,16 @@ export const globalFeeds=[
   {id:indexId,name:'全球频道 · IPTV-org',url:indexURL},
   {id:freeId,name:'全球频道 · Free-TV',url:freeURL}
 ]
-export const builtIn=(id:string)=>id==='public'||id===worldId||id===indexId||id===freeId||id===officialId||isChinaFeed(id)
+export const builtIn=(id:string)=>isPack(id)||id===webFeed.id||id==='public'||id===worldId||id===indexId||id===freeId||id===officialId||isChinaFeed(id)
 export const chinaRegions=['cn','hk','mo','tw']
+const livePages=new Map([
+  ['cbsnews247.us','https://www.cbsnews.com/live/'],
+  ['bloombergtv.us@us','https://www.bloomberg.com/live/us']
+])
+for(const city of ['baltimore','chicago','colorado','losangeles','minnesota','newyork','pittsburgh','sacramento','sanfrancisco','philadelphia']){
+  const market=city==='sanfrancisco'?'bayarea':city==='philadelphia'?'philly':city
+  livePages.set('cbsnews'+market+'.us','https://www.cbsnews.com/'+city+'/live/')
+}
 const regions:Record<string,string[]>=lists.countries
 const byName=new Map<string,string>()
 for(const [code,[name,en]] of Object.entries(regions)){
@@ -34,7 +44,7 @@ export function cleanLabel(text:string){
   return text.replace(/中國/g,'中国').replace(/澳門/g,'澳门').replace(/[臺台]灣/g,'台湾')
     .replace(/(?:中国)?(香港|澳门|台湾)/g,'中国$1')
 }
-function location(ch:Channel,feedId:string){
+export function location(ch:Channel,feedId:string){
   const suffix=region(ch.id.match(/\.([a-z]{2})(?:@|$)/i)?.[1])
   const tagged=region(ch.country?.split(/[,;]/)[0])
   const local=cleanLabel(ch.group)
@@ -72,19 +82,57 @@ export type Item=Channel & {
   uid:string;number:number;source:string;feedId:string;indexText:string
   nation:string;region:string;categories:string[];aliases:string[];sources:string[]
 }
+export function scopedChannel(ch:Channel,id:string,lite:boolean){
+  return !religious(ch)&&(!lite||inScope(location(ch,id)))
+}
+
+const scopes=new WeakMap<Source,Map<boolean,Source|null>>()
+export function selectFeeds(list:Source[],lite:boolean){
+  const out:Source[]=[]
+  for(const s of list){
+    let cached=scopes.get(s)
+    if(!cached){cached=new Map();scopes.set(s,cached)}
+    if(cached.has(lite)){
+      const hit=cached.get(lite)
+      if(hit)out.push(hit)
+      continue
+    }
+    cached.set(lite,null)
+    if(lite&&s.id.startsWith(regionPrefix)){
+      if(!s.id.startsWith(regionPrefix+'countries/')||!inScope(s.id.split('/')[2]))continue
+    }
+    const global=s.id===indexId||s.id===freeId
+    const channels=s.channels.filter(ch=>scopedChannel(ch,s.id,lite)&&(!lite||!global||location(ch,s.id)==='unknown'))
+    if(!channels.length&&s.channels.length&&!builtIn(s.id))continue
+    if(lite&&global&&!channels.length)continue
+    const scoped=channels.length===s.channels.length?s:{...s,channels}
+    // Country packs update the international presets. Never fetch world-wide lists in lite mode.
+    out.push(lite&&(global||s.id===worldId)?{...scoped,url:'',name:global?'未标注 · '+s.name.split(' · ').pop():s.name}:scoped)
+    cached.set(lite,out[out.length-1])
+  }
+  return out
+}
+
+function titleKey(name:string){
+  return name.replace(/[ⓈⒼⓉⓁⓎⓇⓅⓀⓂⓍ]/g,'').normalize('NFKC').toLowerCase().replace(/\s*·\s*(限地区|非全天).*$/,'')
+    .replace(/\s*(?:\(\d{3,4}p\)|[ⓈⒼⓉⓁⓎⓇⓅⓀⓂⓍ])\s*/gi,' ').replace(/[\s._-]+/g,'')
+}
+
 export function indexChannels(list:Source[]){
   const all:Item[]=[]
   const map=new Map<string,Item>()
   const ids=new Map<string,Item>()
   const routes=new Map<string,Item>()
+  const titles=new Map<string,Item>()
   const mainland=new Map<string,Item>()
   // Presets keep their vetted endpoints, translated names and stable bookmark IDs.
   // Keep the original order of personal playlists above the built-in catalog.
-  const rank=(id:string)=>id==='public'||id===worldId?0:id===officialId?1:isChinaFeed(id)?2:id===indexId?3:id===freeId?4:id.startsWith(regionPrefix)?5:-1
+  const rank=(id:string)=>id==='public'||id===worldId?0:id===officialId?1:isChinaFeed(id)?2:id===indexId?3:id===freeId?4:isPack(id)?5:id===webFeed.id?6:id.startsWith(regionPrefix)?5:-1
   const ordered=list.filter(s=>!s.disabled).sort((a,b)=>rank(a.id)-rank(b.id))
   for(const feed of ordered){
     const shared=builtIn(feed.id)||feed.id.startsWith(regionPrefix)
     for(const ch of feed.channels){
+      if(religious(ch))continue
       const code=location(ch,feed.id)
       const country=labelRegion(code)
       const nation=chinaRegions.includes(code)?'cn':code
@@ -92,19 +140,23 @@ export function indexChannels(list:Source[]){
       const domestic=shared&&code==='cn'
       const categoryList=[...new Set([...(ch.groups||ch.group.split(';')).map(genre),...(domestic?extraCategories(ch):[])])]
       const group=categoryList[0]||'其他'
-      const key=code+'|'+ch.id
+      const key=code+'|'+channelKey(ch.id)
+      const title=titleKey(ch.name)
+      const named=title.length>=3&&!(ch.id.includes('@')&&!/@(?:sd|hd|fhd|uhd|4k|8k|[0-9]{3,4}p)$/i.test(ch.id))?code+'|'+title:''
       const route=code+'|'+ch.urls[0]
-      const prior=shared&&(ids.get(key)||(ch.urls.length?routes.get(route):undefined)||(domestic?mainland.get(domesticKey(ch)):undefined))
+      const prior=shared&&(ids.get(key)||(ch.urls.length?routes.get(route):undefined)||(domestic?mainland.get(domesticKey(ch)):undefined)||(named?titles.get(named):undefined))
       if(prior){
-        prior.aliases.push(uid)
+        if(!prior.aliases.includes(uid))prior.aliases.push(uid)
         if(!prior.sources.includes(feed.id))prior.sources.push(feed.id)
         for(const g of categoryList)if(!prior.categories.includes(g)&&g!=='其他')prior.categories.push(g)
         prior.indexText+=' '+normalizeText([feed.name,ch.name,...categoryList].join(' '))
         if(ch.website)prior.website=ch.website
-        if(prior.feedId!==worldId&&(prior.feedId!=='public'||isChinaFeed(feed.id))){
+        if(ch.pages)prior.pages=[...new Set([...(prior.pages||[]),...ch.pages])]
+        if(isPack(feed.id)||feed.id===webFeed.id||(prior.feedId!==worldId&&(prior.feedId!=='public'||isChinaFeed(feed.id)))){
           prior.urls=[...new Set([...prior.urls,...ch.urls])].slice(0,12)
         }
         map.set(uid,prior)
+        if(named)titles.set(named,prior)
         ids.set(key,prior)
         if(ch.urls.length)routes.set(route,prior)
         if(domestic)mainland.set(domesticKey(ch),prior)
@@ -116,10 +168,39 @@ export function indexChannels(list:Source[]){
         number,uid,aliases:[uid],feedId:feed.id,sources:[feed.id],source:feed.name,
         indexText:normalizeText([name,domestic?ch.name:'',domestic?name.replace('CCTV-','CCTV'):'',String(number).padStart(2,'0'),...categoryList,feed.name,ch.code,
           country,code,regions[code]?.[1],labelNation(nation)].join(' '))}
-      if(shared){ids.set(key,item);if(ch.urls.length)routes.set(route,item)}
+      if(shared){if(named)titles.set(named,item);ids.set(key,item);if(ch.urls.length)routes.set(route,item)}
       if(domestic)mainland.set(domesticKey(ch),item)
       all.push(item)
       map.set(uid,item)
+    }
+  }
+  for(const item of all){
+    const stationId=channelKey(item.id)
+    if(item.sources.some(builtIn)){
+      const room=stationId.match(/^oireachtastv(?:committeeroom([1-4])|daileireann|seanadeireann)?\.ie$/)
+      if(room){
+        const key=room[1]?'cr'+room[1]:stationId.includes('dail')?'dail':stationId.includes('seanad')?'seanad':''
+        item.pages=['https://media.heanet.ie/player/oirtv.php'+(key?'?channel='+key:'')]
+      }
+      if(stationId==='cna.sg')item.pages=['https://www.channelnewsasia.com/watch/live-tv-1441426?view=embed']
+      const page=item.region==='us'&&livePages.get(stationId)
+      if(page)item.pages=[...(item.pages||[]),page]
+    }
+    if(item.pages?.length||item.website){
+      item.pages=[...new Set([...(item.website?[item.website]:[]),...(item.pages||[])])]
+      const pages=item.pages.filter(u=>!item.urls.includes(u))
+      if(item.website?.startsWith('https://tv.cctv.com/')){
+        item.urls=[item.website,...item.urls.filter(u=>u!==item.website),...pages.filter(u=>u!==item.website)]
+      }else item.urls=[...item.urls,...pages]
+    }
+    // A bookmark from the old global lists must resolve in country-only mode too.
+    for(const alias of [...item.aliases]){
+      const [source,id]=JSON.parse(alias)
+      if(!isPack(source))continue
+      for(const global of [indexId,freeId]){
+        const key=JSON.stringify([global,id])
+        if(!map.has(key)){map.set(key,item);item.aliases.push(key)}
+      }
     }
   }
   return {all,map}
@@ -128,7 +209,7 @@ export function indexChannels(list:Source[]){
 export function countryOptions(items:Item[]){
   const counts=new Map<string,number>()
   for(const item of items)counts.set(item.nation,(counts.get(item.nation)||0)+1)
-  const top=['cn','us','uk','jp','kr','fr','de','ca','au','sg','in']
+  const top=nations
   const priority=(code:string)=>code==='unknown'?999:(top.includes(code)?top.indexOf(code):100)
   return Array.from(counts,([value,count])=>({value,count,name:labelNation(value)}))
     .sort((a,b)=>priority(a.value)-priority(b.value)||a.name.localeCompare(b.name,'zh-CN'))

@@ -23,6 +23,16 @@ import java.util.*;
 public class MainActivity extends Activity {
     private static final String ORIGIN = "https://app.xiaoju.invalid";
     private WebView browser;
+    private InlineStation stationPlayer;
+    private String fitMode="contain";
+    private void closeStation(){
+        if(stationPlayer!=null){
+            stationPlayer.close();
+            stationPlayer=null;
+            root.setKeepScreenOn(false);
+        }
+        film.setVisibility(View.VISIBLE);
+    }
     private FrameLayout root, viewport;
     private AspectRatioFrameLayout film;
     private ExoPlayer player;
@@ -75,12 +85,14 @@ public class MainActivity extends Activity {
         player.setHandleAudioBecomingNoisy(true);
         player.addListener(new Player.Listener() {
             @Override public void onVideoSizeChanged(VideoSize size) {
+                if(stationPlayer!=null)return;
                 if (size.height>0) {
                     film.setAspectRatio((float)size.width * size.pixelWidthHeightRatio / size.height);
                     signal("quality",size.height);
                 }
             }
             @Override public void onIsPlayingChanged(boolean playing) {
+                if(stationPlayer!=null)return;
                 root.setKeepScreenOn(playing);
                 root.removeCallbacks(progressCheck);
                 if (playing) {
@@ -91,13 +103,16 @@ public class MainActivity extends Activity {
                 }
             }
             @Override public void onPlaybackStateChanged(int state) {
+                if(stationPlayer!=null)return;
                 if (state==Player.STATE_BUFFERING && player.getPlayWhenReady()) signal("loading",0);
                 if (state==Player.STATE_ENDED) signal("ended",0);
             }
             @Override public void onPlayWhenReadyChanged(boolean ready,int reason) {
+                if(stationPlayer!=null)return;
                 if (!ready && request!=0 && player.getPlaybackState()!=Player.STATE_IDLE) signal("paused",0);
             }
             @Override public void onPlayerError(PlaybackException error) {
+                if(stationPlayer!=null)return;
                 boolean network=error.errorCode==PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
                     || error.errorCode==PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT;
                 signal(network?"network":"error",error.errorCode);
@@ -231,8 +246,12 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void resizeVideo(String mode) {
-            runOnUiThread(()->film.setResizeMode("cover".equals(mode)?AspectRatioFrameLayout.RESIZE_MODE_ZOOM:
-                "fill".equals(mode)?AspectRatioFrameLayout.RESIZE_MODE_FILL:AspectRatioFrameLayout.RESIZE_MODE_FIT));
+            runOnUiThread(()->{
+                fitMode=mode;
+                if(stationPlayer!=null)stationPlayer.style(player.getVolume(),fitMode);
+                film.setResizeMode("cover".equals(mode)?AspectRatioFrameLayout.RESIZE_MODE_ZOOM:
+                    "fill".equals(mode)?AspectRatioFrameLayout.RESIZE_MODE_FILL:AspectRatioFrameLayout.RESIZE_MODE_FIT);
+            });
         }
         @JavascriptInterface public void bounds(int left,int top,int w,int h) {
             runOnUiThread(()->{
@@ -241,9 +260,30 @@ public class MainActivity extends Activity {
                 viewport.setLayoutParams(lp);
             });
         }
+        @JavascriptInterface public void inlineStart(int id,String url){
+            runOnUiThread(()->{
+                request=0;
+                closeStation();
+                player.stop();
+                player.clearMediaItems();
+                request=id;
+                viewport.setVisibility(View.VISIBLE);
+                film.setVisibility(View.INVISIBLE);
+                try{
+                    stationPlayer=new InlineStation(MainActivity.this,viewport,url,state->{
+                        if(request!=id)return;
+                        root.setKeepScreenOn("playing".equals(state)&&!background);
+                        signal(state,0);
+                    });
+                    stationPlayer.style(player.getVolume(),fitMode);
+                    if(background)stationPlayer.control(true);
+                }catch(Exception e){closeStation();signal("error",0);}
+            });
+        }
         @JavascriptInterface public void start(int id, String url) {
             runOnUiThread(()->{
                 request=0;
+                closeStation();
                 player.stop();
                 request=id;
                 if (!valid(url)) {signal("error",0);return;}
@@ -258,6 +298,11 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void transport(String action) {
             runOnUiThread(()->{
+                if(stationPlayer!=null){
+                    if("play".equals(action)){if(!background)stationPlayer.control(false);return;}
+                    if("pause".equals(action)){stationPlayer.control(true);return;}
+                    if("stop".equals(action))closeStation();
+                }
                 switch(action){
                     case "play":
                         if (!background) {
@@ -272,7 +317,10 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void volume(double v) {
-            runOnUiThread(()->player.setVolume((float)Math.min(1,Math.max(0,v))));
+            runOnUiThread(()->{
+                player.setVolume((float)Math.min(1,Math.max(0,v)));
+                if(stationPlayer!=null)stationPlayer.style(player.getVolume(),fitMode);
+            });
         }
         @JavascriptInterface public void fullscreen(boolean on) {
             runOnUiThread(()->{
@@ -289,11 +337,12 @@ public class MainActivity extends Activity {
             if(!"true".equals(handled)) finish();
         });
     }
-    @Override protected void onPause(){background=true;js("window.dispatchEvent(new Event('pause'))");if(player!=null)player.pause();super.onPause();}
+    @Override protected void onPause(){background=true;js("window.dispatchEvent(new Event('pause'))");if(stationPlayer!=null)stationPlayer.control(true);if(player!=null)player.pause();super.onPause();}
     @Override protected void onResume(){super.onResume();background=false;js("window.dispatchEvent(new Event('resume'))");}
     @Override protected void onDestroy(){
         request=0;
         root.removeCallbacks(progressCheck);
+        closeStation();
         if(player!=null) player.release();
         if(browser!=null) {root.removeView(browser);browser.destroy();browser=null;}
         super.onDestroy();

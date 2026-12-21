@@ -1,63 +1,63 @@
 # 中国大陆频道核对表
 
-本表按仓库内的频道快照生成。234 条记录中，198 条带视频候选地址，36 条仅有官方页面。电视源更新会改变数量。下表的“直连线路”只表示清单提供的候选地址数，实际播放受地区、授权、网络与播出时间影响。
+按精简模式内置快照统计，250 条记录中，218 条有直连候选地址，32 条仅有内嵌网页。联网同步后可增加地方台。实际播放受地区、授权、网络与播出时间影响。
 
 ## 央视及主要卫视
 
 包含 CCTV-1 至 CCTV-17 和 CCTV-5+。省级卫视覆盖中国大陆 31 个省级行政区，上海对应东方卫视，福建对应东南卫视。另列深圳卫视。官网入口不计为直连线路。
 
-| 频道 | 直连线路 | 官方入口 |
-| --- | ---: | --- |
-| CCTV-1 综合 | 0 | [央视网](https://tv.cctv.com/live/cctv1/) |
-| CCTV-2 财经 | 0 | [央视网](https://tv.cctv.com/live/cctv2/) |
-| CCTV-3 综艺 | 0 | [央视网](https://tv.cctv.com/live/cctv3/) |
-| CCTV-4 中文国际（亚洲） | 0 | [央视网](https://tv.cctv.com/live/cctv4/) |
-| CCTV-5 体育 | 0 | [央视网](https://tv.cctv.com/live/cctv5/) |
-| CCTV-5+ 体育赛事 | 0 | [央视网](https://tv.cctv.com/live/cctv5plus/) |
-| CCTV-6 电影 | 1 | [央视网](https://tv.cctv.com/live/cctv6/) |
-| CCTV-7 国防军事 | 0 | [央视网](https://tv.cctv.com/live/cctv7/) |
-| CCTV-8 电视剧 | 0 | [央视网](https://tv.cctv.com/live/cctv8/) |
-| CCTV-9 纪录 | 1 | [央视网](https://tv.cctv.com/live/cctvjilu/) |
-| CCTV-10 科教 | 0 | [央视网](https://tv.cctv.com/live/cctv10/) |
-| CCTV-11 戏曲 | 0 | [央视网](https://tv.cctv.com/live/cctv11/) |
-| CCTV-12 社会与法 | 0 | [央视网](https://tv.cctv.com/live/cctv12/) |
-| CCTV-13 新闻 | 0 | [央视网](https://tv.cctv.com/live/cctv13/) |
-| CCTV-14 少儿 | 0 | [央视网](https://tv.cctv.com/live/cctvchild/) |
-| CCTV-15 音乐 | 0 | [央视网](https://tv.cctv.com/live/cctv15/) |
-| CCTV-16 奥林匹克 | 0 | [央视网](https://tv.cctv.com/live/cctv16/) |
-| CCTV-17 农业农村 | 0 | [央视网](https://tv.cctv.com/live/cctv17/) |
-| 北京卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002309) |
-| 天津卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600152137) |
-| 河北卫视 | 2 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002493) |
-| 山西卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190407) |
-| 内蒙古卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190401) |
-| 辽宁卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002505) |
-| 吉林卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190405) |
-| 黑龙江卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002498) |
-| 东方卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002483) |
-| 江苏卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002521) |
-| 浙江卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002520) |
-| 安徽卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002532) |
-| 东南卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002484) |
-| 江西卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002503) |
-| 山东卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002513) |
-| 河南卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002525) |
-| 湖北卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002508) |
-| 湖南卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002475) |
-| 广东卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002485) |
-| 广西卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002509) |
-| 海南卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002506) |
-| 重庆卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002531) |
-| 四川卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002516) |
-| 贵州卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002490) |
-| 云南卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190402) |
-| 西藏卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190403) |
-| 陕西卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190400) |
-| 甘肃卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190408) |
-| 青海卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190406) |
-| 宁夏卫视 | 0 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190737) |
-| 新疆卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600152138) |
-| 深圳卫视 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002481) |
+| 频道 | 直连线路 | 内嵌线路 | 官方入口 |
+| --- | ---: | ---: | --- |
+| CCTV-1 综合 | 1 | 2 | [央视网](https://tv.cctv.com/live/cctv1/) |
+| CCTV-2 财经 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv2/) |
+| CCTV-3 综艺 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv3/) |
+| CCTV-4 中文国际（亚洲） | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv4/) |
+| CCTV-5 体育 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv5/) |
+| CCTV-5+ 体育赛事 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv5plus/) |
+| CCTV-6 电影 | 1 | 2 | [央视网](https://tv.cctv.com/live/cctv6/) |
+| CCTV-7 国防军事 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv7/) |
+| CCTV-8 电视剧 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv8/) |
+| CCTV-9 纪录 | 1 | 2 | [央视网](https://tv.cctv.com/live/cctvjilu/) |
+| CCTV-10 科教 | 1 | 2 | [央视网](https://tv.cctv.com/live/cctv10/) |
+| CCTV-11 戏曲 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv11/) |
+| CCTV-12 社会与法 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv12/) |
+| CCTV-13 新闻 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv13/) |
+| CCTV-14 少儿 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctvchild/) |
+| CCTV-15 音乐 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv15/) |
+| CCTV-16 奥林匹克 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv16/) |
+| CCTV-17 农业农村 | 0 | 2 | [央视网](https://tv.cctv.com/live/cctv17/) |
+| 北京卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002309) |
+| 天津卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600152137) |
+| 河北卫视 | 2 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002493) |
+| 山西卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190407) |
+| 内蒙古卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190401) |
+| 辽宁卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002505) |
+| 吉林卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190405) |
+| 黑龙江卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002498) |
+| 东方卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002483) |
+| 江苏卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002521) |
+| 浙江卫视 | 3 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002520) |
+| 安徽卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002532) |
+| 东南卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002484) |
+| 江西卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002503) |
+| 山东卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002513) |
+| 河南卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002525) |
+| 湖北卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002508) |
+| 湖南卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002475) |
+| 广东卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002485) |
+| 广西卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002509) |
+| 海南卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002506) |
+| 重庆卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002531) |
+| 四川卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002516) |
+| 贵州卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002490) |
+| 云南卫视 | 2 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190402) |
+| 西藏卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190403) |
+| 陕西卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190400) |
+| 甘肃卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190408) |
+| 青海卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190406) |
+| 宁夏卫视 | 0 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600190737) |
+| 新疆卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600152138) |
+| 深圳卫视 | 1 | 1 | [央视频](https://www.yangshipin.cn/tv/home?pid=600002481) |
 
 ## 其他收录条目
 
@@ -66,18 +66,18 @@
 | 频道 | 主分类 | 直连线路 |
 | --- | --- | ---: |
 | 兰州文旅 | 文旅 | 1 |
-| 广州综合 | 综合 | 1 |
+| 广州综合 | 综合 | 2 |
 | 三峡旅游生活 | 文旅 | 1 |
-| 浙江国际 | 综合 | 2 |
+| 浙江国际 | 综合 | 5 |
 | 西藏藏语卫视 | 综合 | 1 |
 | 兰州新闻综合 | 新闻 | 1 |
 | 哈尔滨影视 | 影视 | 2 |
 | 三峡综合 | 综合 | 1 |
-| 延边汉语综合 | 综合 | 1 |
+| 延边汉语综合 | 综合 | 2 |
 | 哈尔滨新闻综合 | 新闻 | 1 |
 | 荆门新闻综合 | 新闻 | 1 |
-| 延边卫视 | 卫视 | 1 |
-| 苏州4K | 综合 | 2 |
+| 延边卫视 | 卫视 | 2 |
+| 苏州4K | 综合 | 4 |
 | 东宁综合 | 综合 | 1 |
 | 东莞新闻综合 | 新闻 | 1 |
 | 之江纪录 | 纪录 | 2 |
@@ -153,14 +153,14 @@
 | 永昌综合 | 综合 | 1 |
 | 汤原综合 | 综合 | 1 |
 | 泰来综合 | 综合 | 1 |
-| 泸县新闻综合 | 新闻 | 1 |
+| 泸县新闻综合 | 新闻 | 2 |
 | 浏阳新闻综合 | 新闻 | 1 |
-| 浙江新闻 | 新闻 | 1 |
-| 浙江少儿 | 少儿 | 1 |
-| 浙江教科 | 综合 | 1 |
-| 浙江民生休闲 | 综合 | 1 |
-| 浙江经济生活 | 财经 | 1 |
-| 浙江钱江 | 综合 | 1 |
+| 浙江新闻 | 新闻 | 4 |
+| 浙江少儿 | 少儿 | 4 |
+| 浙江教科 | 综合 | 4 |
+| 浙江民生休闲 | 综合 | 4 |
+| 浙江经济生活 | 财经 | 4 |
+| 浙江钱江 | 综合 | 4 |
 | 海伦综合 | 综合 | 1 |
 | 海林综合 | 综合 | 1 |
 | 涟水综合 | 综合 | 1 |
@@ -168,7 +168,7 @@
 | 漠河综合 | 综合 | 1 |
 | 甘南综合 | 综合 | 1 |
 | 甘肃公共 | 综合 | 1 |
-| 甘肃少儿 | 少儿 | 1 |
+| 甘肃少儿 | 少儿 | 2 |
 | 甘肃都市 | 综合 | 1 |
 | 石嘴山综合 | 综合 | 1 |
 | 秦安综合 | 综合 | 1 |
@@ -222,16 +222,6 @@
 | Bread TV (720p) | 其他 | 1 |
 | CCTV+ 1 (600p) · 非全天 | 新闻 | 1 |
 | CCTV+ 2 (600p) · 非全天 | 新闻 | 1 |
-| CCTV-4 中文国际（美洲） | 综合 | 2 |
-| CCTV-4 中文国际（欧洲） | 综合 | 2 |
-| CGTN (1080p) | 新闻 | 1 |
-| CGTN Documentary (1080p) | 纪录 | 1 |
-| CGTN Global Biz (1080p) | 财经 | 1 |
-| China en Vivo (1080p) | 文化 | 1 |
-| China Travel (1080p) | 文化 | 1 |
-| Chine Merveille (1080p) | 文化 | 1 |
-| Close-Up China (1080p) | 文化 | 1 |
-| Discovering China (1080p) | 文化 | 1 |
 | 东方卫视国际版 | 综合 | 1 |
 | 湖南经视 | 综合 | 1 |
 | 江西少儿 | 动画 | 1 |
@@ -246,6 +236,32 @@
 | 南昌新闻综合 | 综合 | 1 |
 | TV BRICS Chinese (1080p) | 综合 | 1 |
 | VoA TV China (1080p) | 其他 | 1 |
-| CGTN Documentary English Ⓢ | 纪录 | 1 |
-| CGTN | 新闻 | 1 |
-| CGTN Español | 新闻 | 1 |
+| CCTV-4 中文国际（欧洲） | 其他 | 2 |
+| CCTV-5+ (1080p) | 其他 | 1 |
+| CGTN (1080p) | 其他 | 10 |
+| CGTN Documentary (1080p) | 其他 | 5 |
+| CGTN Spanish (720p) | 其他 | 4 |
+| Jiangsu Public & News Channel | 其他 | 1 |
+| Qinghai TV | 其他 | 1 |
+| Tonghua TV (1080p) | 其他 | 1 |
+| Xinjiang TV 3 | 其他 | 1 |
+| CCTV-4 中文国际（美洲） | 其他 | 3 |
+| 麻城综合 | 综合 | 1 |
+| 凌云综合 | 综合 | 2 |
+| 都安综合 | 综合 | 2 |
+| 苏州电影娱乐 | 影视 | 1 |
+| 杭州综合 | 综合 | 2 |
+| 三沙卫视 | 卫视 | 1 |
+| 湖州新闻综合 | 新闻 | 1 |
+| 嘉兴新闻综合 | 新闻 | 1 |
+| 温州新闻综合 | 新闻 | 1 |
+| 舟山新闻综合 | 新闻 | 1 |
+| CGTN Arabic | 新闻 | 1 |
+| CGTN French | 新闻 | 3 |
+| CGTN Global Biz | 财经 | 1 |
+| CGTN Russian | 新闻 | 1 |
+| China en Vivo | 文化 | 1 |
+| China Travel | 纪录 | 1 |
+| Chine Merveille | 文化 | 1 |
+| Close-Up China | 文化 | 1 |
+| Discovering China | 纪录 | 1 |

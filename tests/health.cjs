@@ -30,7 +30,8 @@ async function run(){
     const feed=page.locator('.feed').filter({hasText:'回环线路'})
     await manage()
     await page.getByLabel('自动更新',{exact:true}).selectOption('0')
-    for(const name of ['公共频道','国际新闻','全球频道 · IPTV-org','全球频道 · Free-TV','央视与卫视官网','国内地方台 · Live','国内地方台 · VB','国内地方台 · IPTV API']){
+    const enabled=await page.locator('.feed:has(button[title="停用"]) .feedName strong').allTextContents()
+    for(const name of enabled){
       await page.locator('.feed').filter({hasText:name}).getByTitle('停用',{exact:true}).click()
       await page.locator('.feed').filter({hasText:name}).getByTitle('启用',{exact:true}).waitFor()
     }

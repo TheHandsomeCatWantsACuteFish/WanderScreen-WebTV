@@ -15,8 +15,8 @@ async function run(){
     const history=globalThis.trace=[]
     session.defaultSession.webRequest.onBeforeRequest({urls:['https://*/*']},(r,reply)=>{
       const u=new URL(r.url)
-      const cancel=block==='all'||(block==='github'&&['iptv-org.github.io','raw.githubusercontent.com'].includes(u.hostname))
-      history.push([u.hostname,cancel])
+      const cancel=block==='all'||(block==='github'&&/(^|\.)(github\.io|github\.com|githubusercontent\.com)$/.test(u.hostname))
+      history.push([u.hostname,cancel,u.pathname])
       reply({cancel})
     })
   },block)
@@ -39,15 +39,19 @@ async function run(){
   await open()
   const logs=await requestLog()
   assert.ok(logs.some(x=>x[1])&&logs.some(x=>x[0].endsWith('jsdelivr.net')&&!x[1]))
+  for(const repo of ['gchust/iptv-daily','best-fan/iptv-sources','AdeelWajid/iptv_validated_list','CCSH/IPTV','bstillitano/free-iptv',
+    'GoonhoLee/koreaiptv-auto-updater','streamline-iptv/iptv-playlists','jnk22/kodinerds-iptv','skinred78/jp-iptv-epg']){
+    assert.ok(logs.some(([host,blocked,path])=>!blocked&&host.endsWith('jsdelivr.net')&&path.includes(repo+'@')),repo)
+  }
   const good=await summary()
   console.log('Auto update with GitHub blocked',JSON.stringify(good))
-  assert.equal(good.length,8)
+  assert.equal(good.filter(row=>row[0].endsWith(' · 多源')).length,18)
   assert.ok(good.every(row=>!row[2]))
-  assert.ok(good.filter(row=>row[1].includes('更新于')).length===7)
+  assert.equal(good.filter(row=>row[1].includes('更新于')).length,23)
   await page.screenshot({path:'.tools/cn6-settings.png'})
   await field('清单更新网络').selectOption('cdn')
   await probe('github')
-  await field('更新 全球频道 · IPTV-org').click()
+  await field('更新 美国 · 多源').click()
   await settle()
   const cdn=await requestLog()
   assert.ok(cdn.length&&!cdn.some(x=>x[1]))
@@ -57,8 +61,8 @@ async function run(){
   await field('收藏 兰州文旅').click()
   await open()
   await probe('all')
-  await field('更新 全球频道 · IPTV-org').click()
-  await page.locator('.feed').filter({hasText:'全球频道 · IPTV-org'}).getByText(/继续使用原清单/).waitFor()
+  await field('更新 美国 · 多源').click()
+  await page.locator('.feed').filter({hasText:'美国 · 多源'}).getByText(/继续使用原清单/).waitFor()
   await close()
   await page.reload()
   await field('取消收藏 兰州文旅').waitFor()
@@ -73,7 +77,7 @@ async function run(){
   const remaining=(await summary()).filter(row=>row[2]).map(row=>row[0])
   console.log('After first retry',remaining)
   if(remaining.length){
-    assert.deepEqual(remaining,['全球频道 · IPTV-org'])
+    assert.deepEqual(remaining,['美国 · 多源'])
     await clock(61000)
   }
   console.log('Recovered',await requestLog())

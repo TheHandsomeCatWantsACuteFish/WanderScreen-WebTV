@@ -65,6 +65,7 @@ app.whenReady().then(()=>{
   win.webContents.on('will-navigate',event=>event.preventDefault())
   win.webContents.on('will-attach-webview',event=>event.preventDefault())
   win.setMenu(null)
+  require('./broadcast.cjs')(win,ui,origin)
   // Official players have their own temporary session, no preload, and no app bridge.
   let station=null
   ipcMain.on('station',(event,url,external)=>{

@@ -4,7 +4,7 @@
   "description": "此时天涯-webTV · WanderScreen-WebTV",
   "main": "desktop/main.cjs",
   "private": true,
-  "version": "0.8.7",
+  "version": "0.8.8",
   "license": "MIT",
   "repository": {
     "type": "git",

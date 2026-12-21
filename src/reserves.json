@@ -48,7 +48,8 @@
       "https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8"
     ],
     "lines": [
-      "https://jmp2.uk/rok-0b4814b9a5e53029e2b9aba64ddc1df0.m3u8"
+      "https://jmp2.uk/rok-0b4814b9a5e53029e2b9aba64ddc1df0.m3u8",
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-6334a8e48a7b2a349d903b8c.m3u8"
     ]
   },
   {
@@ -122,7 +123,8 @@
       "https://amg01438-amg01438c45-vizio-us-9921.playouts.now.amagi.tv/playlist.m3u8"
     ],
     "lines": [
-      "https://wurlewscripps.global.transmit.live/hls/68faa8c23714adc3f0f25388/v1/scripps_laffmore_1/lg_us/latest/main/hls/playlist.m3u8"
+      "https://wurlewscripps.global.transmit.live/hls/68faa8c23714adc3f0f25388/v1/scripps_laffmore_1/lg_us/latest/main/hls/playlist.m3u8",
+      "https://amg01438-ewscrippscompan-laffmore-tablo-c9fo3.amagi.tv/playlist/amg01438-ewscrippscompan-laffmore-tablo/playlist.m3u8"
     ]
   },
   {
@@ -635,7 +637,8 @@
     ],
     "lines": [
       "https://vs-hls-push-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_sd_abr_v2.m3u8",
-      "https://jmp2.uk/plu-65d92a8c8b24c80008e285c0.m3u8"
+      "https://jmp2.uk/plu-65d92a8c8b24c80008e285c0.m3u8",
+      "https://wurlrainbowmedia.global.transmit.live/hls/68c49fa109574e8405506cb6/v1/amcnetworks_bbcnews_1/lg_us/latest/main/hls/playlist.m3u8"
     ]
   },
   {
@@ -757,7 +760,8 @@
     "lines": [
       "https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8",
       "https://jmp2.uk/plu-6401d85a49839300087b116c.m3u8",
-      "https://jmp2.uk/plu-645e7828e1979c00087b75b4.m3u8"
+      "https://jmp2.uk/plu-645e7828e1979c00087b75b4.m3u8",
+      "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00353-lionsgatestudio-moviesphere-lgus/playlist.m3u8"
     ]
   },
   {
@@ -772,7 +776,8 @@
       "https://amg00106-france24-france24-samsunguk-qvpp8.amagi.tv/playlist/amg00106-france24-france24-samsunguk/playlist.m3u8",
       "https://a-cdn.klowdtv.com/live2/france24_720p/playlist.m3u8",
       "https://dash3.antik.sk/live/test_france24_eng/playlist.m3u8",
-      "https://mumbai-edge.smartplaytv.in/france24/index.m3u8"
+      "https://mumbai-edge.smartplaytv.in/france24/index.m3u8",
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-678fe7959407a53556d3e8eb.m3u8"
     ]
   },
   {
@@ -782,7 +787,9 @@
       "https://i.mjh.nz/.r/sbs-euronews.m3u8"
     ],
     "lines": [
-      "https://jmp2.uk/plu-5ca1da6c593a5d78f0e7edce.m3u8"
+      "https://jmp2.uk/plu-5ca1da6c593a5d78f0e7edce.m3u8",
+      "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25080/euronews-en.m3u8",
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-60089d90f682a3002c348299.m3u8"
     ]
   },
   {
@@ -957,6 +964,89 @@
     ],
     "lines": [
       "https://live.lytv.com.cn/live/LYTV2.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "AnixePlus.de@SD",
+    "previous": [
+      "https://ma.anixa.tv/clips/stream/anixesd/index.m3u8"
+    ],
+    "lines": [
+      "https://wow.anixa.tv/live/anixesd/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "AristoTV.de@SD",
+    "previous": [
+      "https://ma.anixa.tv/clips/stream/aristo/index.m3u8"
+    ],
+    "lines": [
+      "https://wow.anixa.tv/live/aristo/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "it",
+    "id": "Italy|Italia 8 Prestige",
+    "previous": [
+      "https://5f22d76e220e1.streamlock.net/italia8prestige/italia8prestige/playlist.m3u8"
+    ],
+    "lines": [
+      "https://64b16f23efbee.streamlock.net/italia8prestige/italia8prestige/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "LoneStar.us@US",
+    "previous": [
+      "https://cineverse.g-mana.live/media/901011e7-9149-48cb-aabc-9218760e54fe/master.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-6196c9241d310bf925e02616.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "SkyRacing2.au@SD",
+    "previous": [
+      "https://skylivetab-new.akamaized.net/hls/live/2038781/sky2/index.m3u8"
+    ],
+    "lines": [
+      "https://636ffd31f0e12.streamlock.net/RacingStream2/RacingStream2/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CBSSportsGolazoNetwork.us@SD",
+    "previous": [
+      "https://dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8",
+      "https://proped3fhg87.airspace-cdn.cbsivideo.com/golazo-live-dai/master/golazo-live-dai.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-63a0e33a45264d000850ed7e.m3u8"
+    ]
+  },
+  {
+    "region": "jp",
+    "id": "rch_90.jp",
+    "previous": [
+      "https://cdn-apne1.tsv2.amagi.tv/linear/amg00882-euronewssa-euronewsengjp-rakutenjp/playlist.m3u8"
+    ],
+    "lines": [
+      "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25080/euronews-en.m3u8",
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-60089d90f682a3002c348299.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "TastemadeTravel.us@SD",
+    "previous": [
+      "https://d6ef3usc6d9cl.cloudfront.net/Tastemade_Travel.m3u8",
+      "https://tm-tmtar-xumo.amagi.tv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadetravelenglish24i-ono/playlist.m3u8"
     ]
   }
 ]

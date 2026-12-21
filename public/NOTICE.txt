@@ -428,3 +428,8 @@ https://github.com/wnhhh/iptv-list
 https://github.com/xN1ckuz/OpenIPTVItaly
 https://github.com/xkloveme/iptv-m3u
 https://github.com/zero-context/tv
+
+0.8.8 补充线路清单 / Additional playlist sources
+https://github.com/MarqueraPrime/iptv-org
+https://github.com/WildContagion/TV
+https://github.com/gcardinale/onairtv-playlist

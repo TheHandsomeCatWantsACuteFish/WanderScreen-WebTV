@@ -1,0 +1,993 @@
+snapshot_no,channel,directory_id,region,original_routes,original_probe,verified_085,verified_088,evidence_088,added_routes,auto_update_routes,added_sources,first_verified_088
+93,兰西综合,local:兰西综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+105,北安综合,local:北安综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+107,友谊综合,local:友谊综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+108,古县综合,local:古县综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+114,哈密三套,local:哈密三套.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+115,哈密二套,local:哈密二套.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+116,哈尔滨娱乐,local:哈尔滨娱乐.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+118,哈尔滨都市资讯,local:哈尔滨都市资讯.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+119,嘉荫综合,local:嘉荫综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+120,塔河综合,local:塔河综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+121,大兴安岭新闻综合,local:大兴安岭新闻综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+122,天祝综合,local:天祝综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+125,宁安综合,local:宁安综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+128,宝清综合,local:宝清综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+129,宾县综合,local:宾县综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+130,密山综合,local:密山综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+131,富裕综合,local:富裕综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+137,平遥新闻综合,local:平遥新闻综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+144,张掖新闻综合,local:张掖新闻综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+145,怀仁综合,local:怀仁综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+146,抚远综合,local:抚远综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+155,明水综合,local:明水综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+156,易门综合,local:易门综合.cn,cn,1,HTTP 403,no,no,unconfirmed,0,0,,no
+161,桂林新闻,local:桂林新闻.cn,cn,1,HTTP 403,no,no,unconfirmed,0,0,,no
+164,桦川综合,local:桦川综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+166,武清综合,local:武清综合.cn,cn,1,HTTP 403,no,no,unconfirmed,0,0,,no
+167,永昌综合,local:永昌综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+169,汾西综合,local:汾西综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+184,涟水综合,local:涟水综合.cn,cn,1,ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR,no,no,unconfirmed,0,0,,no
+188,甘肃公共,local:甘肃公共.cn,cn,1,HTTP 403,no,no,unconfirmed,0,0,,no
+190,甘肃都市,local:甘肃都市.cn,cn,1,HTTP 403,no,no,unconfirmed,0,0,,no
+192,秦安综合,local:秦安综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+196,绥滨综合,local:绥滨综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+199,肇州综合,local:肇州综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+211,西峰综合,local:西峰综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+217,通海电视台,local:通海电视台.cn,cn,1,HTTP 403,no,no,unconfirmed,0,0,,no
+225,陇川综合,local:陇川综合.cn,cn,1,HTTP 403,no,no,unconfirmed,0,0,,no
+227,集贤综合,local:集贤综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+230,麻栗坡,local:麻栗坡.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+237,鹿泉一套,local:鹿泉一套.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+238,任丘文娱,local:任丘文娱.cn,cn,2,HTTP 404 / HTTP 404,no,no,unconfirmed,0,0,,no
+239,平泉影视,local:平泉影视.cn,cn,1,HTTP 404,yes,yes,previous backup,0,0,,no
+240,清河新闻综合,local:清河新闻综合.cn,cn,2,HTTP 404 / HTTP 404,no,no,unconfirmed,0,0,,no
+244,Film Detective,VOD Movies (EN)|Film Detective,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+249,Stories – Rakuten TV,VOD Italy|Stories – Rakuten TV,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+250,Classico – Rakuten TV,VOD Italy|Classico – Rakuten TV,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+251,Thriller – Rakuten TV,VOD Italy|Thriller – Rakuten TV,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+252,Commedia – Rakuten TV,VOD Italy|Commedia – Rakuten TV,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+253,Documentari – Rakuten TV,VOD Italy|Documentari – Rakuten TV,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+254,Family – Rakuten TV,VOD Italy|Family – Rakuten TV,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+255,Romance – Rakuten TV,VOD Italy|Romance – Rakuten TV,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+256,Film Top – Rakuten TV,VOD Italy|Film Top – Rakuten TV,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+257,Drammatico – Rakuten TV,VOD Italy|Drammatico – Rakuten TV,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+258,Film d'azione – Rakuten TV,VOD Italy|Film d'azione – Rakuten TV,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+261,Canale Europa,VOD Italy|Canale Europa,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+263,Yamato Animation,VOD Italy|Yamato Animation,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+264,BBC Doctor Who,VOD Italy|BBC Doctor Who,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+267,Humanity Documentari,VOD Italy|Humanity Documentari,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+268,The Boat Show,VOD Italy|The Boat Show,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+269,Motor1TV,VOD Italy|Motor1TV,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+271,Teletubbies,VOD Italy|Teletubbies,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+273,SuperToons TV,VOD Italy|SuperToons TV,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+274,Planeta Junior,VOD Italy|Planeta Junior,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+275,MONDO TV KIDS,VOD Italy|MONDO TV KIDS,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+277,Clubbing TV,VOD Italy|Clubbing TV,unknown,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+278,Deluxe Lounge HD,VOD Italy|Deluxe Lounge HD,unknown,1,HTTP 404,no,no,unconfirmed,0,0,,no
+279,Full Moon,VOD Italy|Full Moon,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+280,Cinema Segreto,VOD Italy|Cinema Segreto,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+281,Bizzarro Movies,VOD Italy|Bizzarro Movies,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+283,WP,VOD Italy|WP,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+284,Risate all'italiana,VOD Italy|Risate all'italiana,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+285,Sofy.tv,VOD Italy|Sofy.tv,unknown,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+287,Bread TV (720p),BreadTV.cn@SD,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+295,江西影视,JiangxiMovieChannel.cn@SD,cn,1,HTTP 403,no,no,unconfirmed,0,0,,no
+309,Qinghai TV,QinghaiTV.cn@SD,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+310,Tonghua TV (1080p),TonghuaTV.cn@SD,cn,1,HTTP 567,no,no,unconfirmed,0,0,,no
+334,3TV (1080p) · 限地区,3TV.us@KTVK,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+340,30A Lionel Nation,30ALionelNation.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+341,30A Loomered TV,30ALoomeredTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+357,ABC (1080p),ABC.us@East,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+366,ABC KRGV-TV (720p),ABC.us@KRGVTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+370,ABC WBAY-TV (1080p) · 限地区,ABC.us@WBAYTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+371,ABC WBRZ-TV (480p),ABC.us@WBRZTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+375,ABC WFTV (1080p) · 限地区,ABC.us@WFTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+377,ABC WSB-TV (1080p) · 限地区,ABC.us@WSBTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+378,ABC WSOC-TV (1080p),ABC.us@WSOCTV,us,3,HTTP 401 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+382,ABC WWSB (1080p) · 限地区,ABC.us@WWSB,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+398,Access Humboldt (1080p),AccessHumboldt.us@SD,us,1,HTTP 503,no,no,unconfirmed,0,0,,no
+400,Access Sacramento Channel 17,AccessSacramentoChannel17.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+401,Access Tuolumne (720p),AccessTuolumne.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+411,Adult Swim (720p) [Not 24/7;Geo-blocked],AdultSwim.us@East,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+412,Adult Swim West (720p) [Not 24/7;Geo-blocked],AdultSwim.us@West,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+413,Adult Swim Aqua Teen Hunger Force (1080p) · 限地区,AdultSwimAquaTeenHungerForce.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+414,Adult Swim Black Jesus (1080p) [Not 24/7;Geo-blocked],AdultSwimBlackJesus.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+415,Adult Swim Channel 5 (1080p) · 限地区,AdultSwimChannel5.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+416,Adult Swim Dream Corp LLC (1080p) · 限地区,AdultSwimDreamCorpLLC.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+417,Adult Swim Infomercials (1080p) · 限地区,AdultSwimInfomercials.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+418,Adult Swim Last Stream On The Left (1080p) · 限地区,AdultSwimLastStreamOnTheLeft.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+419,Adult Swim Metalocalypse (1080p) · 限地区,AdultSwimMetalocalypse.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+420,Adult Swim Off The Air (1080p) · 限地区,AdultSwimOffTheAir.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+421,Adult Swim Primal (1080p) [Not 24/7;Geo-blocked],AdultSwimPrimal.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+422,Adult Swim Rick and Morty (1080p) · 限地区,AdultSwimRickandMorty.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+423,Adult Swim Robot Chicken (1080p) · 限地区,AdultSwimRobotChicken.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+424,Adult Swim Samurai Jack (1080p) · 限地区,AdultSwimSamuraiJack.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+425,Adult Swim The Eric Andre Show (1080p) [Not 24/7;Geo-blocked],AdultSwimTheEricAndreShow.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+426,Adult Swim The Venture Bros (1080p) · 限地区,AdultSwimTheVentureBros.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+427,Adult Swim Your Pretty Face Is Going To Hell (1080p) · 限地区,AdultSwimYourPrettyFaceIsGoingToHell.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+429,AFTV (1080p),AFTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+437,Alabama Weather Network (720p),AlabamaWeatherNetwork.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+453,AMP 1 (720p),AMP1.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+454,AMP 2 (720p),AMP2.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+457,Animation+ (1080p) · 限地区,AnimationPlus.us@SD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+463,ARTN TV (1080p) · 非全天,ARTNTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+464,Asian Culture TV (1080p),AsianCultureTV.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+466,Aspire TV Life (1080p),AspireTVLife.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+468,ATL 26,ATL26.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+473,AuroraTV (720p),AuroraTV.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+479,AXS TV (576p),AXSTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+482,Backstage (1080p),Backstage.us@SD,us,3,HTTP 403 / HTTP 403 / HTTP 403,yes,yes,previous backup,0,0,,no
+486,BATV (480p),BATV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+489,BATV Government TV (480p),BATVGovernmentTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+493,BBC Home & Garden (1080p),BBCHomeGarden.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+497,BEK News (720p),BEKNews.us@SD,us,1,HTTP 421,no,no,unconfirmed,0,0,,no
+498,BEK Sports West (720p),BEKSports.us@West,us,1,HTTP 421,no,no,unconfirmed,0,0,,no
+519,Billiard TV (1080p) · 限地区,BilliardTV.us@SD,us,1,HTTP 403,yes,yes,previous backup + new backup,1,0,iptvjs/m3u,no
+541,Brevard Government Access TV (720p),BrevardGovernmentAccessTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+552,CAN TV19 (1080p),CANTV19.us@SD,us,1,sample,yes,yes,original,0,0,,no
+556,Canela TV (1080p),CanelaTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+561,CBS KIRO-TV (1080p),CBS.us@KIROTV,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+562,CBS KMOV (1080p) · 限地区,CBS.us@KMOV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+564,CBS KOLD-TV (1080p) · 限地区,CBS.us@KOLDTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+570,CBS WANF (1080p) · 限地区,CBS.us@WANF,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+572,CBS WDBJ (1080p) · 限地区,CBS.us@WDBJ,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+574,CBS WFSB (1080p) · 限地区,CBS.us@WFSB,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+575,CBS WHIO-TV (1080p),CBS.us@WHIOTV,us,2,HTTP 401 / HTTP 403,no,no,unconfirmed,0,0,,no
+576,CBS WJAX-TV (1080p),CBS.us@WJAXTV,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+577,CBS WKYT-TV (1080p) · 限地区,CBS.us@WKYTTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+580,CBS WVLT-TV (1080p) · 限地区,CBS.us@WVLTTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+596,CBS Sports Golazo Network (720p),CBSSportsGolazoNetwork.us@SD,us,2,HTTP 403 / HTTP 500,no,yes,new backup,1,1,MarqueraPrime/iptv-org,yes
+599,Celebrity Name Game (1080p) · 限地区,CelebrityNameGame.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+606,Channel One (United States),ChannelOne.us@SD,us,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+624,City of Fairfield Channel 26 (720p) · 限地区,CityofFairfieldChannel26.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+626,City of Loveland TV (1080p),CityofLovelandTV.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+632,CityTV Lakewood (720p),CityTVLakewood.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+635,Clarity 4K (2160p) · 限地区,Clarity4K.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+644,Cloudflare TV (720p),CloudflareTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+655,CNN (720p),CNN.us@SD,us,4,HTTP 404 / HTTP 403 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+657,CNN Headlines (1080p) · 限地区,CNNHeadlines.us@SD,us,1,HTTP 401,yes,yes,previous backup,0,0,,no
+659,Cold Case Files (1080p) · 限地区,ColdCaseFiles.us@SD,us,2,HTTP 403 / HTTP 401,no,no,unconfirmed,0,0,,no
+660,Collier TV (720p),CollierTV.us@SD,us,1,HTTP 500,no,no,unconfirmed,0,0,,no
+667,Community 12TV (720p),Community12TV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+668,CommunityTV Channel 189 (1080p) · 限地区,CommunityTVChannel189.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+670,Contra Costa TV · 限地区,ContraCostaTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+677,CreaTV Channel 15 (720p),CreaTVChannel15.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+678,CreaTV Channel 27 (720p),CreaTVChannel27.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+679,CreaTV Channel 28 (720p),CreaTVChannel28.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+680,CreaTV Channel 30 (720p),CreaTVChannel30.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+692,CVC Education (480p),CVCEducation.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+693,CVC Government (480p),CVCGovernment.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+694,CVC Public (480p),CVCPublic.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+706,Dega TV (720p) · 非全天,DegaTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+711,Designated Survivor (1080p) · 限地区,DesignatedSurvivor.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+722,Docurama (1080p),Docurama.us@SD,us,3,CERT_HAS_EXPIRED / ECONNRESET / HTTP 502,no,no,unconfirmed,0,0,,no
+730,E! Keeping Up (1080p),EKeepingUp.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+731,Ebony TV by Lionsgate (1080p) · 限地区,EbonyTVbyLionsgate.us@SD,us,3,HTTP 403 / HTTP 401 / HTTP 403,no,no,unconfirmed,0,0,,no
+734,El Rey,ElRey.us@SD,us,1,HTTP 400,no,no,unconfirmed,0,0,,no
+735,Electric Now (720p),ElectricNow.us@SD,us,3,ECONNRESET / HTTP 403 / HTTP 401,yes,yes,previous backup,0,0,,no
+739,Escambia County TV (720p),EscambiaCountyTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+747,Fashion Finds (720p),FashionFinds.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+748,Fast TV (720p),FastTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+750,FCTV (1080p),FCTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+754,FGTV (United States),FGTV.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+755,FilAmTV Network (1080p),FilAmTVNetwork.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+756,FilmRise Forensic Files (720p) · 限地区,FilmRiseForensicFiles.us@SD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+757,FINTECH.TV (1080p),FINTECHTV.us@HD,us,1,sample,yes,yes,original,0,0,,no
+768,Fox KMSP-TV (1080p) · 限地区,Fox.us@KMSPTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+774,Fox KVVU-TV (1080p) · 限地区,Fox.us@KVVUTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+776,Fox WALA-TV (1080p) · 限地区,Fox.us@WALATV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+777,Fox WBRC (1080p) · 限地区,Fox.us@WBRC,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+778,Fox WDRB (1080p),Fox.us@WDRB,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+782,Fox WHNS (1080p) · 限地区,Fox.us@WHNS,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+789,Fox WVUE-DT (1080p) · 限地区,Fox.us@WVUEDT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+790,Fox WXIX-TV (1080p) · 限地区,Fox.us@WXIXTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+794,Fox Deportes (720p),FoxDeportes.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+795,Fox News Channel (1080p),FoxNewsChannel.us@SD,us,2,HTTP 404 / HTTP 403,no,no,unconfirmed,0,0,,no
+800,Fox Weather WFLD (1080p) · 限地区,FoxWeather.us@WFLD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+804,Freebie TV (720p) · 非全天,FreebieTV.us@SD,us,1,HTTP 504,no,no,unconfirmed,0,0,,no
+807,Fubo Sports Network (1080p),FuboSportsNetwork.us@SD,us,2,HTTP 403 / HTTP 403,yes,yes,previous backup,0,0,,no
+810,G10TV (1080p),G10TV.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+811,Galavision East HD (1080p) · 限地区,Galavision.us@EastHD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+812,Galavision West HD (1080p) · 限地区,Galavision.us@WestHD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+813,Galveston County TV (720p) · 非全天,GalvestonCountyTV.us@SD,us,1,HTTP 503,no,no,unconfirmed,0,0,,no
+819,GCO.tv (1080p),GCOtv.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+822,Gillette Public Access Television Channel 189,GillettePublicAccessTelevisionChannel189.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+823,Gillette Public Access Television Channel 190,GillettePublicAccessTelevisionChannel190.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+824,Gillette Public Access Television Channel 192,GillettePublicAccessTelevisionChannel192.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+827,Glendale TV (720p) · 限地区,GlendaleTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+831,Golf Channel (United States) (576p),GolfChannel.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+833,GoTraveler (1080p) · 限地区,GoTraveler.us@SD,us,2,ECONNRESET / HTTP 403,no,no,unconfirmed,0,0,,no
+844,Hasbro Legends (1080p) · 限地区,HasbroLegends.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+846,HBTV (720p),HBTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+852,HerSphere (1080p) · 限地区,HerSphere.us@SD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+857,HKTV (1080p) · 限地区,HKTV.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+870,Humor Mill (1080p),HumorMill.us@SD,us,2,empty-list / HTTP 502,no,no,unconfirmed,0,0,,no
+871,Hungry (720p),Hungry.us@SD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+890,Journy (720p),Journy.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+891,Judge Faith (1080p) · 限地区,JudgeFaith.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+897,Kaloopy TV (1080p),KaloopyTV.us@SD,us,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+899,KBEV (1080p),KBEV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+900,KBRI-8 (720p),KBRI8.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+901,KCAT (1080p),KCAT.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+902,Kentucky Educational Television WKMJ-TV (480p),KentuckyEducationalTelevision.us@WKMJTV,us,1,empty-list,no,no,unconfirmed,0,0,,no
+903,Kentucky Educational Television WKPC-TV (480p),KentuckyEducationalTelevision.us@WKPCTV,us,1,empty-list,no,no,unconfirmed,0,0,,no
+905,Ketchup TV (720p),KetchupTV.us@SD,us,1,HTTP 400,no,no,unconfirmed,0,0,,no
+906,Kevin Hart's LOL! Network (1080p) · 限地区,KevinHartsLOLNetwork.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+907,KFON TV (720p) · 限地区,KFONTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+914,KOCT Channel 18 (720p),KOCTChannel18.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+915,KOCT Channel 19 (720p),KOCTChannel19.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+917,KRGV-TV 5.2 (720p) · 限地区,KRGVTV52.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+920,LA CityView 35 (1080p),LACityView35.us@SD,us,1,HTTP 500,no,no,unconfirmed,0,0,,no
+921,La Que Buena Atlanta,LaQueBuenaAtlanta.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+924,Laff More (1080p) · 限地区,LaffMore.us@HD,us,1,HTTP 403,yes,yes,previous backup + new backup,1,1,WildContagion/TV,no
+926,LakeFront TV (720p),LakeFrontTV.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+927,Lakewood Channel 8 (720p),LakewoodChannel8.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+928,Las Vegas Tonight with Dale Davidson (1080p),LasVegasTonightwithDaleDavidson.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+929,Latino Channel TV (1080p),LatinoChannelTV.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+930,LATV (1080p) · 限地区,LATV.us@SD,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+940,Little Guyana TV (1080p),LittleGuyanaTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+942,Littleton 8 TV (1080p),Littleton8TV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+945,Local Now (720p) · 限地区,LocalNow.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+946,Localish (1080p),Localish.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+948,Lone Star (1080p),LoneStar.us@SD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+949,Lost Cartoon Treasures (480p),LostCartoonTreasures.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+952,Love Thy Neighbor (1080p) · 限地区,LoveThyNeighbor.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+953,Lucas & Friends,LucasFriends.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+954,Lucky Dog (720p),LuckyDog.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+957,MagellanTV Now (1080p),MagellanTVNow.us@SD,us,3,HTTP 403 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+958,Magnificent Movies Network,MagnificentMoviesNetwork.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+959,Marquee Sports Network (576p),MarqueeSportsNetwork.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+975,MCN6 Arts Channel (1080p) · 非全天,MCN6ArtsChannel.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+976,MCN6 Main Channel (1080p) · 非全天,MCN6MainChannel.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+977,MCN6 Music Channel (1080p) · 非全天,MCN6MusicChannel.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+978,MCPSS TV (720p),MCPSSTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+980,Merit Street (1080p),MeritStreet.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+990,Military History (720p),MilitaryHistory.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+994,MNT KCTV (1080p) · 限地区,MNT.us@KCTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+995,MNT KPTV (1080p) · 限地区,MNT.us@KPTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+998,Monroe Community Media Education Channel (1920p),MonroeCommunityMediaEducationChannel.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+999,Monroe Community Media Public Access Channel (1920p),MonroeCommunityMediaPublicAccessChannel.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+1005,Movies! (480p),Movies.us@SD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+1011,MS NOW (432p),MSNOW.us@SD,us,2,HTTP 404 / HTTP 403,no,no,unconfirmed,0,0,,no
+1013,MSTV (1080p),MSTV.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+1038,NBC KXAS-TV (1080p),NBC.us@KXASTV,us,1,sample,no,yes,original,0,0,,yes
+1042,NBC WJAR (1080p),NBC.us@WJAR,us,1,sample,yes,yes,original,0,0,,no
+1043,NBC WKYC (1080p),NBC.us@WKYC,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1045,NBC WMC-TV (1080p) · 限地区,NBC.us@WMCTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1049,NBC WPXI (1080p),NBC.us@WPXI,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1050,NBC WSMV-TV (1080p) · 限地区,NBC.us@WSMVTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1052,NBC WTVJ (1080p),NBC.us@WTVJ,us,1,HTTP 503,no,no,unconfirmed,0,0,,no
+1058,NCM Educational & Kids Channel,NCMEducationalKidsChannel.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+1059,NCM Government & Politics Channel,NCMGovernmentPoliticsChannel.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+1060,NCM Main Channel,NCMMainChannel.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+1064,News12+ Connecticut (1080p) · 限地区,News12PlusConnecticut.us@HD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1065,News12+ Hudson Valley (1080p) · 限地区,News12PlusHudsonValley.us@HD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1066,News12+ Long Island (1080p) · 限地区,News12PlusLongIsland.us@HD,us,2,unsupported-link / HTTP 408,no,no,unconfirmed,0,0,,no
+1067,News12+ New Jersey (1080p) · 限地区,News12PlusNewJersey.us@HD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1068,News12+ New York (1080p) · 限地区,News12PlusNewYork.us@HD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1069,News12 Bronx (1080p) · 限地区,News12Bronx.us@SD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1070,News12 Brooklyn (720p) · 限地区,News12Brooklyn.us@SD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1071,News12 Conneticut (1080p) · 限地区,News12Conneticut.us@SD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1072,News12 Hudson Valley (1080p) · 限地区,News12HudsonValley.us@SD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1073,News12 Long Island (1080p) · 限地区,News12LongIsland.us@SD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1074,News12 New Jersey (1080p) · 限地区,News12NewJersey.us@SD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1076,News12 Westchester (1080p) · 限地区,News12Westchester.us@SD,us,1,HTTP 408,no,no,unconfirmed,0,0,,no
+1084,Newsy (1080p),Newsy.us@SD,us,2,HTTP 403 / HTTP 500,yes,yes,previous backup,0,0,,no
+1087,NHRA TV (1080p),NHRATV.us@SD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+1099,NYXT (1080p),NYXT.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+1101,OAN Plus KPVM-LD (1080p),OANPlus.us@KPVMLD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1116,Overcomers TV (720p),OvercomersTV.us@SD,us,2,HTTP 404 / HTTP 404,no,no,unconfirmed,0,0,,no
+1117,Overtime (1080p),Overtime.us@SD,us,2,HTTP 502 / HTTP 504,no,no,unconfirmed,0,0,,no
+1119,Pacific Island Network (1080p),PacificIslandNetwork.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1131,PBS (1080p) · 限地区,PBS.us@East,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1133,PBS KETS · 限地区,PBS.us@KETS,us,1,empty response,no,no,unconfirmed,0,0,,no
+1134,PBS KHET (1080p) · 非全天,PBS.us@KHET,us,1,empty response,no,no,unconfirmed,0,0,,no
+1135,PBS KMOS-TV (1080p) · 限地区,PBS.us@KMOSTV,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1137,PBS KUON-TV (1080p) · 限地区,PBS.us@KUONTV,us,1,empty response,no,no,unconfirmed,0,0,,no
+1141,PBS WNJT (1080p) · 非全天,PBS.us@WNJT,us,1,empty response,no,no,unconfirmed,0,0,,no
+1145,PBS Kids Eastern/Central (720p),PBSKidsEasternCentral.us@SD,us,1,empty-list,no,no,unconfirmed,0,0,,no
+1150,PBS Retro (1080p) · 限地区,PBSRetro.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1151,PBS Travel (1080p),PBSTravel.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1153,PCT Channel 27 (720p),PCTChannel27.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1164,Pickleball TV (1080p) · 限地区,PickleballTV.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1165,PixL TV (720p),PixLTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1213,pocket.watch (1080p),pocketwatch.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1216,Pomona Internet Streaming Channel (720p),PomonaInternetStreamingChannel.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+1217,Popstar! TV (1080p) · 非全天,PopstarTV.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+1218,Popular Science (1080p) · 限地区,PopularScience.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1222,PSD TV (720p),PSDTV.us@SD,us,1,HTTP 502,no,no,unconfirmed,0,0,,no
+1224,Pure Flix TV (1080p) · 限地区,PureFlixTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1230,Radio Tele Kajou (480p) · 非全天,RadioTeleKajou.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1243,Retro TV (720p) · 限地区,RetroTV.us@East,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1246,REV'N Action (720p) · 限地区,REVNAction.us@SD,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1249,Revry News (720p) · 非全天,RevryNews.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+1251,RFD-TV,RFDTV.us@SD,us,1,HTTP 503,no,no,unconfirmed,0,0,,no
+1258,Rocky Hill Channel 16 (480p),RockyHillChannel16.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1270,Samsung Wildlife (720p) · 限地区,SamsungWildlife.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1278,SF Commons 29 (480p),SFCommons29.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+1279,SF Commons 76 (480p),SFCommons76.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+1283,SGTV (1080p),SGTV.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+1284,Shabakeh 7,Shabakeh7.us@SD,us,1,sample,yes,yes,original,0,0,,no
+1285,Shemaroo Bollywood (1080p),ShemarooBollywood.us@SD,us,3,HTTP 500 / HTTP 404 / HTTP 500,yes,yes,previous backup,0,0,,no
+1286,Shin-chan (720p),Shinchan.us@SD,us,1,ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR,no,no,unconfirmed,0,0,,no
+1287,Shout! Factory TV (1080p),ShoutFactoryTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1301,Sony Canal Novelas,SonyCanalNovelas.us@SD,us,1,HTTP 504,no,no,unconfirmed,0,0,,no
+1305,Space Science Now (1080p) · 限地区,SpaceScienceNow.us@SD,us,1,HTTP 401,no,no,unconfirmed,0,0,,no
+1315,STAR RADIO SHOW TV (1080p),STARRADIOSHOWTV.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1321,Stockton Gov TV (720p),StocktonGovTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1325,Stryk TV (1080p),StrykTV.us@HD,us,2,ECONNRESET / ECONNRESET,no,no,unconfirmed,0,0,,no
+1331,Talkin Live Classics TV (480p),TalkinLiveClassicsTV.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1335,Tapesh 2,Tapesh2.us@SD,us,1,ERR_TLS_CERT_ALTNAME_INVALID,yes,yes,previous backup,0,0,,no
+1337,Tastemade Travel (1080p),TastemadeTravel.us@SD,us,2,HTTP 403 / HTTP 403,no,yes,new backup,1,1,WildContagion/TV,yes
+1338,TBCN (480p),TBCN.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+1342,TBS (720p) · 限地区,TBS.us@East,us,4,HTTP 403 / HTTP 403 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1343,TBS West (720p) · 限地区,TBS.us@West,us,4,HTTP 403 / HTTP 403 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1344,TCM (United States) West (720p) · 限地区,TCM.us@West,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1345,TED (1080p),TED.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1348,Tele Pam (1080p),TelePam.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+1349,TeleMIX (720p),TeleMIX.us@SD,us,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+1350,Telemundo Al Dia (720p),TelemundoAlDia.us@HD,us,2,HTTP 504 / HTTP 400,no,no,unconfirmed,0,0,,no
+1365,The Burbank Channel (720p),TheBurbankChannel.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1368,The City of Marina (720p),TheCityofMarina.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1371,The CW WWBT (1080p) · 限地区,TheCW.us@WWBT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1373,The Doctors (720p) · 限地区,TheDoctors.us@HD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+1380,The Monterey Channel (720p),TheMontereyChannel.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1383,The Peninsula Channel (720p),ThePeninsulaChannel.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1397,Thornton 8 (1080p),Thornton8.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+1402,TMZ (1080p) · 限地区,TMZ.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1403,TNT (United States) West (720p) · 限地区,TNT.us@West,us,4,HTTP 403 / HTTP 403 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1411,Tribeca Channel (1080p) · 限地区,TribecaChannel.us@SD,us,2,HTTP 401 / HTTP 403,no,no,unconfirmed,0,0,,no
+1412,True Crime Network (1080p) · 限地区,TrueCrimeNetwork.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1414,True History (720p),TrueHistory.us@SD,us,1,sample,yes,yes,original,0,0,,no
+1415,truTV (720p) · 限地区,truTV.us@East,us,4,HTTP 403 / HTTP 403 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1416,truTV West (720p) · 限地区,truTV.us@West,us,4,HTTP 403 / HTTP 403 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1418,TUDN (United States) (1080p) · 限地区,TUDN.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1434,TVS Film Noir Network (720p),TVSFilmNoirNetwork.us@SD,us,1,not-hls,no,no,unconfirmed,0,0,,no
+1458,TVSA Public Channel (720p),TVSAPublicChannel.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1462,UniMas KFTR-DT (1080p) · 限地区,UniMas.us@KFTRDT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1463,UniMas KUVN-DT (1080p),UniMas.us@KUVNDT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1464,UniMas WFUT-DT (720p) · 限地区,UniMas.us@WFUTDT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1465,UniMas WXTV-DT (1080p),UniMas.us@WXTVDT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1466,Univision (1080p) · 限地区,Univision.us@East,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1467,Univision KMEX-DT (1080p) · 限地区,Univision.us@KMEXDT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1468,Univision West (1080p) · 限地区,Univision.us@West,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1469,Univision WGBO-DT (2160p),Univision.us@WGBODT,us,1,HTTP 405,no,no,unconfirmed,0,0,,no
+1472,Vallenato Internacional (720p) · 非全天,VallenatoInternacional.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+1474,VCAT (480p),VCAT.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+1475,Vegas Life TV (1080p),VegasLifeTV.us@HD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1481,Vevo Hip Hop (1080p),VevoHipHop.us@SD,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1485,Vevo Retro Rock (1080p),VevoRetroRock.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1492,VSCTV (1080p),VSCTV.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1495,WACX 55.1 (720p),WACX551.us@SD,us,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+1517,Willamette Falls Media Center (1080p),WillametteFallsMediaCenter.us@SD,us,1,sample,yes,yes,original,0,0,,no
+1518,Willow (720p),Willow.us@SD,us,2,HTTP 404 / HTTP 404,no,no,unconfirmed,0,0,,no
+1523,Wired2FishTV (720p) · 限地区,Wired2FishTV.us@SD,us,1,HTTP 403,yes,yes,previous backup,0,0,,no
+1524,WITN22 (1080p) · 非全天,WITN22.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+1531,WPLG 10.1 (720p),WPLG101.us@HD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1532,WPS-TV (360p),WPSTV.us@SD,us,1,empty-list,no,no,unconfirmed,0,0,,no
+1533,WSOC Now (1080p) · 限地区,WSOCNow.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1544,Youtoo America KVVB-LD (1080p) · 非全天,YoutooAmerica.us@KVVBLD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1548,Yuma77,Yuma77.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+1551,Zarin TV (1080p),ZarinTV.us@SD,us,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+1552,Zoom News (720p),ZoomNews.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1555,A&E Latin America Brazil (720p),AELatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1566,Cartoon Cartoons (720p),CartoonCartoons.us@SD,us,1,sample,yes,yes,original,0,0,,no
+1567,Cartoon Network Latin America,CartoonNetworkLatinAmerica.us@SouthAtlanticHD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1574,Clubbing TV France,ClubbingTV.us@France,us,1,HTTP 504,no,no,unconfirmed,0,0,,no
+1579,DHE (1080p),DHE.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1581,Discovery Family (720p),DiscoveryFamily.us@East,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1586,Discovery World Brazil (720p) · 限地区,DiscoveryWorld.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1587,DreamWorks Channel Latin America (1080p),DreamWorksChannelLatinAmerica.us@SD,us,2,ERR_TLS_CERT_ALTNAME_INVALID / HTTP 403,no,no,unconfirmed,0,0,,no
+1588,DreamWorks Channel Latin America (1080p),DreamWorksChannelLatinAmerica.us@Panregional,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1590,ESPN 2 Latin America Argentina,ESPN2LatinAmerica.us@Argentina,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1591,ESPN 3 Latin America Argentina,ESPN3LatinAmerica.us@Argentina,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1592,ESPN 5 Latin America (720p),ESPN5LatinAmerica.us@South,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1593,ESPN 7 Latin America (1080p),ESPN7LatinAmerica.us@SD,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1594,ESPN Latin America Argentina,ESPNLatinAmerica.us@Argentina,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1595,ESPN Latin America Mexico,ESPNLatinAmerica.us@Mexico,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1599,FX Latin America South,FXLatinAmerica.us@South,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1603,HBO Mundi Latin America,HBOMundiLatinAmerica.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1608,HGTV Asia (1080p),HGTVAsia.us@SD,us,1,ended,no,no,unconfirmed,0,0,,no
+1620,National Geographic Latin America (1080p),NationalGeographicLatinAmerica.us@Panregional,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1623,NOW News Global (720p),NewsoftheWorld.us@Global,us,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+1647,TLC Latin America Brazil (720p),TLCLatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1649,TNT Latin America Brazil (720p) · 限地区,TNTLatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1650,TNT Latin America South,TNTLatinAmerica.us@South,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1651,TNT Novelas (1080p),TNTNovelas.us@Panregional,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1653,TNT Series Latin America South,TNTSeriesLatinAmerica.us@South,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1662,WLTV-DT1 (1080p) · 限地区,Univision.us@WLTVDT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1663,ESPN Latin America (1080p),ESPNLatinAmerica.us@South,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1664,ESPN 3 Latin America (1080p),ESPN3LatinAmerica.us@South,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1665,ESPN 4 Latin America (1080p),ESPN4LatinAmerica.us@South,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1668,Riah TV (720p),RiahTV.us@HD,us,1,sample,yes,yes,original,0,0,,no
+1669,Discovery Channel Latin America Brazil (720p),DiscoveryChannelLatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1670,Discovery Science Latin America Brazil (720p),DiscoveryScienceLatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1671,Discovery Turbo Latin America Brazil (720p),DiscoveryTurboLatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1672,HGTV Latin America Brazil (720p),HGTVLatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1674,TCM Latin America Brazil (720p),TCMLatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1675,Warner Channel Brazil (720p),WarnerChannel.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1676,TNT Novelas Brazil (720p),TNTNovelas.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1677,TNT Series Latin America Brazil (720p),TNTSeriesLatinAmerica.us@Brazil,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1685,Rev'n,RevnTV.us,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1687,CBS News,CBSNews.us,us,1,HTTP 400,yes,yes,previous backup,0,0,,no
+1688,NASA TV Media,NASATVMedia.us,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1694,Cartoon Network,CartoonNetwork.us@East,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1698,Discovery Turbo,DiscoveryTurbo.us@SD,us,1,HTTP 401,no,no,unconfirmed,0,0,,no
+1700,Dog Whisperer,DogWhisperer.us@UK,us,2,HTTP 403 / HTTP 401,no,no,unconfirmed,0,0,,no
+1702,DUST,DUST.us@SD,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1720,The CW (East),TheCW.us@KWCHDT,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1723,TNT,TNT.us@East,us,4,HTTP 403 / HTTP 403 / HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1725,VICE TV,VICETV.us@SD,us,2,sample / HTTP 403,yes,yes,original,0,0,,no
+1742,Atlanta Channel,AtlantaChannel.us@SD,us,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+1745,Baby Shark TV · Poland,BabySharkTV.us@Poland,us,1,sample,yes,yes,original,0,0,,no
+1773,Cops · Poland,Cops.us@Poland,us,1,HTTP 504,no,no,unconfirmed,0,0,,no
+1797,FloHockey,FloHockey.us@HD,us,1,sample,yes,yes,original,0,0,,no
+1810,ICC plus,ICCplus.us@SD,us,1,HTTP 404,no,no,unconfirmed,0,0,,no
+1823,KNOV-CD 41.1,KNOVCD411.us@HD,us,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+1830,Lone Star · US,LoneStar.us@US,us,1,HTTP 403,no,yes,new backup,1,0,iptvjs/m3u,yes
+1838,McLeod's Daughters · UK,McLeodsDaughters.us@UK,us,1,HTTP 403,no,no,unconfirmed,0,0,,no
+1879,NBA TV,NBATV.us@SD,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+1971,Pluto TV Investigacao · BR,PlutoTVInvestigacao.us@BR,us,1,protected,yes,yes,original,0,0,,no
+2048,South Park: Coleccion Kyle · LatAm,SouthParkColeccionKyle.us@LatAm,us,1,protected,yes,yes,original,0,0,,no
+2051,South Park: Kenny Collection · CA,SouthParkKennyCollection.us@CA,us,1,protected,yes,yes,original,0,0,,no
+2054,South Park: Welcome to Canada! · CA,SouthParkWelcometoCanada.us@CA,us,1,protected,yes,yes,original,0,0,,no
+2064,Tastemade en Espanol,TastemadeenEspanol.us@SD,us,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2065,TCM · East,TCM.us@East,us,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+2071,The New Detectives · LatAm,TheNewDetectives.us@LatAm,us,1,protected,yes,yes,original,0,0,,no
+2073,The Pet Collective · Brazil,ThePetCollective.us@Brazil,us,1,protected,yes,yes,original,0,0,,no
+2080,Three's Company · CA,ThreesCompany.us@CA,us,1,protected,yes,yes,original,0,0,,no
+2084,Turma da Monica · Brazil,TurmadaMonica.us@Brazil,us,1,protected,yes,yes,original,0,0,,no
+2098,Anand TV (United Kingdom) (720p) · 非全天,AnandTV.uk@SD,uk,1,sample,yes,yes,original,0,0,,no
+2101,BBC One Scotland (540p) · 限地区,BBCOne.uk@Scotland,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2103,BBC Two Northern Ireland (540p) · 限地区,BBCTwo.uk@NorthernIreland,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2104,Blaze (576p) · 限地区,Blaze.uk@SD,uk,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+2111,Der TV,DerTV.uk@SD,uk,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2118,Foodxp (1080p),Foodxp.uk@SD,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2119,Garshom TV (360p) · 非全天,GarshomTV.uk@SD,uk,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2122,GREAT! romance (1080p),GREATromance.uk@UK,uk,2,HTTP 403 / sample,yes,yes,original,0,0,,no
+2123,Hala London (1080p),HalaLondon.uk@SD,uk,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2131,Magnavision TV (720p),MagnavisionTV.uk@SD,uk,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2135,Mr Bean Live Action (1080p),MrBeanLiveAction.uk@SD,uk,1,HTTP 401,yes,yes,previous backup,0,0,,no
+2138,Nolly Africa (1080p),NollyAfrica.uk@SD,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2143,Pop Up (1080p) · 限地区,PopUp.uk@SD,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2150,Sky Sports F1 (720p),SkySportsF1.uk@SD,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2151,Sky Sports News (576p),SkySportsNews.uk@SD,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2152,Sky Sports NFL (720p),SkySportsNFL.uk@SD,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2163,The Chat Show Channel (1080p),TheChatShowChannel.uk@SD,uk,2,ECONNRESET / HTTP 403,no,no,unconfirmed,0,0,,no
+2167,Together TV · 限地区,TogetherTV.uk@SD,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2177,Zee One (1080p),ZeeOne.uk@UK,uk,3,HTTP 404 / HTTP 504 / HTTP 403,no,no,unconfirmed,0,0,,no
+2181,BabyTV Turkiye · 限地区,BabyTV.uk@Turkiye,uk,1,HTTP 401,no,no,unconfirmed,0,0,,no
+2193,Frecuencia Musical TV · 非全天,FMTV.uk@SD,uk,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2198,S4C (1080p) · 限地区,S4C.uk@SD,uk,2,HTTP 403 / HTTP 404,no,no,unconfirmed,0,0,,no
+2199,Simaye Azadi (1080p),SimayeAzadi.uk@SD,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2203,BBC One Ⓖ,BBCOne.uk,uk,1,HTTP 403,yes,yes,previous backup,0,0,,no
+2204,STV Ⓖ,STV.uk,uk,1,HTTP 400,no,no,unconfirmed,0,0,,no
+2205,BBC Alba Ⓖ,BBCAlba.uk,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2206,BBC Four Ⓖ,BBCFour.uk,uk,1,HTTP 403,yes,yes,previous backup,0,0,,no
+2207,BBC Scotland Ⓢ Ⓖ,BBCScotland.uk,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2208,BBC Three Ⓖ,BBCThree.uk,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2210,CBBC Ⓖ,CBBC.uk,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2211,CBeebies Ⓖ,CBeebies.uk,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2212,BBC Parliament Ⓢ Ⓖ,BBCParliament.uk,uk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2213,Sky News Ⓖ,SkyNews.uk,uk,1,HTTP 403,yes,yes,previous backup,0,0,,no
+2215,NHK World Japan,NHKWorldJapan.jp,uk,1,HTTP 404,yes,yes,previous backup,0,0,,no
+2217,BBC Radio 1,BBCRadio1.uk,uk,1,HTTP 500,no,no,unconfirmed,0,0,,no
+2218,BBC Radio 2,BBCRadio2.uk,uk,1,unsupported-link,no,no,unconfirmed,0,0,,no
+2219,BBC Radio 3,BBCRadio3.uk,uk,1,unsupported-link,no,no,unconfirmed,0,0,,no
+2220,BBC Radio 4,BBCRadio4FM.uk,uk,1,unsupported-link,no,no,unconfirmed,0,0,,no
+2221,BBC Radio 5 Live,BBCRadio5Live.uk,uk,1,unsupported-link,no,no,unconfirmed,0,0,,no
+2222,BBC Radio 6 Music,BBCRadio6Music.uk,uk,1,unsupported-link,no,no,unconfirmed,0,0,,no
+2223,BBC Radio 1Xtra,BBCRadio1Xtra.uk,uk,1,unsupported-link,no,no,unconfirmed,0,0,,no
+2224,BBC Radio 4 Extra,BBCRadio4Extra.uk,uk,1,HTTP 500,no,no,unconfirmed,0,0,,no
+2225,BBC Radio 5 Sports Extra,BBCRadio5SportsExtra.uk,uk,1,unsupported-link,no,no,unconfirmed,0,0,,no
+2226,BBC Asian Network,BBCRadioAsianNetwork.uk,uk,1,unsupported-link,no,no,unconfirmed,0,0,,no
+2232,Now 80s,Now80s.uk@Poland,uk,1,sample,yes,yes,original,0,0,,no
+2236,BBC Drama · US,BBCDrama.uk@US,uk,1,sample,yes,yes,original,0,0,,no
+2242,Jail,Jail.uk@SD,uk,1,HTTP 504,yes,yes,previous backup,0,0,,no
+2249,Fuji TV · 非全天,FujiTV.jp@JOCXDTV,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2250,NHK General TV JOJG-DTV (1080i),NHKGeneralTV.jp@JOJGDTV,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2251,Nippon TV,NipponTV.jp@JOAXDTV,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2253,Sakuranbo TV (1080i),SakuranboTV.jp@JOCYDTV,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2255,TV Asahi · 非全天,TVAsahi.jp@JOEXDTV,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2256,TV Tokyo,TVTokyo.jp@JOTXDTV,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2257,TV-U Yamagata (1080i),TVUYamagata.jp@JOWIDTV,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2259,YTS Yamagata TV (1080i),YTSYamagataTV.jp@JOYIDTV,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2261,NHK総合 (東京) Ⓖ,JOAKDTV.jp,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2262,TBSテレビ Ⓖ,JORXDTV.jp,jp,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2263,TOKYO MX チャンネル,日本 / Japan|TOKYO MX チャンネル,jp,1,HTTP 504,no,no,unconfirmed,0,0,,no
+2265,FNNプライムオンライン,rch_108,jp,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2268,Euronews,rch_90.jp,jp,1,HTTP 403,no,yes,new backup,2,0,WildContagion/TV / iptvjs/m3u,yes
+2314,HLCN-DTV (1080p),HLCNDTV.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2317,HLCX-DTV (450p),HLCXDTV.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2318,HLDG-DTV (1080p) · 非全天,HLDGDTV.kr@SD,kr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2322,HLKU-DTV (360p) · 非全天,HLKUDTV.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2323,HLQS-DTV (540p) · 非全天,HLQSDTV.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2327,K Shopping (1080p),KShopping.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2331,MBC Gyeongnam TV (1080p) · 非全天,MBCGyeongnamTV.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2332,National Assembly TV (720p),NationalAssemblyTV.kr@SD,kr,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2334,NS Home Shopping (720p),NSHomeShopping.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2335,NS Shop+ (720p),NSShopPlus.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2337,RTV (South Korea) (720p),RTV.kr@SD,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2345,SBS TV,SBSTV.kr,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2346,JTV TV,JTV.kr,kr,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+2347,OBS TV,OBSGyeonginTV.kr,kr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2362,BFM Alsace (1080p),BFMAlsace.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2364,BFM Cote d'Azur (1080p),BFMCotedAzur.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2365,BFM DICI Alpes du Sud (1080p),BFMDICIAlpesduSud.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2366,BFM DICI Haute-Provence (1080p),BFMDICIHauteProvence.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2367,BFM Grand Lille (1080p),BFMGrandLille.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2368,BFM Grand Littoral (1080p),BFMGrandLittoral.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2370,BFM Marseille (1080p),BFMMarseille.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2371,BFM Normandie (1080p),BFMNormandie.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2372,BFM Tech & Co (1080p),BFMTechCo.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2374,BFM Var (1080p),BFMVar.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2389,Europe 1 TV (1080p),Europe1TV.fr@HD,fr,1,sample,yes,yes,original,0,0,,no
+2392,FashionTV Paris L'Original (1080p),FashionTVParisLOriginal.fr@SD,fr,1,sample,yes,yes,original,0,0,,no
+2401,Francophonie24 (1080p),Francophonie24.fr@SD,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2404,Gong (1080p),Gong.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2409,Kozoom TV (1080p),KozoomTV.fr@SD,fr,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2414,Littoral FM TV (720p),LittoralFMTV.fr@SD,fr,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2420,Monte Carlo Digital Television (1080p),MonteCarloDigitalTelevision.fr@HD,fr,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+2421,Moselle TV (720p) · 非全天,MoselleTV.fr@SD,fr,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2423,Museum TV French · 限地区,MuseumTVFrench.fr@SD,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2448,TeleGohelle,TeleGohelle.fr@SD,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2453,TiVi5 Monde · 限地区,TiVi5Monde.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2456,Trace Africa (1080p),TraceAfrica.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2457,Trace Afrikora (1080p),TraceAfrikora.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2458,Trace Ayiti (1080p),TraceAyiti.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2460,Trace Caribbean (1080p),TraceCaribbean.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2461,Trace Jama (1080p),TraceJama.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2462,Trace Kitoko (1080p),TraceKitoko.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2464,Trace Mboa (1080p),TraceMboa.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2465,Trace Muzika (1080p),TraceMuzika.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2466,Trace Mziki (1080p),TraceMziki.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2467,Trace Naija (1080p),TraceNaija.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2470,Trace Vanilla Islands (1080p),TraceVanillaIslands.fr@SD,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2474,TV78 (720p),TV78.fr@SD,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2478,TVR (France) (720p),TVR.fr@SD,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2479,TZiK · 非全天,TZiK.fr@SD,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2482,ViaOccitanie (540p) · 非全天,ViaOccitanie.fr@SD,fr,1,CERT_HAS_EXPIRED,no,no,unconfirmed,0,0,,no
+2501,Eurosport 1 Turkiye (1080p),Eurosport1.fr@Turkiye,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2505,Eurosport 2 Turkiye,Eurosport2.fr@Turkiye,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2518,CGTN Français,CGTNFrench.cn,fr,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+2519,TV5 Monde FBS,TV5MondeFranceBelgiumSwitzerland.fr,fr,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2537,4 Afghanistan,4Afghanistan.fr@SD,fr,2,ERR_TLS_CERT_ALTNAME_INVALID / ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+2538,FashionTV Europe,FashionTVEurope.fr@SD,fr,1,HTTP 504,no,no,unconfirmed,0,0,,no
+2539,Iran Nama,IranNama.fr@SD,fr,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+2541,Persiana Latino,PersianaLatino.fr@SD,fr,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+2543,Persiana Reality,PersianaReality.fr@HD,fr,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+2544,Persiana Teen,PersianaTeen.fr@SD,fr,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2545,1-2-3.tv (270p),123tv.de@SD,de,1,HTTP 502,no,no,unconfirmed,0,0,,no
+2548,Adria Music Television,AdriaMusicTelevision.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2554,ANIMAL KINGDOM (720p),ANIMALKINGDOM.de@SD,de,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2555,Anixe + (360p),AnixePlus.de@SD,de,1,HTTP 403,no,yes,new backup,1,1,WildContagion/TV,yes
+2556,Anixe HD Serie (360p),AnixeHDSerie.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2557,ARD-alpha (720p),ARDalpha.de@SD,de,2,sample / ended,yes,yes,original,0,0,,no
+2558,Aristo TV (360p),AristoTV.de@SD,de,1,HTTP 403,no,yes,new backup,1,0,WildContagion/TV,yes
+2571,BR Fernsehen (720p),BRFernsehen.de@Nord,de,1,sample,yes,yes,original,0,0,,no
+2572,BR Fernsehen Sud (1080p),BRFernsehen.de@Sud,de,1,sample,yes,yes,original,0,0,,no
+2576,Das Erste HD (1080p),DasErste.de@HD,de,2,UND_ERR_CONNECT_TIMEOUT / sample,yes,yes,original,0,0,,no
+2577,DASDING 90.8 (720p),DASDING908.de@SD,de,1,sample,no,yes,original,0,0,,yes
+2583,Disney TV (576p),DisneyTV.de@SD,de,1,HTTP 441,no,no,unconfirmed,0,0,,no
+2584,DMAX (Germany) HD (576p),DMAX.de@HD,de,1,HTTP 441,yes,yes,previous backup,0,0,,no
+2596,Hamburg 1 (1080p),Hamburg1.de@SD,de,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2602,iSTUFF (720p) · 非全天,iSTUFF.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2603,Juwelo (Germany) (720p),Juwelo.de@SD,de,1,sample,yes,yes,original,0,0,,no
+2605,kabel eins Doku (720p),kabeleinsDoku.de@SD,de,1,HTTP 441,no,no,unconfirmed,0,0,,no
+2606,Kanal12 Spremberg TV (404p) · 非全天,Kanal12SprembergTV.de@SD,de,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2609,labor14 (720p),labor14.de@HD,de,1,sample,no,no,unconfirmed,0,0,,no
+2611,MagentaMusik 360 (1080p),MagentaMusik360.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2613,MDR Fernsehen (1080p) · 限地区,MDRFernsehen.de@Sachsen,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2614,MDR Fernsehen Sachsen Anhalt (1080p) · 限地区,MDRFernsehen.de@SachsenAnhalt,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2618,Munchen TV (1080p) · 非全天,MunchenTV.de@SD,de,1,sample,no,yes,original,0,0,,yes
+2637,Oberpfalz TV (1080p),OberpfalzTV.de@SD,de,1,sample,no,yes,original,0,0,,yes
+2638,OF-TV Offenbach (720p),OFTVOffenbach.de@SD,de,2,ECONNRESET / ECONNRESET,no,no,unconfirmed,0,0,,no
+2639,OK4 (720p) · 限地区,OK4.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2640,OK54 (720p) · 限地区,OK54.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2642,OK Kaiserslautern (720p) · 限地区,OKKaiserslautern.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2643,OK Kassel (720p) · 限地区,OKKassel.de@SD,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2645,OK Rhein-Main (576p) · 限地区,OKRheinMain.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2646,OK Trier (720p) · 限地区,OKTrier.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2647,OK Weinstrasse Neustadt (432p) · 限地区,OKWeinstrasseNeustadt.de@SD,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2648,OK-TV Ludwigshafen (720p) · 限地区,OKTVLudwigshafen.de@SD,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2649,One Adria,OneAdria.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2650,One Music Television,OneMusicTelevision.de@SD,de,1,sample,yes,yes,original,0,0,,no
+2652,Parlamentsfernsehen 2 (1080p) · 非全天,Parlamentsfernsehen2.de@SD,de,1,HTTP 404,yes,no,slate,0,0,,no
+2653,Parlamentsfernsehen 3 (1080p) · 非全天,Parlamentsfernsehen3.de@SD,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2654,Parlamentsfernsehen 4 (1080p) · 非全天,Parlamentsfernsehen4.de@SD,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2655,phoenix (720p) · 限地区,phoenix.de@HD,de,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+2680,ProSieben Maxx (576p),ProSiebenMaxx.de@SD,de,1,HTTP 441,no,no,unconfirmed,0,0,,no
+2681,QVC (Germany) (720p),QVC.de@SD,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2682,QVC Style (Germany) (540p),QVCStyle.de@SD,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2683,QVC Zwei (540p),QVCZwei.de@SD,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2684,Radio 21 TV (720p),Radio21TV.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2685,Radio Bremen Fernsehen (1080p) · 限地区,RadioBremenFernsehen.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2686,Radio Weser TV Bremen (576p),RadioWeserTVBremen.de@SD,de,2,ECONNRESET / ECONNRESET,no,no,unconfirmed,0,0,,no
+2688,rbb Fernsehen Berlin (1080p) · 限地区,rbbFernsehen.de@Berlin,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2689,rbb Fernsehen Brandenburg (1080p) · 限地区,rbbFernsehen.de@Brandenburg,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2694,Rockland TV (480p) · 非全天,RocklandTV.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2697,RTL Super HD (576p),RTLSuper.de@HD,de,1,HTTP 441,yes,yes,previous backup,0,0,,no
+2699,RTLup (576p),RTLup.de@SD,de,1,HTTP 441,no,no,unconfirmed,0,0,,no
+2707,Salve TV (720p),SalveTV.de@SD,de,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2718,SRF (1080p),SRF.de@SD,de,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2719,Star Trek: The Original Series (Germany),StarTrekTheOriginalSeries.de@DACH,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2720,SWR 3 Visual Radio (720p),SWR3VisualRadio.de@SD,de,1,sample,yes,yes,original,0,0,,no
+2721,SWR Fernsehen Baden-Wurttemberg (720p) · 限地区,SWRFernsehenBadenWurttemberg.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2723,SWR Fernsehen Rheinland-Pfalz (720p) · 限地区,SWRFernsehenRheinlandPfalz.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2726,TELE 5 (576p),TELE5.de@SD,de,1,HTTP 441,yes,yes,previous backup,0,0,,no
+2731,TLC (Germany) (576p),TLC.de@SD,de,1,HTTP 441,yes,yes,previous backup,0,0,,no
+2734,TV Mainfranken (1080p) · 非全天,TVMainfranken.de@SD,de,1,sample,yes,yes,original,0,0,,no
+2735,TV Oberfranken (1080p) · 非全天,TVOberfranken.de@SD,de,1,sample,no,yes,original,0,0,,yes
+2736,TVA (Germany) (1080p) · 非全天,TVA.de@SD,de,1,sample,no,yes,original,0,0,,yes
+2737,Unserding (720p) · 限地区,Unserding.de@SD,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2740,Voxup (576p),Voxup.de@SD,de,1,HTTP 441,no,no,unconfirmed,0,0,,no
+2741,WDR 1 Live (720p),WDR1Live.de@SD,de,2,UND_ERR_CONNECT_TIMEOUT / sample,yes,yes,original,0,0,,no
+2743,WDR Fernsehen Aachen (720p) · 限地区,WDRFernsehen.de@Aachen,de,1,sample,yes,yes,original,0,0,,no
+2744,WDR Fernsehen Bielefeld (720p) · 限地区,WDRFernsehen.de@Bielefeld,de,1,sample,yes,yes,original,0,0,,no
+2745,WDR Fernsehen Bonn (720p) · 限地区,WDRFernsehen.de@Bonn,de,1,sample,yes,yes,original,0,0,,no
+2746,WDR Fernsehen Dortmund (720p) · 限地区,WDRFernsehen.de@Dortmund,de,1,sample,yes,yes,original,0,0,,no
+2747,WDR Fernsehen Duisburg (720p) · 限地区,WDRFernsehen.de@Duisburg,de,1,sample,yes,yes,original,0,0,,no
+2748,WDR Fernsehen Dusseldorf (720p) · 限地区,WDRFernsehen.de@Dusseldorf,de,1,sample,yes,yes,original,0,0,,no
+2749,WDR Fernsehen Essen (720p) · 限地区,WDRFernsehen.de@Essen,de,1,sample,yes,yes,original,0,0,,no
+2750,WDR Fernsehen Munster (720p) · 限地区,WDRFernsehen.de@Munster,de,1,sample,yes,yes,original,0,0,,no
+2751,WDR Fernsehen Siegen (720p) · 限地区,WDRFernsehen.de@Siegen,de,1,sample,yes,yes,original,0,0,,no
+2752,WDR Fernsehen Wuppertal (720p) · 限地区,WDRFernsehen.de@Wuppertal,de,1,sample,yes,yes,original,0,0,,no
+2761,Baden TV (1080p) · 非全天,BadenTV.de@SD,de,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2766,Motorvision (1080i),Motorvision.de@SD,de,5,ECONNRESET / HTTP 400 / HTTP 404 / HTTP 500 / ECONNRESET,no,no,unconfirmed,0,0,,no
+2776,Sonus FM TV (1080p) · 非全天,SonusFM.de@SD,de,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2778,SCHLAGER DELUXE,SchlagerDeluxe.de,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2779,ONE Ⓖ,One.de,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2780,MDR Sachsen Ⓖ,MDRFernsehenSachsen.de,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2781,MDR Sachsen-Anhalt Ⓖ,MDRFernsehenSachsenAnhalt.de,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2782,MDR Thüringen Ⓖ,MDRFernsehenThuringen.de,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2783,RBB Berlin Ⓖ,RBBBerlin.de,de,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2846,Pluto TV Comedias Romanticas · ES,PlutoTVComediasRomanticas.de@ES,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2853,Pluto TV Cult Films · GB,PlutoTVCultFilms.de@GB,de,1,protected,yes,yes,original,0,0,,no
+2903,Pluto TV Teen · ES,PlutoTVTeen.de@ES,de,1,protected,yes,yes,original,0,0,,no
+2906,Pluto TV Telenovelas Clasicas · ES,PlutoTVTelenovelasClasicas.de@ES,de,1,protected,yes,yes,original,0,0,,no
+2910,Pluto TV Tough Jobs · GB,PlutoTVToughJobs.de@GB,de,1,protected,yes,yes,original,0,0,,no
+2918,South Park Version Original · ES,SouthParkVersionOriginal.de@ES,de,1,protected,yes,yes,original,0,0,,no
+2921,Turbo · FR,Turbo.de@FR,de,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2922,Afghan Nobel Movies (720p),AfghanNobelMovies.ca@SD,ca,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2923,Afghan Nobel TV (720p),AfghanNobelTV.ca@SD,ca,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2926,CBC Television CBAT-DT (720p) · 限地区,CBCTelevision.ca@CBATDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2927,CBC Television CBCT-DT (720p) · 限地区,CBCTelevision.ca@CBCTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2928,CBC Television CBET-DT (720p) · 限地区,CBCTelevision.ca@CBETDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2929,CBC Television CBHT-DT (720p) · 限地区,CBCTelevision.ca@CBHTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2930,CBC Television CBKT-DT (720p) · 限地区,CBCTelevision.ca@CBKTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2931,CBC Television CBLT-DT (720p) · 限地区,CBCTelevision.ca@CBLTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2932,CBC Television CBMT-DT (720p) · 限地区,CBCTelevision.ca@CBMTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2933,CBC Television CBNT-DT (720p) · 限地区,CBCTelevision.ca@CBNTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2934,CBC Television CBOT-DT (720p) · 限地区,CBCTelevision.ca@CBOTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2935,CBC Television CBRT-DT (720p) · 限地区,CBCTelevision.ca@CBRTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2936,CBC Television CBUT-DT (720p) · 限地区,CBCTelevision.ca@CBUTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2937,CBC Television CBWT-DT (720p) · 限地区,CBCTelevision.ca@CBWTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2938,CBC Television CBXT-DT (720p) · 限地区,CBCTelevision.ca@CBXTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2939,CBC Television CFYK-DT (720p) · 限地区,CBCTelevision.ca@CFYKDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2940,CHCO-TV (720p) · 限地区,CHCOTV.ca@SD,ca,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+2946,CP24 (576p),CP24.ca@SD,ca,1,HTTP 404,no,no,unconfirmed,0,0,,no
+2947,CPAC English (720p),CPACEnglish.ca@SD,ca,1,HTTP 503,no,no,unconfirmed,0,0,,no
+2960,Hyder TV (720p),HyderTV.ca@SD,ca,1,sample,yes,yes,original,0,0,,no
+2961,Ici Radio-Canada Tele CBAFT-DT · 限地区,IciRadioCanadaTele.ca@CBAFTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2963,Ici Radio-Canada Tele CBKFT-DT · 限地区,IciRadioCanadaTele.ca@CBKFTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2964,Ici Radio-Canada Tele CBLFT-DT · 限地区,IciRadioCanadaTele.ca@CBLFTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2965,Ici Radio-Canada Tele CBOFT-DT · 限地区,IciRadioCanadaTele.ca@CBOFTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2966,Ici Radio-Canada Tele CBUFT-DT · 限地区,IciRadioCanadaTele.ca@CBUFTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2967,Ici Radio-Canada Tele CBVT-DT · 限地区,IciRadioCanadaTele.ca@CBVTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2968,Ici Radio-Canada Tele CBWFT-DT · 限地区,IciRadioCanadaTele.ca@CBWFTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2969,Ici Radio-Canada Tele CBXFT-DT · 限地区,IciRadioCanadaTele.ca@CBXFTDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2970,Ici Radio-Canada Tele CJBR-DT · 限地区,IciRadioCanadaTele.ca@CJBRDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2971,Ici Radio-Canada Tele CKSH-DT · 限地区,IciRadioCanadaTele.ca@CKSHDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2972,Ici Radio-Canada Tele CKTM-DT · 限地区,IciRadioCanadaTele.ca@CKTMDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2973,Ici Radio-Canada Tele CKTV-DT · 限地区,IciRadioCanadaTele.ca@CKTVDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2975,Kidoodle.TV (1080p),KidoodleTV.ca@SD,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2976,Knowledge Network (720p) · 限地区,KnowledgeNetwork.ca@SD,ca,1,sample,yes,yes,original,0,0,,no
+2977,LCN · 限地区,LCN.ca@SD,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+2978,Legislative Assembly of British Columbia,LegislativeAssemblyofBritishColumbia.ca@SD,ca,1,timeout,no,no,unconfirmed,0,0,,no
+2979,Legislative Assembly of British Columbia Committee A,LegislativeAssemblyofBritishColumbiaCommitteeA.ca@SD,ca,1,timeout,no,no,unconfirmed,0,0,,no
+2980,Legislative Assembly of Ontario,LegislativeAssemblyofOntario.ca@SD,ca,2,ECONNRESET / ECONNRESET,no,no,unconfirmed,0,0,,no
+2993,Sooriyan TV (1080p),SooriyanTV.ca@SD,ca,1,ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR,no,no,unconfirmed,0,0,,no
+3026,TV Punjab (720p) · 限地区,TVPunjab.ca@SD,ca,1,HTTP 401,no,no,unconfirmed,0,0,,no
+3027,TVA (Canada) CFTM-DT · 限地区,TVA.ca@CFTMDT,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3029,Uvagut TV (1080p),UvagutTV.ca@SD,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3040,Télé Québec,CIVMDT.ca,ca,1,HTTP 400,no,no,unconfirmed,0,0,,no
+3041,CPAC (FR),CPACFrench.ca,ca,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3047,NatureTime (UK),NatureTime.ca@UK,ca,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3054,2GB (1080p),2GB.au@SD,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3055,3AW (1080p),3AW.au@SD,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3056,6PR (1080p),6PR.au@SD,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3057,9Gem (720p) · 限地区,9Gem.au@Sydney,au,1,HTTP 400,yes,no,access notice,0,0,,no
+3058,9Go! (720p) · 限地区,9Go.au@Sydney,au,1,HTTP 400,yes,no,access notice,0,0,,no
+3059,9Life (720p) · 限地区,9Life.au@Sydney,au,1,HTTP 400,yes,no,access notice,0,0,,no
+3072,Ausbiz TV (720p) · 非全天,AusbizTV.au@SD,au,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+3074,Channel 9 (Australia) (720p) · 限地区,Channel9.au@Sydney,au,1,not-hls,yes,no,access notice,0,0,,no
+3075,Channel 9 (Australia) Adelaide (720p) · 限地区,Channel9.au@Adelaide,au,1,not-hls,yes,no,access notice,0,0,,no
+3076,Channel 9 (Australia) Brisbane (720p) · 限地区,Channel9.au@Brisbane,au,1,not-hls,yes,no,access notice,0,0,,no
+3077,Channel 9 (Australia) Perth (720p) · 限地区,Channel9.au@Perth,au,1,not-hls,yes,no,access notice,0,0,,no
+3080,CTB Perth (720p),CTBPerth.au@SD,au,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3081,CTB Perth Movies Channel (720p),CTBPerthMoviesChannel.au@SD,au,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3082,Expo Channel (360p),ExpoChannel.au@SD,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3089,Nickelodeon (Australia) · 限地区,Nickelodeon.au@SD,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3096,Sky Racing 2 (720p) · 限地区,SkyRacing2.au@SD,au,1,HTTP 403,no,yes,new backup,1,1,MarqueraPrime/iptv-org,yes
+3098,TVSN (1080p),TVSN.au@SD,au,3,HTTP 404 / HTTP 404 / HTTP 404,no,no,unconfirmed,0,0,,no
+3099,TVSN Beauty (1080p),TVSNBeauty.au@SD,au,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+3102,SBS Ⓖ,SBSTV.au,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3107,M4TV,M4TV.au,au,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3108,SBS Viceland Ⓖ,SBSViceland.au,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3109,SBS World Movies Ⓖ,SBSWorldMovies.au,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3110,SBS Food Ⓖ,SBSFood.au,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3111,NITV Ⓖ,NITV.au,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3115,Racing.com,Racingcom.au,au,2,HTTP 400 / HTTP 403,no,no,unconfirmed,0,0,,no
+3123,Snowy Mountains Television · Sydney,Sydney|Snowy Mountains Television,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3136,Nickelodeon · Melbourne,Melbourne|Nickelodeon,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3143,7flix Regional · Brisbane,Brisbane|7flix Regional,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3161,Nickelodeon · Brisbane,Brisbane|Nickelodeon,au,1,UND_ERR_CONNECT_TIMEOUT,no,no,unconfirmed,0,0,,no
+3174,Nickelodeon · Perth,Perth|Nickelodeon,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3187,Nickelodeon · Adelaide,Adelaide|Nickelodeon,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3189,First Nations TV · Darwin,Darwin|First Nations TV,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3190,Tourism TV · Darwin,Darwin|Tourism TV,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3195,Racing WA,Au|Racing WA,au,1,UND_ERR_CONNECT_TIMEOUT,no,no,unconfirmed,0,0,,no
+3207,Athletics Replays,Au|Athletics Replays,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3209,Glasgow Glory,Au|Glasgow Glory,au,1,UND_ERR_CONNECT_TIMEOUT,no,no,unconfirmed,0,0,,no
+3211,Swimming Replays,Au|Swimming Replays,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3215,Wicked Tuna,Au|Wicked Tuna,au,2,HTTP 403 / HTTP 404,yes,yes,previous backup,0,0,,no
+3229,Antiques Road Trip,Au|Antiques Road Trip,au,1,HTTP 403,yes,yes,previous backup,0,0,,no
+3231,Hells Kitchen,Au|Hells Kitchen,au,1,HTTP 403,yes,yes,previous backup,0,0,,no
+3233,Escape to the Country,Au|Escape to the Country,au,1,HTTP 403,yes,yes,previous backup,0,0,,no
+3238,Million Dollar Listing VAULT,Au|Million Dollar Listing VAULT,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3240,NBL Blitz,Au|NBL Blitz,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3245,BBC News,Au|BBC News,au,2,not-hls / HTTP 403,yes,yes,previous backup + new backup,1,0,iptvjs/m3u,no
+3248,BBC Top Gear,Au|BBC Top Gear,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3251,Real Emergency,Au|Real Emergency,au,1,not-hls,no,no,unconfirmed,0,0,,no
+3254,Drive,Au|Drive,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3255,BBC Antiques Roadshow,Au|BBC Antiques Roadshow,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3256,BBC Comedy,Au|BBC Comedy,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3257,BBC Home & Garden,Au|BBC Home & Garden,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3258,BBC Food,Au|BBC Food,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3259,QRL Hostplus Cup 2026,Au|QRL Hostplus Cup 2026,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3261,Heartland,Au|Heartland,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3265,8 Out Of 10 Cats,Au|8 Out Of 10 Cats,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3273,rookie-blue,Au|rookie-blue,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3276,Project Runway,Au|Project Runway,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3279,The Only Way Is Essex,Au|The Only Way Is Essex,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3280,Undercover Boss,Au|Undercover Boss,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3282,Highway Thru Hell,Au|Highway Thru Hell,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3285,Deadly Women,Au|Deadly Women,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3289,Haunt TV,Au|Haunt TV,au,1,HTTP 404,yes,yes,previous backup,0,0,,no
+3292,Shockwave,Au|Shockwave,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3293,History & Warfare,Au|History & Warfare,au,1,timeout,yes,yes,previous backup,0,0,,no
+3294,Sharks & Other Predators,Au|Sharks & Other Predators,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3296,Moviesphere,Au|Moviesphere,au,1,HTTP 404,yes,yes,previous backup + new backup,1,0,iptvjs/m3u,no
+3299,Gecko TV,Au|Gecko TV,au,1,timeout,no,no,unconfirmed,0,0,,no
+3300,YouTV,Au|YouTV,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3301,SBS WorldWatch,Au|SBS WorldWatch,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3302,Koori Knockout,Au|Koori Knockout,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3303,France 24,Au|France 24,au,1,HTTP 403,yes,yes,previous backup + new backup,1,0,iptvjs/m3u,no
+3304,euronews,Au|euronews,au,1,UND_ERR_CONNECT_TIMEOUT,yes,yes,new backup,2,0,WildContagion/TV / iptvjs/m3u,no
+3305,Insight,Au|Insight,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3306,Dateline,Au|Dateline,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3307,FIFA+,Au|FIFA+,au,1,HTTP 403,yes,yes,previous backup,0,0,,no
+3308,The Cook Up,Au|The Cook Up,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3309,Planet Luke Nguyen,Au|Planet Luke Nguyen,au,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3310,SBS Chill,Au|SBS Chill,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3311,SBS PopAsia,Au|SBS PopAsia,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3312,SBS South Asian,Au|SBS South Asian,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3313,SBS Arabic,Au|SBS Arabic,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3314,SBS Radio 1,Au|SBS Radio 1,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3315,SBS Radio 2,Au|SBS Radio 2,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3316,SBS Radio 3,Au|SBS Radio 3,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3317,SBS Radio 4,Au|SBS Radio 4,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3318,Sky Racing #1,Au|Sky Racing #1,au,1,HTTP 403,yes,yes,previous backup,0,0,,no
+3319,Sky Racing #2,Au|Sky Racing #2,au,1,HTTP 403,yes,yes,previous backup,0,0,,no
+3320,Sky Racing - Thoroughbred Central,Au|Sky Racing - Thoroughbred Central,au,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3326,Suria · 限地区,Suria.sg@SD,sg,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3327,TechStorm (720p) · 限地区,TechStorm.sg@SD,sg,1,HTTP 400,no,no,unconfirmed,0,0,,no
+3328,Animax Asia India (1080p) · 限地区,AnimaxAsia.sg@India,sg,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3334,Crime + Investigation Asia HD (720p) · 限地区,CrimePlusInvestigationAsia.sg@SD,sg,1,not-hls,no,no,unconfirmed,0,0,,no
+3336,Zee TV Asia Pacific (720p),ZeeTVAsiaPacific.sg@SD,sg,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3347,F1 Channel (1080p) · 限地区,F1Channel.ie@US,ie,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3350,Virgin Media 1,VirginMediaOne.ie,ie,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3351,Virgin Media 2,VirginMediaTwo.ie,ie,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3352,Virgin Media 3,VirginMediaThree.ie,ie,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3353,Virgin Media 4,VirginMediaFour.ie,ie,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3357,Antenne Vorarlberg (720p) · 非全天,AntenneVorarlberg.at@SD,at,2,ECONNRESET / ECONNRESET,no,no,unconfirmed,0,0,,no
+3358,K19,K19.at@SD,at,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3368,ServusTV (576p),ServusTV.at@SD,at,3,HTTP 441 / HTTP 403 / HTTP 404,yes,yes,previous backup,0,0,,no
+3373,The Cycling Channel,TheCyclingChannel.at@SD,at,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3379,ORF 2 (720p),ORF2.at@SD,at,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3381,Red Bull TV (1080p),RedBullTV.at@SD,at,3,HTTP 404 / HTTP 404 / HTTP 404,yes,yes,previous backup,0,0,,no
+3388,RTS Ⓖ,TVTV.at,at,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3392,Channel 200 (540p),Channel200.nz@SD,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3397,TVNZ 1 · 限地区,TVNZ1.nz@SD,nz,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3398,TVNZ 2 · 限地区,TVNZ2.nz@SD,nz,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3399,TVNZ DUKE · 限地区,TVNZDUKE.nz@SD,nz,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3415,Three,Nz|Three,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3416,Bravo,Nz|Bravo,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3417,Sky Open,Nz|Sky Open,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3418,RUSH,Nz|RUSH,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3419,ThreePlus1,Nz|ThreePlus1,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3420,Bravo PLUS 1,Nz|Bravo PLUS 1,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3421,eden,Nz|eden,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3423,Trackside 1,Nz|Trackside 1,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3424,Trackside 2,Nz|Trackside 2,nz,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3427,Trackside Premier,Nz|Trackside Premier,nz,1,UND_ERR_CONNECT_TIMEOUT,no,no,unconfirmed,0,0,,no
+3428,TVSN Shopping,Nz|TVSN Shopping,nz,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3432,20 (1080p) · 限地区,20.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3437,ACI Sport TV SD (1080p),ACISportTV.it@SD,it,1,sample,yes,yes,original + previous backup,0,0,,no
+3438,Adnkronos (720p),Adnkronos.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3441,Antenna Sicilia (720p),AntennaSicilia.it@SD,it,1,sample,yes,yes,original,0,0,,no
+3444,Antenna Tre (480p) · 限地区,AntennaTre.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3461,Cine34 · 限地区,Cine34.it@SD,it,2,ECONNRESET / HTTP 403,no,no,unconfirmed,0,0,,no
+3473,Donna TV (480p),DonnaTV.it@SD,it,2,ECONNRESET / ECONNRESET,yes,no,unconfirmed,0,0,,no
+3475,Entella TV (720p) · 非全天,EntellaTV.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3476,EQUtv (576p),EQUtv.it@SD,it,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+3478,Etna Espresso Channel (720p),EtnaEspressoChannel.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3479,eTv Marche (720p),eTvMarche.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3480,eTv Rete 7 (720p),eTvRete7.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3490,Gold TV Sat (576p),GoldTVSat.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3496,Iris · 限地区,Iris.it@SD,it,2,ECONNRESET / HTTP 403,no,no,unconfirmed,0,0,,no
+3501,Juwelo (Italy) (480p),Juwelo.it@SD,it,1,sample,yes,yes,original,0,0,,no
+3505,La5 (1080p) · 限地区,La5.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3507,LA7d (720p),LA7d.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3512,Lazio Style Channel HD (720p),LazioStyleChannel.it@HD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3519,MediterraniaTV (1080p),MediterraniaTV.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3520,Minformo TV (720p),MinformoTV.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3524,Odeon 24 (576p),Odeon24.it@SD,it,3,ECONNRESET / ERR_TLS_CERT_ALTNAME_INVALID / ECONNRESET,no,no,unconfirmed,0,0,,no
+3528,Otto Channel (480p),OttoChannel.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3530,Paradise TV · 限地区,ParadiseTV.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3535,Prima TV (Italy) (720p),PrimaTV.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3536,PrimAntenna TV (720p),PrimAntennaTV.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3538,Promovideo TV (486p),PromovideoTV.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3544,Radio Iglesias Sardegna (576p) · 限地区,RadioIglesiasSardegna.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3573,Reteveneta (480p),Reteveneta.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3586,Senato TV (1080p),SenatoTV.it@SD,it,1,sample,yes,yes,original,0,0,,no
+3588,Sportitalia 24 (720p) · 限地区,Sportitalia24.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3590,Sportitalia Motori (720p) · 限地区,SportitaliaMotori.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3596,SuperTennis (1080p),SuperTennis.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3597,T9 (288p),T9.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3602,Tele Pegaso Catania (404p) · 非全天,TelePegasoCatania.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3603,Tele Quattro (720p),TeleQuattro.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3610,Telejato (720p),Telejato.it@SD,it,2,DEPTH_ZERO_SELF_SIGNED_CERT / DEPTH_ZERO_SELF_SIGNED_CERT,no,no,unconfirmed,0,0,,no
+3611,Teleliberta (486p) · 非全天,Teleliberta.it@SD,it,2,ECONNRESET / ECONNRESET,no,no,unconfirmed,0,0,,no
+3618,Telenord (Italy) (576p) · 非全天,Telenord.it@SD,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3622,Telestense (720p),Telestense.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3624,Televallo (576p),Televallo.it@SD,it,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+3625,TeleVenezia (576p),TeleVenezia.it@SD,it,2,ECONNRESET / HTTP 404,no,no,unconfirmed,0,0,,no
+3628,Top Crime (1080p) · 限地区,TopCrime.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3630,Trentino TV (720p) · 非全天,TrentinoTV.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3632,TV7 Triveneta (562p),TV7Triveneta.it@SD,it,1,CERT_HAS_EXPIRED,no,no,unconfirmed,0,0,,no
+3633,tv9 Telemaremma (576p),tv9Telemaremma.it@HD,it,1,HTTP 503,no,no,unconfirmed,0,0,,no
+3637,TV Yes Italia (720p),TVYesItalia.it@SD,it,1,sample,no,yes,original,0,0,,yes
+3643,Video Rola (1080p),VideoRola.it@SD,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3644,Wedding TV,WeddingTV.it@SD,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3648,Lazio TV (576p),LazioTV.it@SD,it,2,UND_ERR_CONNECT_TIMEOUT / ECONNRESET,no,no,unconfirmed,0,0,,no
+3662,Telesud Trapani (720p) · 非全天,TelesudTrapani.it@SD,it,2,ERR_TLS_CERT_ALTNAME_INVALID / HTTP 404,no,no,unconfirmed,0,0,,no
+3664,TV8 Ⓖ,TV8.HD.it,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3665,Rai Premium,RaiPremium.it,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3666,Cielo Ⓖ,cielo.it,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3667,27 Twentyseven Ⓖ,27.Twentyseven.it,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3669,La7 Cinema,LA7.Cinema.it,it,1,UND_ERR_SOCKET,no,no,unconfirmed,0,0,,no
+3670,Focus Ⓖ,Focus.it,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3672,Sky TG24 Ⓖ,Sky.TG24.it,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3674,Alma TV,AlmaTV.it,it,1,UND_ERR_CONNECT_TIMEOUT,yes,no,unconfirmed,0,0,,no
+3680,Rai 4K Ⓖ,Rai4K.it,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3682,Abc Tv,Italy|Abc Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3683,AB Channel,ABChannel.it,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3686,Antenna 3 Massa,Italy|Antenna 3 Massa,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3687,Antenna 3 Veneto Nord Est,AntennaTreNordest.it,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3691,ByoBlu,Italy|ByoBlu,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3692,Calabria Uno Tv,Italy|Calabria Uno Tv,it,1,ERR_TLS_CERT_ALTNAME_INVALID,no,no,unconfirmed,0,0,,no
+3696,Canale 74 Sicilia,Italy|Canale 74 Sicilia,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3698,Carina Tv,Italy|Carina Tv,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3702,Cusano News 7,Italy|Cusano News 7,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3703,Di.Tv 92,Italy|Di.Tv 92,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3704,Donna Shopping Tv,Italy|Donna Shopping Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3707,Equos Tv,Italy|Equos Tv,it,1,UND_ERR_CONNECT_TIMEOUT,no,no,unconfirmed,0,0,,no
+3708,è Tv Umbria,Italy|è Tv Umbria,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3710,FM Tv Marche,Italy|FM Tv Marche,it,1,UND_ERR_CONNECT_TIMEOUT,no,no,unconfirmed,0,0,,no
+3713,GarganoTv,Italy|GarganoTv,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3714,Giovanni Paolo Tv,Italy|Giovanni Paolo Tv,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3716,Globus Television,Italy|Globus Television,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3717,GS Channel,Italy|GS Channel,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3718,Idea Plus,Italy|Idea Plus,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3719,Italia 7,Italy|Italia 7,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3720,Italia 8 Prestige,Italy|Italia 8 Prestige,it,1,HTTP 404,no,yes,new backup,1,1,gcardinale/onairtv-playlist,yes
+3721,Italia Channel,ItaliaChannel.it,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3724,Love in Venice,Italy|Love in Venice,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3725,Lucania Tv,Italy|Lucania Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3727,Matrix Tv,Italy|Matrix Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3728,Mediterranea Tv,Italy|Mediterranea Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3730,Medjugorje Tv Puglia,Italy|Medjugorje Tv Puglia,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3733,News24 City,Italy|News24 City,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3735,Nuova Tv 2,Italy|Nuova Tv 2,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3736,Nuvola Tv,Italy|Nuvola Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3737,Ofanto Tv,Italy|Ofanto Tv,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3739,Ora Tv,Italy|Ora Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3743,Pop Tv,Italy|Pop Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3754,Radio Italia Cina Tv,Italy|Radio Italia Cina Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3763,Radio Roma,Italy|Radio Roma,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3764,Radio Roma Television,Italy|Radio Roma Television,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3769,RDE Tv,Italy|RDE Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3773,Roma Tv 82,Italy|Roma Tv 82,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3774,RTC Quarta Rete,Italy|RTC Quarta Rete,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3775,RTI Calabria,Italy|RTI Calabria,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3779,RTR99 Tv,Italy|RTR99 Tv,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3781,ST Europe Channel,Italy|ST Europe Channel,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3782,Sardegna 1,Italy|Sardegna 1,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3784,Sesta Rete,Italy|Sesta Rete,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3786,Sicilia Tv,Italy|Sicilia Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3791,TRG Media,Italy|TRG Media,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3796,Tci,Italy|Tci,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3797,Tele A,Italy|Tele A,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3808,Tele Lacco Ameno,Italy|Tele Lacco Ameno,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3814,Tele Nostra,Italy|Tele Nostra,it,1,UND_ERR_CONNECT_TIMEOUT,no,no,unconfirmed,0,0,,no
+3815,Tele Occidente,Italy|Tele Occidente,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3818,Tele Pordenone,Italy|Tele Pordenone,it,1,UNABLE_TO_VERIFY_LEAF_SIGNATURE,no,no,unconfirmed,0,0,,no
+3824,Tele Radio Orte,Italy|Tele Radio Orte,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3825,Tele Radio Sciacca,Italy|Tele Radio Sciacca,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3827,Tele Sirio,Italy|Tele Sirio,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3828,Tele Spazio Messina,Italy|Tele Spazio Messina,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3829,Tele Stabia / Gigli TV,Italy|Tele Stabia / Gigli TV,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3830,Tele Sud Puglia,Italy|Tele Sud Puglia,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3831,Tele Tutto,Italy|Tele Tutto,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3832,Tele Tutto 2,Italy|Tele Tutto 2,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3833,Tele Tutto 24,Italy|Tele Tutto 24,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3834,Tele Video Agrigento (T.V.A.),Italy|Tele Video Agrigento (T.V.A.),it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3836,TeleAmbiente,Italy|TeleAmbiente,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3837,Telecampione,Italy|Telecampione,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3838,Telecittà Padova,Italy|Telecittà Padova,it,1,UND_ERR_CONNECT_TIMEOUT,no,no,unconfirmed,0,0,,no
+3841,TeleCostaSmeralda,Italy|TeleCostaSmeralda,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3844,Teleitalia 41,Italy|Teleitalia 41,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3845,TeleRegione,Italy|TeleRegione,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3846,TeleRegione Color,Italy|TeleRegione Color,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3847,TeleRegione Live,Italy|TeleRegione Live,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3848,Telereporter,Italy|Telereporter,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3852,Top Calcio 24,Italy|Top Calcio 24,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3853,Tremedia Tv,Italy|Tremedia Tv,it,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3854,Tv 12,Italy|Tv 12,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3855,Tv Campi Flegrei,Italy|Tv Campi Flegrei,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3857,Tvm Palermo,Italy|Tvm Palermo,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3858,Tvr Xenon,Italy|Tvr Xenon,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3860,Umbria+ TRT,Italy|Umbria+ TRT,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3861,Uno Tv,Italy|Uno Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3862,Uno4 Tv,Italy|Uno4 Tv,it,1,sample,yes,yes,original,0,0,,no
+3864,VB33,Italy|VB33,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3866,Video Nola,Italy|Video Nola,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3868,Video Star Tv Sicilia,Italy|Video Star Tv Sicilia,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3869,Video Touring Tv,Italy|Video Touring Tv,it,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+3873,Vuemme Tv,Italy|Vuemme Tv,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3874,Webcom Tv,Italy|Webcom Tv,it,1,CERT_HAS_EXPIRED,no,no,unconfirmed,0,0,,no
+3875,WLTV,Italy|WLTV,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3876,Yvii Tv,Italy|Yvii Tv,it,1,CERT_HAS_EXPIRED,no,no,unconfirmed,0,0,,no
+3877,Zerouno Tv Music,Italy|Zerouno Tv Music,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3878,Zerouno Tv News,Italy|Zerouno Tv News,it,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3879,Hong Kong International Business Channel (1080p) · 限地区,HongKongInternationalBusinessChannel.hk@SD,hk,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+3880,HOY Infotainment (1080p) · 限地区,HOYInfotainment.hk@HD,hk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3881,HOY TV (1080p) · 限地区,HOYTV.hk@SD,hk,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+3883,RTHK TV 31 (1080p) · 限地区,RTHKTV31.hk@SD,hk,2,HTTP 403 / HTTP 403,no,no,unconfirmed,0,0,,no
+3884,RTHK TV 32 (1080p) · 限地区,RTHKTV32.hk@SD,hk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3885,RTHK TV 33 (1080p) · 限地区,RTHKTV33.hk@SD,hk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3886,RTHK TV 34 (1080p) · 限地区,RTHKTV34.hk@SD,hk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3887,RTHK TV 35 (1080p) · 限地区,RTHKTV35.hk@HD,hk,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3890,Canal Macau (720p) · 非全天,CanalMacau.mo@SD,mo,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+3891,Lotus TV (720p),LotusTV.mo@SD,mo,2,HTTP 403 / HTTP 404,no,no,unconfirmed,0,0,,no
+3892,TDM Entertainment (720p),TDMEntertainment.mo@SD,mo,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+3893,TDM Information (720p) · 非全天,TDMInformation.mo@SD,mo,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+3894,TDM Sports (720p),TDMSports.mo@SD,mo,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+3895,TDM-Macau Satellite (720p),TDMMacauSatellite.mo@SD,mo,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+3896,TDM Ou Mun Macau Ch. 91 (720p),TDMOuMun.mo@SD,mo,1,ECONNRESET,yes,yes,previous backup,0,0,,no
+3897,DaAi 1 (720p),DaAi1.tw@SD,tw,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3898,DaAi 2 (720p),DaAi2.tw@SD,tw,1,HTTP 403,no,no,unconfirmed,0,0,,no
+3899,Hakka TV,HakkaTV.tw@SD,tw,1,HTTP 404,no,no,unconfirmed,0,0,,no
+3902,TTV News,TTVNews.tw@SD,tw,1,ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR,no,no,unconfirmed,0,0,,no
+4087,洛阳新闻综合,web:河南:洛阳新闻综合.cn,cn,1,HTTP 404,yes,yes,previous backup,0,0,,no
+4088,洛阳科教,web:河南:洛阳科教.cn,cn,1,HTTP 404,yes,yes,previous backup,0,0,,no
+4268,陇南综合,web:甘肃:陇南综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+4269,陇南公共,web:甘肃:陇南公共.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+4270,白银综合,web:甘肃:白银综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+4271,白银文化教育,web:甘肃:白银文化教育.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+4272,平凉新闻综合,web:甘肃:平凉新闻综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no
+4283,北海经济科教,web:广西:北海经济科教.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+4284,百色综合,web:广西:百色综合.cn,cn,1,HTTP 404,no,no,unconfirmed,0,0,,no
+4314,哈密汉语综合,web:新疆:哈密汉语综合.cn,cn,1,ECONNRESET,no,no,unconfirmed,0,0,,no

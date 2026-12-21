@@ -84,6 +84,31 @@
       "region": "us",
       "url": "https://raw.githubusercontent.com/Smore10/free-us-tv/main/playlist.m3u",
       "name": "Smore10/free-us-tv"
+    },
+    "v88-l15": {
+      "region": "de",
+      "url": "https://raw.githubusercontent.com/WildContagion/TV/main/europe/de.m3u",
+      "name": "WildContagion/TV"
+    },
+    "v88-l4": {
+      "region": "it",
+      "url": "https://raw.githubusercontent.com/gcardinale/onairtv-playlist/main/lista.m3u",
+      "name": "gcardinale/onairtv-playlist"
+    },
+    "v88-l205": {
+      "region": "au",
+      "url": "https://raw.githubusercontent.com/MarqueraPrime/iptv-org/master/streams/au.m3u",
+      "name": "MarqueraPrime/iptv-org"
+    },
+    "v88-l261": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/MarqueraPrime/iptv-org/master/streams/us_pluto.m3u",
+      "name": "MarqueraPrime/iptv-org"
+    },
+    "v88-m13": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/WildContagion/TV/main/us/fast.txt",
+      "name": "WildContagion/TV"
     }
   },
   "offline": [
@@ -2174,6 +2199,136 @@
       "url": "https://jmp2.uk/plu-6abab32a198ce62db3f7e54d.m3u8",
       "extra": true,
       "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "de",
+      "id": "AnixePlus.de@SD",
+      "url": "https://wow.anixa.tv/live/anixesd/playlist.m3u8",
+      "extra": false,
+      "source": "WildContagion/TV",
+      "feed": "v88-l15",
+      "title": "ANIXE+",
+      "tvg": ""
+    },
+    {
+      "region": "de",
+      "id": "AristoTV.de@SD",
+      "url": "https://wow.anixa.tv/live/aristo/playlist.m3u8",
+      "extra": false,
+      "source": "WildContagion/TV"
+    },
+    {
+      "region": "au",
+      "id": "Au|euronews",
+      "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25080/euronews-en.m3u8",
+      "extra": false,
+      "source": "WildContagion/TV"
+    },
+    {
+      "region": "it",
+      "id": "Italy|Italia 8 Prestige",
+      "url": "https://64b16f23efbee.streamlock.net/italia8prestige/italia8prestige/playlist.m3u8",
+      "extra": false,
+      "source": "gcardinale/onairtv-playlist",
+      "feed": "v88-l4",
+      "title": "Italia 8 Prestige",
+      "tvg": ""
+    },
+    {
+      "region": "us",
+      "id": "LoneStar.us@US",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-6196c9241d310bf925e02616.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "SkyRacing2.au@SD",
+      "url": "https://636ffd31f0e12.streamlock.net/RacingStream2/RacingStream2/playlist.m3u8",
+      "extra": false,
+      "source": "MarqueraPrime/iptv-org",
+      "feed": "v88-l205",
+      "title": "Sky Racing 2 (720p)",
+      "tvg": "SkyRacing2.au@SD"
+    },
+    {
+      "region": "us",
+      "id": "CBSSportsGolazoNetwork.us@SD",
+      "url": "https://jmp2.uk/plu-63a0e33a45264d000850ed7e.m3u8",
+      "extra": false,
+      "source": "MarqueraPrime/iptv-org",
+      "feed": "v88-l261",
+      "title": "Golazo Network (720p)",
+      "tvg": "CBSSportsGolazoNetwork.us@SD"
+    },
+    {
+      "region": "jp",
+      "id": "rch_90.jp",
+      "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25080/euronews-en.m3u8",
+      "extra": false,
+      "source": "WildContagion/TV"
+    },
+    {
+      "region": "us",
+      "id": "LaffMore.us@HD",
+      "url": "https://amg01438-ewscrippscompan-laffmore-tablo-c9fo3.amagi.tv/playlist/amg01438-ewscrippscompan-laffmore-tablo/playlist.m3u8",
+      "extra": false,
+      "source": "WildContagion/TV",
+      "feed": "v88-m13",
+      "title": "Laff More",
+      "tvg": ""
+    },
+    {
+      "region": "us",
+      "id": "TastemadeTravel.us@SD",
+      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadetravelenglish24i-ono/playlist.m3u8",
+      "extra": false,
+      "source": "WildContagion/TV",
+      "feed": "v88-m13",
+      "title": "Tastemade Travel",
+      "tvg": ""
+    },
+    {
+      "region": "us",
+      "id": "BilliardTV.us@SD",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-6334a8e48a7b2a349d903b8c.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "Au|euronews",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-60089d90f682a3002c348299.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "Au|France 24",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-678fe7959407a53556d3e8eb.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "Au|BBC News",
+      "url": "https://wurlrainbowmedia.global.transmit.live/hls/68c49fa109574e8405506cb6/v1/amcnetworks_bbcnews_1/lg_us/latest/main/hls/playlist.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "Au|Moviesphere",
+      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00353-lionsgatestudio-moviesphere-lgus/playlist.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "jp",
+      "id": "rch_90.jp",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-60089d90f682a3002c348299.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
     }
   ]
 }

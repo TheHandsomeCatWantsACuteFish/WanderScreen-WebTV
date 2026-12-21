@@ -1,0 +1,11 @@
+# 封面素材
+
+使用内置 imagegen 生成。两张图片仅用于开播前的频道示意封面和推荐入口，不代表实时节目、台标或实景记录。
+
+## public/river.png
+
+Use case: photorealistic-natural. A single cinematic high-end documentary cover photograph for a Chinese travel TV channel. Widescreen 16:9 panorama of a wild bend of the Yellow River through layered sandstone mountains of Gansu province in western China at magical golden hour. A vivid yet natural deep turquoise, gently rippled river curves in an S into hazy blue mountains, winding between dramatic steep warm terracotta ocher cliffs on the right and a sloping green and golden bank on the left. Very small traditional elegant Chinese pavilion perched on the near left ridge, tiny white tourist boat with a white trail to the right, strong sense of scale. Sweeping elevated view. Breathtaking directional warm backlight through clouds in top left, glowing peach edges, contrasting cool shadows and fine textures, National Geographic level nature cinematography, deep cinematic colors and depth, realistic, immersive. No typography, no play buttons, no collage, no borders, no graphics, no watermark, no TV logos.
+
+## public/places.png
+
+Use case: photorealistic-natural. Create ONE wide travel documentary contact sheet / app category background sprite, overall ratio 16:9 composed of exactly FOUR distinct cinematic photographs as a perfectly aligned 2x2 grid. Each image a wide landscape, each occupies exactly one quadrant. Edge-to-edge seamless contact sheet, edges touching, NO gutters, NO spacing, NO frames, NO white lines, NO logos, NO icons or text anywhere. Top left: Guangzhou city at blue hour, bright illuminated slender Canton Tower on the right and modern skyscrapers, violet and vivid electric blue reflections in Pearl River. Top right: lush green steep peaks of China's Three Gorges and a jade river curving between, low mist. Bottom left: glowing orange sunset on Hangzhou West Lake, traditional Chinese arched bridge and graceful pagoda on hill to right, reflecting in still water. Bottom right: Tibetan snow peaks illuminated rosy on clear blue sky above the luminous turquoise high-altitude lake, colorful Tibetan prayer flags. All four aesthetically coherent in style, rich natural contrast, high production documentary film stills, strong clear graphic compositions.

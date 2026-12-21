@@ -1,0 +1,361 @@
+import { useEffect, useRef, useState } from 'react'
+import { Play, Pause, SkipBack, SkipForward, RotateCw, Maximize, Minimize, Volume2, VolumeX, LoaderCircle, TriangleAlert, ChevronLeft, PictureInPicture2, Radio, Heart, LockKeyhole, LockKeyholeOpen, Ellipsis, Timer, Square, X, Undo2 } from 'lucide-react'
+import { mobile, read } from './platform'
+import type { Channel } from './playlist'
+import {ListVideo,ChevronDown} from 'lucide-react'
+import type { Results } from './health'
+import {playOrder,rememberLine,recentCheck} from './tuning'
+import {sizes,sizing,durationName,durations,useNetworkRecovery,type Viewer} from './viewer'
+
+interface Props {
+  panel:'tools'|'locked'|''
+  setPanel:(value:'tools'|'locked'|'')=>void
+  viewer:Viewer
+  onStop:()=>void
+  previous?:(()=>void)
+  onStar:()=>void
+  favorite:boolean
+  item:Channel | undefined
+  session:number
+  full:boolean
+  setFull:(on:boolean)=>void
+  onPlay:(line?:number)=>void
+  firstLine:number
+  results?:Results
+  openChannels:()=>void
+  onPlaying:(value:boolean)=>void
+  onPlayback:(url:string)=>void
+  step:(direction:number)=>void
+  onWatched:()=>void
+  onSources:()=>void
+}
+
+let sequence=0
+export default function Player({item,session,full,setFull,onPlay,step,onWatched,onSources,firstLine,results,openChannels,onPlaying,onPlayback,panel,setPanel,viewer,onStop,previous,onStar,favorite}:Props) {
+  const box=useRef<HTMLDivElement>(null)
+  const film=useRef<HTMLVideoElement>(null)
+  const [state,setState]=useState('idle')
+  // A session owns its route order. Background catalog updates cannot interrupt a healthy stream.
+  const [plan]=useState(()=>playOrder(item?.urls||[],results,firstLine))
+  const [position,setPosition]=useState(0)
+  const [retried,setRetried]=useState(false)
+  const [networkError,setNetworkError]=useState(false)
+  const route=plan[position]
+  const choices=session?plan:playOrder(item?.urls||[],results)
+  const [quality,setQuality]=useState(0)
+  const [volume,setVolume]=useState(()=>read('volume',0.75))
+  const savedVolume=useRef(read('previousVolume',0.75))
+  const clickTimer=useRef(0)
+  const choosing=useRef(false)
+  const [visible,setVisible]=useState(true)
+  const [hint,setHint]=useState('')
+  const hideTimer=useRef<number>(0)
+  const playing=state==='playing', loading=state==='loading', failed=state==='error'
+  const userPaused=useRef(false)
+  const locked=panel==='locked'
+  const show=!panel&&(visible||!playing)
+  const [hasFrame,setHasFrame]=useState(false)
+  const swipe=useRef<{x:number;y:number}|null>(null)
+  const waiting=networkError&&failed&&!userPaused.current
+  useNetworkRecovery(waiting,()=>{if(!userPaused.current)onPlay()})
+  const url=route?.url
+  const webOnly=!!item?.website&&!item.urls.length
+  function visit(external=false){
+    if(!item?.website)return
+    if(playing)toggle()
+    if(loading||waiting)onStop()
+    if(mobile)mobile.station(item.website,external)
+    else if(window.desktop)window.desktop.station(item.website,external)
+    else window.open(item.website,'_blank','noopener,noreferrer')
+  }
+  const latest=useRef(onWatched)
+  latest.current=onWatched
+  const start=()=>onPlay()
+  function reveal(){
+    clearTimeout(hideTimer.current)
+    setVisible(true)
+    hideTimer.current=window.setTimeout(()=>{if(!choosing.current)setVisible(false)},3300)
+  }
+  useEffect(()=>{
+    onPlaying(playing)
+    onPlayback(playing?url:'')
+    return ()=>onPlayback('')
+  },[playing,url,onPlaying,onPlayback])
+  useEffect(()=>()=>clearTimeout(clickTimer.current),[])
+  useEffect(()=>{reveal();return ()=>clearTimeout(hideTimer.current)},[state,full,panel])
+  useEffect(()=>{
+    if(!mobile) return
+    const update=()=>{
+      const r=box.current?.getBoundingClientRect()
+      if(!r)return
+      const px=(n:number)=>Math.round(n*devicePixelRatio)
+      mobile?.bounds(px(r.left),px(r.top),px(r.width),px(r.height))
+    }
+    const observer=new ResizeObserver(update)
+    const watch=box.current?.closest('.watch')
+    observer.observe(box.current!)
+    update()
+    window.addEventListener('resize',update)
+    watch?.addEventListener('scroll',update)
+    return ()=>{observer.disconnect();window.removeEventListener('resize',update);watch?.removeEventListener('scroll',update)}
+  },[full,item])
+
+  useEffect(()=>{
+    if(!session||!url){setState('idle');return}
+    const id=++sequence
+    const video=film.current!
+    let dead=false,handled=false,watched=false
+    let teardown=()=>{}
+    let timer=0,monitor=0,buffering=false
+    setHasFrame(false)
+    setNetworkError(false)
+    userPaused.current=false
+    setState('loading');setQuality(0);setHint(retried?'正在重新连接':position?'正在尝试备用线路 '+(route.index+1):'')
+    const fail=(network=false)=>{
+      if(dead || handled) return
+      handled=true
+      clearTimeout(timer)
+      clearInterval(monitor)
+      network=network||!navigator.onLine
+      if(!userPaused.current&&position+1<plan.length&&navigator.onLine) setPosition(position+1)
+      else {
+        teardown();teardown=()=>{}
+        if(network&&!userPaused.current&&!retried&&navigator.onLine&&!document.hidden){
+          setState('loading');setHint('连接中断，即将重试')
+          timer=window.setTimeout(()=>{
+            if(!dead&&navigator.onLine&&!document.hidden&&!userPaused.current)setRetried(true)
+            else if(!dead){setHint('');setNetworkError(true);setState('error')}
+          },1000)
+        }else{setHint('');setNetworkError(network);setState('error')}
+      }
+    }
+    function event(kind:string,value=0){
+      if(dead||handled)return
+      if(kind==='error'||kind==='ended'||kind==='network') {fail(kind==='network');return}
+      if(kind==='quality'){setQuality(value);return}
+      if(kind==='paused')userPaused.current=true
+      if(kind==='playing')userPaused.current=false
+      if(kind==='loading'&&buffering)return
+      buffering=kind==='loading'
+      clearTimeout(timer)
+      setState(kind)
+      if(kind==='playing' && !watched){
+        watched=true;setHasFrame(true)
+        rememberLine(route.url)
+        setHint('')
+        latest.current()
+      }
+      if(kind==='loading')timer=window.setTimeout(()=>fail(true),position+1<plan.length?10000:15000)
+    }
+    event('loading')
+    if(mobile){
+      window.mobileState=(i,kind,data)=>{if(i===id)event(kind,data)}
+      mobile.start(id,url)
+      teardown=()=>{delete window.mobileState;mobile?.transport('stop')}
+    }else{
+      // Some renderers freeze without a waiting event. Watch media time, not wall-clock playback duration.
+      let lastTime=0,changed=performance.now()
+      monitor=window.setInterval(()=>{
+        if(video.paused||document.hidden||!watched||buffering||userPaused.current||lastTime!==video.currentTime){
+          lastTime=video.currentTime;changed=performance.now()
+        }else if(performance.now()-changed>15000)fail(true)
+      },2500)
+      video.onplaying=()=>{event('playing');event('quality',video.videoHeight)}
+      video.onresize=()=>event('quality',video.videoHeight)
+      video.onpause=()=>{if(!video.ended && !video.error) event('paused')}
+      video.onwaiting=()=>{if(!userPaused.current) event('loading')}
+      video.onerror=()=>fail(video.error?.code===2)
+      video.onended=()=>event('ended')
+      const play=()=>{
+        if(dead||handled||userPaused.current)return
+        video.play().catch(err=>{
+          if(err.name==='NotAllowedError')event('paused')
+          else if(err.name!=='AbortError')fail()
+        })
+      }
+      if(/\.(mp4|webm|mp3|m4v)(\?|$)/i.test(url)){
+        video.src=url
+        play()
+      } else {
+        import('hls.js').then(({default:Hls,Events})=>{
+          if(dead||handled)return
+          if(!Hls.isSupported()){video.src=url;play();return}
+          const hls=new Hls({enableWorker:true,maxBufferLength:18,backBufferLength:15,liveSyncDurationCount:3})
+          teardown=()=>hls.destroy()
+          hls.on(Events.ERROR,(_,data)=>{
+            if(!data.fatal)return
+            const status=data.response?.code
+            fail(data.type==='networkError'&&(!status||status>=500))
+          })
+          hls.on(Events.MANIFEST_PARSED,play)
+          hls.loadSource(url)
+          hls.attachMedia(video)
+        }).catch(()=>fail())
+      }
+    }
+    return ()=>{
+      dead=true; clearTimeout(timer);clearInterval(monitor)
+      video.onerror=video.onplaying=video.onwaiting=video.onresize=video.onpause=video.onended=null
+      teardown()
+      if(!mobile){video.pause(); video.removeAttribute('src');video.load()}
+    }
+  },[session,url,position,plan,route,retried])
+
+  useEffect(()=>{
+    if(failed){
+      if(mobile) mobile.transport('stop')
+      else film.current?.pause()
+    }
+  },[failed])
+
+  useEffect(()=>{
+    if(mobile)mobile.volume(volume)
+    else if(film.current)film.current.volume=volume
+    localStorage.setItem('volume',String(volume))
+    if(volume>0){
+      savedVolume.current=volume
+      localStorage.setItem('previousVolume',String(volume))
+    }
+  },[volume])
+
+  function toggle(){
+    if(!item){onSources();return}
+    if(webOnly){visit();return}
+    if(state==='idle'||failed){start();return}
+    if(loading){onStop();return}
+    userPaused.current=playing
+    if(mobile)mobile.transport(playing?'pause':'play')
+    else {
+      const v=film.current!
+      if(playing)v.pause()
+      else{
+        if(!Number.isFinite(v.duration)&&v.seekable.length)v.currentTime=Math.max(0,v.seekable.end(v.seekable.length-1)-2)
+        v.play().catch(()=>start())
+      }
+    }
+  }
+  function mute(){setVolume(volume>0?0:savedVolume.current)}
+  function press(){
+    if(panel)return
+    if(mobile){if(playing){if(show)setVisible(false);else reveal()}else toggle();return}
+    clearTimeout(clickTimer.current)
+    clickTimer.current=window.setTimeout(toggle,240)
+  }
+  useEffect(()=>{
+    const key=(e:KeyboardEvent)=>{
+      if(panel||mobile||document.querySelector('.shade,.drawer')|| (e.target as HTMLElement)?.matches('input, textarea, select')|| e.altKey || e.ctrlKey || e.metaKey||e.shiftKey)return
+      if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
+        e.preventDefault();setVolume(v=>Math.round(Math.max(0,Math.min(1,v+(e.code==='ArrowLeft'?-.05:.05)))*100)/100);reveal();return
+      }
+      if(e.repeat)return
+      if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();step(e.code==='ArrowUp'?-1:1);return}
+      if(e.code==='KeyL')previous?.()
+      if(e.code==='Space'&&(e.target as HTMLElement)?.matches('.officialPage button,.officialLink'))return
+      if(e.code==='Space'){e.preventDefault();toggle()}
+      if(e.code==='KeyF') setFull(!full)
+      if(e.code==='KeyM'){mute();reveal()}
+    }
+    window.addEventListener('keydown',key)
+    return ()=>window.removeEventListener('keydown',key)
+  })
+
+  return <div ref={box} className={'screen '+(full?'cinema ':'')+(show?'':'quiet')}
+    onMouseMove={e=>{if(!mobile && (e.movementX||e.movementY))reveal()}}>
+    <video ref={film} style={{objectFit:viewer.fit}} playsInline className={mobile?'native':''}/>
+    {(state==='idle'||(loading&&!hasFrame)||failed)&&<div className={'poster art a'+(item?.art??0)}/>}
+    <div className="touch" onClick={press}
+      onTouchStart={e=>{
+        const t=e.touches[0]
+        swipe.current=mobile&&full&&!panel&&e.touches.length===1?{x:t.clientX,y:t.clientY}:null
+      }}
+      onTouchEnd={e=>{
+        const origin=swipe.current
+        swipe.current=null
+        if(!origin||panel)return
+        const t=e.changedTouches[0],dy=t.clientY-origin.y
+        if(Math.abs(dy)>62&&Math.abs(dy)>Math.abs(t.clientX-origin.x)*1.6)step(dy<0?1:-1)
+      }} onDoubleClick={()=>{
+      if(!mobile){clearTimeout(clickTimer.current);setFull(!full)}
+    }}/>
+    {show&&<div className="overhead">
+      {full&&<><button title="退出全屏" onClick={()=>setFull(false)}><ChevronLeft/><span>{item?.name||'返回'}</span></button>
+        <button className="openList" title="全屏选台" onClick={openChannels}><ListVideo size={19}/>选台</button></>}
+      {!full&&item&&!webOnly&&<span className="live"><Radio size={15}/> {playing?'直播中':loading?'连接中':failed?'已断开':state==='paused'?'已暂停':'电视直播'}</span>}
+      {item?.website&&!webOnly&&!failed&&<button className="officialLink" onClick={()=>visit()}>官网</button>}
+      {hint&&<small>{hint}</small>}
+      {item&&!webOnly&&!failed&&<div className="playerTools">
+        {full&&<button className={favorite?'starred':''} title={favorite?'取消当前收藏':'收藏当前频道'} onClick={onStar}><Heart size={18} fill={favorite?'currentColor':'none'}/></button>}
+        {full&&mobile&&<button title="锁定屏幕" onClick={()=>setPanel('locked')}><LockKeyhole size={18}/></button>}
+        <button title="播放设置" aria-label="播放设置" onClick={()=>setPanel('tools')}>
+          {viewer.minutes>0?<><Timer size={16}/>{viewer.minutes}分</>:<Ellipsis size={22}/>}</button>
+      </div>}
+    </div>}
+    {item?.website&&(webOnly||failed)?<div className="problem officialPage">
+      <strong>{item.name}</strong>
+      <span>{failed?'直连暂不可用 · ':''}{item.website.includes('cctv.com')?'央视网':'央视频'}官方直播页 · 部分节目需登录或有地区限制</span>
+      <div><button className="primary" onClick={()=>visit()}>打开官网直播</button>
+        <button className="secondary" onClick={()=>visit(true)}>浏览器打开</button>
+        {failed&&<button className="secondary" title={waiting?'取消重试':'重试直连'} onClick={waiting?onStop:start}>{waiting?<Square size={15}/>:<RotateCw size={16}/>}</button>}</div>
+    </div>:(!item||failed)&&<div className="problem"><TriangleAlert size={30}/>
+      <strong>{!item?'还没有可用频道':'暂时无法播放'}</strong>
+      <span>{!item?'添加或启用电视源后即可观看':waiting?'连接中断，网络恢复时将自动重试':'线路可能离线、受地区限制或格式不兼容'}</span>
+      <div><button className="primary" onClick={toggle}>{!item?'管理电视源':'重新播放'}</button>
+      {waiting?<button className="secondary" onClick={onStop}>取消重试</button>:item&&<button className="secondary" onClick={()=>step(1)}>下一台</button>}</div>
+    </div>}
+    {item&&!webOnly&&!failed&&!playing&&<button className="bigplay" aria-label={loading?'取消连接':'开始播放'} onClick={toggle}>
+      {loading?<LoaderCircle className="spin" size={32}/>:<Play size={30} fill="white"/>}</button>}
+    {show&&item&&!webOnly&&!failed&&<div className="controls">
+      <button title="上一台" onClick={()=>step(-1)}><SkipBack size={19} fill="currentColor"/></button>
+      <button title={playing?'暂停':loading?'取消连接':'播放'} onClick={toggle}>{playing?<Pause fill="currentColor"/>:loading?<Square size={17} fill="currentColor"/>:<Play fill="currentColor"/>}</button>
+      <button title="下一台" onClick={()=>step(1)}><SkipForward size={19} fill="currentColor"/></button>
+      <button title="静音 / 取消静音" onClick={mute}>{volume===0?<VolumeX/>:<Volume2/>}</button>
+      <input type="range" className="volume" aria-label="音量" min="0" max="1" step="0.01" value={volume}
+        onChange={e=>setVolume(Number(e.target.value))} style={{background:'linear-gradient(to right, white '+volume*100+'%, #ffffff55 0)'}}/>
+      <div className="spacer"/>
+      {quality>0&&<span className="quality">{quality}P</span>}
+      {choices.length>1&&<label className="linePick" title="切换线路">
+        线路 {(choices[position]?.index??0)+1}<ChevronDown size={14}/>
+        <select aria-label="切换线路" value={choices[position]?.index} onFocus={()=>{choosing.current=true}}
+          onBlur={()=>{choosing.current=false;reveal()}}
+          onChange={e=>{
+            const chosen=choices.find(c=>c.index===Number(e.target.value))
+            const index=chosen?item.urls.indexOf(chosen.url):-1
+            onPlay(index)
+          }}>
+          {[...choices].sort((a,b)=>a.index-b.index).map(c=>{
+            const status=recentCheck(c.url,results)
+            return <option key={c.url} value={c.index}>线路 {c.index+1} · {status===true?'清单可达':status===false?'清单异常':'未检测'}</option>
+          })}
+        </select>
+      </label>}
+      <button className="retry" title="重新连接" onClick={start}><RotateCw size={19}/></button>
+      {!mobile&&document.pictureInPictureEnabled&&playing&&<button title="画中画" onClick={async()=>{
+        try{if(document.pictureInPictureElement)await document.exitPictureInPicture()
+        else await film.current?.requestPictureInPicture()}catch{setHint('当前无法使用画中画')}
+      }}><PictureInPicture2/></button>}
+      <button title={full?'退出全屏':'全屏'} onClick={()=>setFull(!full)}>{full?<Minimize/>:<Maximize/>}</button>
+    </div>}
+    {locked&&<div className="lockLayer" onClick={reveal}>
+      {visible&&<button title="解锁屏幕" onClick={()=>setPanel('')}><LockKeyholeOpen size={18}/>点击解锁</button>}
+    </div>}
+    {panel==='tools'&&<div className="toolShade" onClick={()=>setPanel('')}>
+      <div className="viewerMenu" role="dialog" aria-label="播放设置" onClick={e=>e.stopPropagation()}>
+        <div className="viewerHeading">播放设置
+          <button title="关闭播放设置" onClick={()=>setPanel('')}><X size={18}/></button>
+        </div>
+        <div className="viewerRow"><span>画面</span><div className="segments">{sizes.map(f=>
+          <button key={f} aria-pressed={viewer.fit===f} onClick={()=>viewer.setFit(f)}>{sizing[f]}</button>)}</div></div>
+        <div className="viewerRow"><label htmlFor="sleep">定时停止</label>
+          <select id="sleep" value={viewer.minutes?'-1':'0'} onChange={e=>viewer.sleep(Number(e.target.value))}>
+            {viewer.minutes>0&&<option disabled value="-1">剩余 {durationName(viewer.minutes)}</option>}
+            {durations.map(m=><option key={m} value={m}>{durationName(m)}</option>)}
+          </select>
+        </div>
+        <div className="viewerActions">
+          <button disabled={!previous} onClick={previous}><Undo2 size={16}/>返回上一台</button>
+          <button disabled={!session} onClick={onStop}><Square size={13} fill="currentColor"/>停止播放</button>
+        </div>
+      </div>
+    </div>}
+  </div>
+}

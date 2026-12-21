@@ -1,0 +1,1630 @@
+{
+ "countries": {
+  "af": [
+   "阿富汗",
+   "Afghanistan"
+  ],
+  "ax": [
+   "奥兰群岛",
+   "Aland"
+  ],
+  "al": [
+   "阿尔巴尼亚",
+   "Albania"
+  ],
+  "dz": [
+   "阿尔及利亚",
+   "Algeria"
+  ],
+  "ad": [
+   "安道尔",
+   "Andorra"
+  ],
+  "ao": [
+   "安哥拉",
+   "Angola"
+  ],
+  "ag": [
+   "安提瓜和巴布达",
+   "Antigua and Barbuda"
+  ],
+  "ar": [
+   "阿根廷",
+   "Argentina"
+  ],
+  "am": [
+   "亚美尼亚",
+   "Armenia"
+  ],
+  "aw": [
+   "阿鲁巴",
+   "Aruba"
+  ],
+  "au": [
+   "澳大利亚",
+   "Australia"
+  ],
+  "at": [
+   "奥地利",
+   "Austria"
+  ],
+  "az": [
+   "阿塞拜疆",
+   "Azerbaijan"
+  ],
+  "bs": [
+   "巴哈马",
+   "Bahamas"
+  ],
+  "bh": [
+   "巴林",
+   "Bahrain"
+  ],
+  "bd": [
+   "孟加拉国",
+   "Bangladesh"
+  ],
+  "bb": [
+   "巴巴多斯",
+   "Barbados"
+  ],
+  "by": [
+   "白俄罗斯",
+   "Belarus"
+  ],
+  "be": [
+   "比利时",
+   "Belgium"
+  ],
+  "bz": [
+   "伯利兹",
+   "Belize"
+  ],
+  "bj": [
+   "贝宁",
+   "Benin"
+  ],
+  "bo": [
+   "玻利维亚",
+   "Bolivia"
+  ],
+  "bq": [
+   "荷属加勒比区",
+   "Bonaire"
+  ],
+  "ba": [
+   "波斯尼亚和黑塞哥维那",
+   "Bosnia and Herzegovina"
+  ],
+  "br": [
+   "巴西",
+   "Brazil"
+  ],
+  "vg": [
+   "英属维尔京群岛",
+   "British Virgin Islands"
+  ],
+  "bn": [
+   "文莱",
+   "Brunei"
+  ],
+  "bg": [
+   "保加利亚",
+   "Bulgaria"
+  ],
+  "bf": [
+   "布基纳法索",
+   "Burkina Faso"
+  ],
+  "bi": [
+   "布隆迪",
+   "Burundi"
+  ],
+  "kh": [
+   "柬埔寨",
+   "Cambodia"
+  ],
+  "cm": [
+   "喀麦隆",
+   "Cameroon"
+  ],
+  "ca": [
+   "加拿大",
+   "Canada"
+  ],
+  "cv": [
+   "佛得角",
+   "Cape Verde"
+  ],
+  "td": [
+   "乍得",
+   "Chad"
+  ],
+  "cl": [
+   "智利",
+   "Chile"
+  ],
+  "cn": [
+   "中国大陆",
+   "China"
+  ],
+  "co": [
+   "哥伦比亚",
+   "Colombia"
+  ],
+  "km": [
+   "科摩罗",
+   "Comoros"
+  ],
+  "cr": [
+   "哥斯达黎加",
+   "Costa Rica"
+  ],
+  "hr": [
+   "克罗地亚",
+   "Croatia"
+  ],
+  "cu": [
+   "古巴",
+   "Cuba"
+  ],
+  "cw": [
+   "库拉索",
+   "Curacao"
+  ],
+  "cy": [
+   "塞浦路斯",
+   "Cyprus"
+  ],
+  "cz": [
+   "捷克",
+   "Czech Republic"
+  ],
+  "cd": [
+   "刚果（金）",
+   "Democratic Republic of the Congo"
+  ],
+  "dk": [
+   "丹麦",
+   "Denmark"
+  ],
+  "do": [
+   "多米尼加共和国",
+   "Dominican Republic"
+  ],
+  "ec": [
+   "厄瓜多尔",
+   "Ecuador"
+  ],
+  "eg": [
+   "埃及",
+   "Egypt"
+  ],
+  "sv": [
+   "萨尔瓦多",
+   "El Salvador"
+  ],
+  "gq": [
+   "赤道几内亚",
+   "Equatorial Guinea"
+  ],
+  "er": [
+   "厄立特里亚",
+   "Eritrea"
+  ],
+  "ee": [
+   "爱沙尼亚",
+   "Estonia"
+  ],
+  "et": [
+   "埃塞俄比亚",
+   "Ethiopia"
+  ],
+  "fo": [
+   "法罗群岛",
+   "Faroe Islands"
+  ],
+  "fj": [
+   "斐济",
+   "Fiji"
+  ],
+  "fi": [
+   "芬兰",
+   "Finland"
+  ],
+  "fr": [
+   "法国",
+   "France"
+  ],
+  "gf": [
+   "法属圭亚那",
+   "French Guiana"
+  ],
+  "pf": [
+   "法属波利尼西亚",
+   "French Polynesia"
+  ],
+  "gm": [
+   "冈比亚",
+   "Gambia"
+  ],
+  "ge": [
+   "格鲁吉亚",
+   "Georgia"
+  ],
+  "de": [
+   "德国",
+   "Germany"
+  ],
+  "gh": [
+   "加纳",
+   "Ghana"
+  ],
+  "gr": [
+   "希腊",
+   "Greece"
+  ],
+  "gl": [
+   "格陵兰",
+   "Greenland"
+  ],
+  "gp": [
+   "瓜德罗普",
+   "Guadeloupe"
+  ],
+  "gu": [
+   "关岛",
+   "Guam"
+  ],
+  "gt": [
+   "危地马拉",
+   "Guatemala"
+  ],
+  "gg": [
+   "根西岛",
+   "Guernsey"
+  ],
+  "gn": [
+   "几内亚",
+   "Guinea"
+  ],
+  "gy": [
+   "圭亚那",
+   "Guyana"
+  ],
+  "ht": [
+   "海地",
+   "Haiti"
+  ],
+  "hn": [
+   "洪都拉斯",
+   "Honduras"
+  ],
+  "hk": [
+   "中国香港",
+   "Hong Kong"
+  ],
+  "hu": [
+   "匈牙利",
+   "Hungary"
+  ],
+  "is": [
+   "冰岛",
+   "Iceland"
+  ],
+  "in": [
+   "印度",
+   "India"
+  ],
+  "id": [
+   "印度尼西亚",
+   "Indonesia"
+  ],
+  "ir": [
+   "伊朗",
+   "Iran"
+  ],
+  "iq": [
+   "伊拉克",
+   "Iraq"
+  ],
+  "ie": [
+   "爱尔兰",
+   "Ireland"
+  ],
+  "il": [
+   "以色列",
+   "Israel"
+  ],
+  "it": [
+   "意大利",
+   "Italy"
+  ],
+  "ci": [
+   "科特迪瓦",
+   "Ivory Coast"
+  ],
+  "jm": [
+   "牙买加",
+   "Jamaica"
+  ],
+  "jp": [
+   "日本",
+   "Japan"
+  ],
+  "jo": [
+   "约旦",
+   "Jordan"
+  ],
+  "kz": [
+   "哈萨克斯坦",
+   "Kazakhstan"
+  ],
+  "ke": [
+   "肯尼亚",
+   "Kenya"
+  ],
+  "xk": [
+   "科索沃",
+   "Kosovo"
+  ],
+  "kw": [
+   "科威特",
+   "Kuwait"
+  ],
+  "kg": [
+   "吉尔吉斯斯坦",
+   "Kyrgyzstan"
+  ],
+  "la": [
+   "老挝",
+   "Laos"
+  ],
+  "lv": [
+   "拉脱维亚",
+   "Latvia"
+  ],
+  "lb": [
+   "黎巴嫩",
+   "Lebanon"
+  ],
+  "ly": [
+   "利比亚",
+   "Libya"
+  ],
+  "li": [
+   "列支敦士登",
+   "Liechtenstein"
+  ],
+  "lt": [
+   "立陶宛",
+   "Lithuania"
+  ],
+  "lu": [
+   "卢森堡",
+   "Luxembourg"
+  ],
+  "mo": [
+   "中国澳门",
+   "Macao"
+  ],
+  "mg": [
+   "马达加斯加",
+   "Madagascar"
+  ],
+  "mw": [
+   "马拉维",
+   "Malawi"
+  ],
+  "my": [
+   "马来西亚",
+   "Malaysia"
+  ],
+  "mv": [
+   "马尔代夫",
+   "Maldives"
+  ],
+  "ml": [
+   "马里",
+   "Mali"
+  ],
+  "mt": [
+   "马耳他",
+   "Malta"
+  ],
+  "mq": [
+   "马提尼克",
+   "Martinique"
+  ],
+  "mr": [
+   "毛里塔尼亚",
+   "Mauritania"
+  ],
+  "mu": [
+   "毛里求斯",
+   "Mauritius"
+  ],
+  "mx": [
+   "墨西哥",
+   "Mexico"
+  ],
+  "md": [
+   "摩尔多瓦",
+   "Moldova"
+  ],
+  "mc": [
+   "摩纳哥",
+   "Monaco"
+  ],
+  "mn": [
+   "蒙古",
+   "Mongolia"
+  ],
+  "me": [
+   "黑山",
+   "Montenegro"
+  ],
+  "ma": [
+   "摩洛哥",
+   "Morocco"
+  ],
+  "mz": [
+   "莫桑比克",
+   "Mozambique"
+  ],
+  "mm": [
+   "缅甸",
+   "Myanmar"
+  ],
+  "na": [
+   "纳米比亚",
+   "Namibia"
+  ],
+  "np": [
+   "尼泊尔",
+   "Nepal"
+  ],
+  "nl": [
+   "荷兰",
+   "Netherlands"
+  ],
+  "nc": [
+   "新喀里多尼亚",
+   "New Caledonia"
+  ],
+  "nz": [
+   "新西兰",
+   "New Zealand"
+  ],
+  "ni": [
+   "尼加拉瓜",
+   "Nicaragua"
+  ],
+  "ne": [
+   "尼日尔",
+   "Niger"
+  ],
+  "ng": [
+   "尼日利亚",
+   "Nigeria"
+  ],
+  "kp": [
+   "朝鲜",
+   "North Korea"
+  ],
+  "mk": [
+   "北马其顿",
+   "North Macedonia"
+  ],
+  "no": [
+   "挪威",
+   "Norway"
+  ],
+  "om": [
+   "阿曼",
+   "Oman"
+  ],
+  "pk": [
+   "巴基斯坦",
+   "Pakistan"
+  ],
+  "ps": [
+   "巴勒斯坦领土",
+   "Palestine"
+  ],
+  "pa": [
+   "巴拿马",
+   "Panama"
+  ],
+  "pg": [
+   "巴布亚新几内亚",
+   "Papua New Guinea"
+  ],
+  "py": [
+   "巴拉圭",
+   "Paraguay"
+  ],
+  "pe": [
+   "秘鲁",
+   "Peru"
+  ],
+  "ph": [
+   "菲律宾",
+   "Philippines"
+  ],
+  "pl": [
+   "波兰",
+   "Poland"
+  ],
+  "pt": [
+   "葡萄牙",
+   "Portugal"
+  ],
+  "pr": [
+   "波多黎各",
+   "Puerto Rico"
+  ],
+  "qa": [
+   "卡塔尔",
+   "Qatar"
+  ],
+  "cg": [
+   "刚果（布）",
+   "Republic of the Congo"
+  ],
+  "re": [
+   "留尼汪",
+   "Reunion"
+  ],
+  "ro": [
+   "罗马尼亚",
+   "Romania"
+  ],
+  "ru": [
+   "俄罗斯",
+   "Russia"
+  ],
+  "rw": [
+   "卢旺达",
+   "Rwanda"
+  ],
+  "kn": [
+   "圣基茨和尼维斯",
+   "Saint Kitts and Nevis"
+  ],
+  "lc": [
+   "圣卢西亚",
+   "Saint Lucia"
+  ],
+  "vc": [
+   "圣文森特和格林纳丁斯",
+   "Saint Vincent and the Grenadines"
+  ],
+  "ws": [
+   "萨摩亚",
+   "Samoa"
+  ],
+  "sm": [
+   "圣马力诺",
+   "San Marino"
+  ],
+  "sa": [
+   "沙特阿拉伯",
+   "Saudi Arabia"
+  ],
+  "sn": [
+   "塞内加尔",
+   "Senegal"
+  ],
+  "rs": [
+   "塞尔维亚",
+   "Serbia"
+  ],
+  "sl": [
+   "塞拉利昂",
+   "Sierra Leone"
+  ],
+  "sg": [
+   "新加坡",
+   "Singapore"
+  ],
+  "sx": [
+   "荷属圣马丁",
+   "Sint Maarten"
+  ],
+  "sk": [
+   "斯洛伐克",
+   "Slovakia"
+  ],
+  "si": [
+   "斯洛文尼亚",
+   "Slovenia"
+  ],
+  "so": [
+   "索马里",
+   "Somalia"
+  ],
+  "za": [
+   "南非",
+   "South Africa"
+  ],
+  "kr": [
+   "韩国",
+   "South Korea"
+  ],
+  "ss": [
+   "南苏丹",
+   "South Sudan"
+  ],
+  "es": [
+   "西班牙",
+   "Spain"
+  ],
+  "lk": [
+   "斯里兰卡",
+   "Sri Lanka"
+  ],
+  "sd": [
+   "苏丹",
+   "Sudan"
+  ],
+  "sr": [
+   "苏里南",
+   "Suriname"
+  ],
+  "se": [
+   "瑞典",
+   "Sweden"
+  ],
+  "ch": [
+   "瑞士",
+   "Switzerland"
+  ],
+  "sy": [
+   "叙利亚",
+   "Syria"
+  ],
+  "tw": [
+   "中国台湾",
+   "Taiwan"
+  ],
+  "tj": [
+   "塔吉克斯坦",
+   "Tajikistan"
+  ],
+  "tz": [
+   "坦桑尼亚",
+   "Tanzania"
+  ],
+  "th": [
+   "泰国",
+   "Thailand"
+  ],
+  "tg": [
+   "多哥",
+   "Togo"
+  ],
+  "tt": [
+   "特立尼达和多巴哥",
+   "Trinidad and Tobago"
+  ],
+  "tn": [
+   "突尼斯",
+   "Tunisia"
+  ],
+  "tr": [
+   "土耳其",
+   "Turkiye"
+  ],
+  "tm": [
+   "土库曼斯坦",
+   "Turkmenistan"
+  ],
+  "ug": [
+   "乌干达",
+   "Uganda"
+  ],
+  "ua": [
+   "乌克兰",
+   "Ukraine"
+  ],
+  "ae": [
+   "阿拉伯联合酋长国",
+   "United Arab Emirates"
+  ],
+  "uk": [
+   "英国",
+   "United Kingdom"
+  ],
+  "us": [
+   "美国",
+   "United States"
+  ],
+  "uy": [
+   "乌拉圭",
+   "Uruguay"
+  ],
+  "uz": [
+   "乌兹别克斯坦",
+   "Uzbekistan"
+  ],
+  "va": [
+   "梵蒂冈",
+   "Vatican City"
+  ],
+  "ve": [
+   "委内瑞拉",
+   "Venezuela"
+  ],
+  "vn": [
+   "越南",
+   "Vietnam"
+  ],
+  "eh": [
+   "西撒哈拉",
+   "Western Sahara"
+  ],
+  "ye": [
+   "也门",
+   "Yemen"
+  ],
+  "zw": [
+   "津巴布韦",
+   "Zimbabwe"
+  ]
+ },
+ "languages": {
+  "abk": [
+   "阿布哈西亚语",
+   "Abkhazian"
+  ],
+  "ach": [
+   "阿乔利语",
+   "Acoli"
+  ],
+  "adh": [
+   "Adhola",
+   "Adhola"
+  ],
+  "afg": [
+   "Afghan Sign Language",
+   "Afghan Sign Language"
+  ],
+  "afr": [
+   "南非荷兰语",
+   "Afrikaans"
+  ],
+  "aho": [
+   "Ahom",
+   "Ahom"
+  ],
+  "sqi": [
+   "阿尔巴尼亚语",
+   "Albanian"
+  ],
+  "asp": [
+   "Algerian Sign Language",
+   "Algerian Sign Language"
+  ],
+  "alz": [
+   "Alur",
+   "Alur"
+  ],
+  "amh": [
+   "阿姆哈拉语",
+   "Amharic"
+  ],
+  "ara": [
+   "阿拉伯语",
+   "Arabic"
+  ],
+  "hye": [
+   "亚美尼亚语",
+   "Armenian"
+  ],
+  "asm": [
+   "阿萨姆语",
+   "Assamese"
+  ],
+  "aii": [
+   "Assyrian Neo-Aramaic",
+   "Assyrian Neo-Aramaic"
+  ],
+  "ayb": [
+   "Ayizo Gbe",
+   "Ayizo Gbe"
+  ],
+  "aym": [
+   "艾马拉语",
+   "Aymara"
+  ],
+  "aze": [
+   "阿塞拜疆语",
+   "Azerbaijani"
+  ],
+  "bba": [
+   "Baatonum",
+   "Baatonum"
+  ],
+  "bam": [
+   "班巴拉语",
+   "Bambara"
+  ],
+  "bak": [
+   "巴什基尔语",
+   "Bashkir"
+  ],
+  "eus": [
+   "巴斯克语",
+   "Basque"
+  ],
+  "bel": [
+   "白俄罗斯语",
+   "Belarusian"
+  ],
+  "ben": [
+   "孟加拉语",
+   "Bengali"
+  ],
+  "bho": [
+   "博杰普尔语",
+   "Bhojpuri"
+  ],
+  "bib": [
+   "Bisa",
+   "Bisa"
+  ],
+  "bos": [
+   "波斯尼亚语",
+   "Bosnian"
+  ],
+  "box": [
+   "Buamu",
+   "Buamu"
+  ],
+  "bul": [
+   "保加利亚语",
+   "Bulgarian"
+  ],
+  "mya": [
+   "缅甸语",
+   "Burmese"
+  ],
+  "cat": [
+   "加泰罗尼亚语",
+   "Catalan"
+  ],
+  "ceb": [
+   "宿务语",
+   "Cebuano"
+  ],
+  "tzm": [
+   "塔马齐格特语",
+   "Central Atlas Tamazight"
+  ],
+  "ckb": [
+   "中库尔德语",
+   "Central Kurdish"
+  ],
+  "nya": [
+   "齐切瓦语",
+   "Chewa"
+  ],
+  "hne": [
+   "Chhattisgarhi",
+   "Chhattisgarhi"
+  ],
+  "cgg": [
+   "奇加语",
+   "Chiga"
+  ],
+  "zho": [
+   "中文",
+   "Chinese"
+  ],
+  "hrv": [
+   "克罗地亚语",
+   "Croatian"
+  ],
+  "ces": [
+   "捷克语",
+   "Czech"
+  ],
+  "dan": [
+   "丹麦语",
+   "Danish"
+  ],
+  "prd": [
+   "Dari (Parsi)",
+   "Dari (Parsi)"
+  ],
+  "div": [
+   "迪维希语",
+   "Dhivehi"
+  ],
+  "luo": [
+   "卢奥语",
+   "Dholuo"
+  ],
+  "zza": [
+   "扎扎语",
+   "Dimili"
+  ],
+  "nld": [
+   "荷兰语",
+   "Dutch"
+  ],
+  "dyu": [
+   "迪尤拉语",
+   "Dyula"
+  ],
+  "arz": [
+   "Egyptian Arabic",
+   "Egyptian Arabic"
+  ],
+  "eng": [
+   "英语",
+   "English"
+  ],
+  "est": [
+   "爱沙尼亚语",
+   "Estonian"
+  ],
+  "ewe": [
+   "埃维语",
+   "Ewe"
+  ],
+  "far": [
+   "Fataleka",
+   "Fataleka"
+  ],
+  "fil": [
+   "菲律宾语",
+   "Filipino"
+  ],
+  "fin": [
+   "芬兰语",
+   "Finnish"
+  ],
+  "fon": [
+   "丰语",
+   "Fon"
+  ],
+  "fra": [
+   "法语",
+   "French"
+  ],
+  "ful": [
+   "富拉语",
+   "Fulah"
+  ],
+  "gla": [
+   "苏格兰盖尔语",
+   "Gaelic"
+  ],
+  "glg": [
+   "加利西亚语",
+   "Galician"
+  ],
+  "lug": [
+   "卢干达语",
+   "Ganda"
+  ],
+  "gej": [
+   "Gen",
+   "Gen"
+  ],
+  "kat": [
+   "格鲁吉亚语",
+   "Georgian"
+  ],
+  "deu": [
+   "德语",
+   "German"
+  ],
+  "kik": [
+   "吉库尤语",
+   "Gikuyu"
+  ],
+  "gom": [
+   "孔卡尼语",
+   "Goan Konkani"
+  ],
+  "gux": [
+   "Gourmanchéma",
+   "Gourmanchéma"
+  ],
+  "ell": [
+   "希腊语",
+   "Greek"
+  ],
+  "gcf": [
+   "Guadeloupean Creole French",
+   "Guadeloupean Creole French"
+  ],
+  "grn": [
+   "瓜拉尼语",
+   "Guarani"
+  ],
+  "guj": [
+   "古吉拉特语",
+   "Gujarati"
+  ],
+  "guw": [
+   "Gun",
+   "Gun"
+  ],
+  "hat": [
+   "海地克里奥尔语",
+   "Haitian"
+  ],
+  "hau": [
+   "豪萨语",
+   "Hausa"
+  ],
+  "heb": [
+   "希伯来语",
+   "Hebrew"
+  ],
+  "hin": [
+   "印地语",
+   "Hindi"
+  ],
+  "hmo": [
+   "希里莫图语",
+   "Hiri Motu"
+  ],
+  "hmn": [
+   "苗语",
+   "Hmong"
+  ],
+  "czh": [
+   "Huizhou Chinese",
+   "Huizhou Chinese"
+  ],
+  "hun": [
+   "匈牙利语",
+   "Hungarian"
+  ],
+  "isl": [
+   "冰岛语",
+   "Icelandic"
+  ],
+  "ind": [
+   "印度尼西亚语",
+   "Indonesian"
+  ],
+  "iku": [
+   "因纽特语",
+   "Inuktitut"
+  ],
+  "gle": [
+   "爱尔兰语",
+   "Irish"
+  ],
+  "its": [
+   "Isekiri",
+   "Isekiri"
+  ],
+  "icr": [
+   "Islander Creole English",
+   "Islander Creole English"
+  ],
+  "ita": [
+   "意大利语",
+   "Italian"
+  ],
+  "jad": [
+   "Jahanka",
+   "Jahanka"
+  ],
+  "jpn": [
+   "日语",
+   "Japanese"
+  ],
+  "jav": [
+   "爪哇语",
+   "Javanese"
+  ],
+  "kbp": [
+   "Kabiyè",
+   "Kabiyè"
+  ],
+  "kab": [
+   "卡拜尔语",
+   "Kabyle"
+  ],
+  "kan": [
+   "卡纳达语",
+   "Kannada"
+  ],
+  "pam": [
+   "邦板牙语",
+   "Kapampangan"
+  ],
+  "kaz": [
+   "哈萨克语",
+   "Kazakh"
+  ],
+  "khm": [
+   "高棉语",
+   "Khmer"
+  ],
+  "kmz": [
+   "Khorasani Turkish",
+   "Khorasani Turkish"
+  ],
+  "kin": [
+   "卢旺达语",
+   "Kinyarwanda"
+  ],
+  "kir": [
+   "吉尔吉斯语",
+   "Kirghiz"
+  ],
+  "mkw": [
+   "Kituba (Congo)",
+   "Kituba (Congo)"
+  ],
+  "bbo": [
+   "Konabéré",
+   "Konabéré"
+  ],
+  "kon": [
+   "刚果语",
+   "Kongo"
+  ],
+  "kok": [
+   "孔卡尼语",
+   "Konkani (macrolanguage)"
+  ],
+  "koo": [
+   "Konzo",
+   "Konzo"
+  ],
+  "kor": [
+   "韩语",
+   "Korean"
+  ],
+  "kdi": [
+   "Kumam",
+   "Kumam"
+  ],
+  "kur": [
+   "库尔德语",
+   "Kurdish"
+  ],
+  "lah": [
+   "西旁遮普语",
+   "Lahnda"
+  ],
+  "laj": [
+   "Lango (Uganda)",
+   "Lango (Uganda)"
+  ],
+  "lao": [
+   "老挝语",
+   "Lao"
+  ],
+  "lat": [
+   "拉丁语",
+   "Latin"
+  ],
+  "lav": [
+   "拉脱维亚语",
+   "Latvian"
+  ],
+  "ltz": [
+   "卢森堡语",
+   "Letzeburgesch"
+  ],
+  "lin": [
+   "林加拉语",
+   "Lingala"
+  ],
+  "lit": [
+   "立陶宛语",
+   "Lithuanian"
+  ],
+  "lob": [
+   "Lobi",
+   "Lobi"
+  ],
+  "lua": [
+   "卢巴-卢拉语",
+   "Luba-Lulua"
+  ],
+  "lus": [
+   "米佐语",
+   "Lushai"
+  ],
+  "lee": [
+   "Lyélé",
+   "Lyélé"
+  ],
+  "mkd": [
+   "马其顿语",
+   "Macedonian"
+  ],
+  "mai": [
+   "迈蒂利语",
+   "Maithili"
+  ],
+  "mak": [
+   "望加锡语",
+   "Makasar"
+  ],
+  "msa": [
+   "马来语",
+   "Malay"
+  ],
+  "mal": [
+   "马拉雅拉姆语",
+   "Malayalam"
+  ],
+  "mlt": [
+   "马耳他语",
+   "Maltese"
+  ],
+  "cmn": [
+   "普通话",
+   "Mandarin Chinese"
+  ],
+  "mnk": [
+   "Mandinka",
+   "Mandinka"
+  ],
+  "mri": [
+   "毛利语",
+   "Maori"
+  ],
+  "mar": [
+   "马拉地语",
+   "Marathi"
+  ],
+  "rkm": [
+   "Marka",
+   "Marka"
+  ],
+  "stj": [
+   "Matya Samo",
+   "Matya Samo"
+  ],
+  "sym": [
+   "Maya Samo",
+   "Maya Samo"
+  ],
+  "nan": [
+   "闽南语",
+   "Min Nan Chinese"
+  ],
+  "mon": [
+   "蒙古语",
+   "Mongolian"
+  ],
+  "cnr": [
+   "塞尔维亚语（黑山）",
+   "Montenegrin"
+  ],
+  "xms": [
+   "Moroccan Sign Language",
+   "Moroccan Sign Language"
+  ],
+  "mos": [
+   "莫西语",
+   "Mossi"
+  ],
+  "nep": [
+   "尼泊尔语",
+   "Nepali"
+  ],
+  "dgi": [
+   "Northern Dagara",
+   "Northern Dagara"
+  ],
+  "nor": [
+   "挪威语",
+   "Norwegian"
+  ],
+  "nyn": [
+   "尼昂科勒语",
+   "Nyankole"
+  ],
+  "nyo": [
+   "尼奥罗语",
+   "Nyoro"
+  ],
+  "ory": [
+   "奥里亚语",
+   "Odia"
+  ],
+  "ori": [
+   "奥里亚语",
+   "Oriya (macrolanguage)"
+  ],
+  "pan": [
+   "旁遮普语",
+   "Panjabi"
+  ],
+  "pap": [
+   "帕皮阿门托语",
+   "Papiamento"
+  ],
+  "gug": [
+   "瓜拉尼语",
+   "Paraguayan Guaraní"
+  ],
+  "pus": [
+   "普什图语",
+   "Pashto"
+  ],
+  "fas": [
+   "波斯语",
+   "Persian"
+  ],
+  "pol": [
+   "波兰语",
+   "Polish"
+  ],
+  "por": [
+   "葡萄牙语",
+   "Portuguese"
+  ],
+  "fuc": [
+   "富拉语",
+   "Pulaar"
+  ],
+  "que": [
+   "克丘亚语",
+   "Quechua"
+  ],
+  "ron": [
+   "罗马尼亚语",
+   "Romanian"
+  ],
+  "rom": [
+   "吉普赛语",
+   "Romany"
+  ],
+  "run": [
+   "隆迪语",
+   "Rundi"
+  ],
+  "rus": [
+   "俄语",
+   "Russian"
+  ],
+  "acf": [
+   "Saint Lucian Creole French",
+   "Saint Lucian Creole French"
+  ],
+  "smo": [
+   "萨摩亚语",
+   "Samoan"
+  ],
+  "sat": [
+   "桑塔利语",
+   "Santali"
+  ],
+  "srp": [
+   "塞尔维亚语",
+   "Serbian"
+  ],
+  "ser": [
+   "Serrano",
+   "Serrano"
+  ],
+  "scn": [
+   "西西里语",
+   "Sicilian"
+  ],
+  "snd": [
+   "信德语",
+   "Sindhi"
+  ],
+  "sin": [
+   "僧伽罗语",
+   "Sinhala"
+  ],
+  "slk": [
+   "斯洛伐克语",
+   "Slovak"
+  ],
+  "slv": [
+   "斯洛文尼亚语",
+   "Slovenian"
+  ],
+  "som": [
+   "索马里语",
+   "Somali"
+  ],
+  "sfs": [
+   "South African Sign Language",
+   "South African Sign Language"
+  ],
+  "nbl": [
+   "南恩德贝勒语",
+   "South Ndebele"
+  ],
+  "sbd": [
+   "Southern Samo",
+   "Southern Samo"
+  ],
+  "spa": [
+   "西班牙语",
+   "Spanish"
+  ],
+  "arb": [
+   "阿拉伯语",
+   "Standard Arabic"
+  ],
+  "pga": [
+   "Sudanese Creole Arabic",
+   "Sudanese Creole Arabic"
+  ],
+  "sun": [
+   "巽他语",
+   "Sundanese"
+  ],
+  "sus": [
+   "苏苏语",
+   "Susu"
+  ],
+  "swa": [
+   "斯瓦希里语",
+   "Swahili"
+  ],
+  "ssw": [
+   "斯瓦蒂语",
+   "Swati"
+  ],
+  "swe": [
+   "瑞典语",
+   "Swedish"
+  ],
+  "shy": [
+   "Tachawit",
+   "Tachawit"
+  ],
+  "shi": [
+   "希尔哈语",
+   "Tachelhit"
+  ],
+  "tgl": [
+   "菲律宾语",
+   "Tagalog"
+  ],
+  "tgk": [
+   "塔吉克语",
+   "Tajik"
+  ],
+  "tmh": [
+   "塔马奇克语",
+   "Tamashek"
+  ],
+  "taq": [
+   "Tamasheq",
+   "Tamasheq"
+  ],
+  "tam": [
+   "泰米尔语",
+   "Tamil"
+  ],
+  "rif": [
+   "里夫语",
+   "Tarifit"
+  ],
+  "tat": [
+   "鞑靼语",
+   "Tatar"
+  ],
+  "tel": [
+   "泰卢固语",
+   "Telugu"
+  ],
+  "tha": [
+   "泰语",
+   "Thai"
+  ],
+  "bod": [
+   "藏语",
+   "Tibetan"
+  ],
+  "tig": [
+   "提格雷语",
+   "Tigre"
+  ],
+  "tir": [
+   "提格利尼亚语",
+   "Tigrinya"
+  ],
+  "tpi": [
+   "托克皮辛语",
+   "Tok Pisin"
+  ],
+  "ttj": [
+   "Tooro",
+   "Tooro"
+  ],
+  "tso": [
+   "聪加语",
+   "Tsonga"
+  ],
+  "tur": [
+   "土耳其语",
+   "Turkish"
+  ],
+  "tuk": [
+   "土库曼语",
+   "Turkmen"
+  ],
+  "uig": [
+   "维吾尔语",
+   "Uighur"
+  ],
+  "ukr": [
+   "乌克兰语",
+   "Ukrainian"
+  ],
+  "urd": [
+   "乌尔都语",
+   "Urdu"
+  ],
+  "uzb": [
+   "乌兹别克语",
+   "Uzbek"
+  ],
+  "ven": [
+   "文达语",
+   "Venda"
+  ],
+  "vie": [
+   "越南语",
+   "Vietnamese"
+  ],
+  "svc": [
+   "Vincentian Creole English",
+   "Vincentian Creole English"
+  ],
+  "cym": [
+   "威尔士语",
+   "Welsh"
+  ],
+  "fry": [
+   "西弗里西亚语",
+   "Western Frisian"
+  ],
+  "wol": [
+   "沃洛夫语",
+   "Wolof"
+  ],
+  "xho": [
+   "科萨语",
+   "Xhosa"
+  ],
+  "sah": [
+   "萨哈语",
+   "Yakut"
+  ],
+  "yor": [
+   "约鲁巴语",
+   "Yoruba"
+  ],
+  "yua": [
+   "Yucatec Maya",
+   "Yucatec Maya"
+  ],
+  "yue": [
+   "粤语",
+   "Yue Chinese"
+  ],
+  "dje": [
+   "哲尔马语",
+   "Zarma"
+  ],
+  "zul": [
+   "祖鲁语",
+   "Zulu"
+  ]
+ }
+}

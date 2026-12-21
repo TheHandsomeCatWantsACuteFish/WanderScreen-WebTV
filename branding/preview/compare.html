@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>此时天涯 · 图标对照</title>
+<style>
+*{box-sizing:border-box}body{--bg:#101723;--fg:#f8f3e9;--sub:#a9b5c6;--rule:#2c3748;--accent:#ffd790;--button:#263344;--shape:23%;background:var(--bg);color:var(--fg);font:14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;margin:0}
+body.light{--bg:#f6f4ee;--fg:#141b2b;--rule:#d8d7d3;--sub:#585e6b;--accent:#865522;--button:#e5e0d7}
+main{max-width:990px;padding:28px 40px 32px;margin:auto}
+header,nav,.sizes,.item{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:20px;flex-wrap:wrap;gap:15px}
+h1{font:600 25px/1.3 "STKaiti","KaiTi","Microsoft YaHei",sans-serif;letter-spacing:.12em;margin:0}
+h1 span{font:400 14px "Microsoft YaHei",sans-serif;margin-left:14px;color:var(--sub);letter-spacing:.08em}
+nav{gap:5px}button{font:inherit;color:var(--sub);cursor:pointer;border:0;background:none;padding:6px 11px;border-radius:8px}button[aria-pressed=true],button:hover{background:var(--button);color:var(--fg)}
+#light{border:1px solid var(--rule);margin-left:8px}
+section{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:16px}
+article{min-width:0;padding-top:30px}
+article img{border-radius:var(--shape);display:block;box-shadow:0 0 0 1px #9397a52b}
+.hero{margin:auto;width:min(100%,208px);aspect-ratio:1}a{display:block}
+h2{font-size:18px;letter-spacing:.045em;margin:20px 0 0;font-weight:600}
+b{font:500 15px/1.4 Georgia,serif;color:var(--accent);margin-right:10px}
+p{font-size:13px;margin:5px 0 22px;color:var(--sub)}
+.sizes{gap:clamp(8px,2.4vw,24px);justify-content:center;align-items:flex-end;border-top:1px solid var(--rule);padding-top:22px}
+.item{flex-direction:column;gap:10px;color:var(--sub);font-size:12px}
+@media(max-width:760px){main{padding:18px}section{gap:12px}.sizes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 4px}p{min-height:3em;font-size:12px}h2{font-size:15px}b{margin-right:5px}button{font-size:13px}.hero{width:min(100%,160px)}}
+@media(max-width:440px){main{padding:14px 10px}.sizes{grid-template-columns:1fr}.item{gap:5px}h2{font-size:14px}p{max-width:7em;margin:5px auto 18px;text-wrap:balance}button{padding:6px 9px}section{gap:6px}header{padding-bottom:13px}article{padding-top:18px}}
+</style>
+<main>
+<header><h1>此时天涯<span>图标对照</span></h1>
+<nav aria-label="预览方式"><button data-radius="23%" aria-pressed="true">圆角</button><button data-radius="50%" aria-pressed="false">圆形</button><button data-radius="0" aria-pressed="false">方形</button><button id="light" aria-pressed="false">浅色背景</button></nav></header>
+<section></section>
+</main>
+<script>
+const variants=[
+ ['A','原版','暖金月色，水面有波纹','WanderScreen-Original.png'],
+ ['B','月白版','柔和月色，两笔倒影','WanderScreen-Moonlight.png'],
+ ['C','小尺寸版','放大播放键，一笔倒影','WanderScreen-Micro.png']
+]
+for(const [id,title,note,path] of variants){
+ const el=document.createElement('article')
+ el.innerHTML='<a href="'+path+'"><img class="hero" alt="'+title+'原图" src="'+path+'"></a><h2><b>'+id+'</b>'+title+'</h2><p>'+note+'</p><div class="sizes"></div>'
+ for(const size of [16,24,32,48]){
+  const sample=document.createElement('div')
+  sample.className='item'
+  sample.innerHTML='<img alt="" width="'+size+'" height="'+size+'" src="'+path+'"><span>'+size+' px</span>'
+  el.querySelector('.sizes').append(sample)
+ }
+ document.querySelector('section').append(el)
+}
+const shapes=document.querySelectorAll('[data-radius]')
+for(const btn of shapes)btn.onclick=()=>{
+ document.body.style.setProperty('--shape',btn.dataset.radius)
+ shapes.forEach(button=>button.setAttribute('aria-pressed',String(button===btn)))
+}
+const light=document.getElementById('light')
+light.onclick=()=>{
+ const on=document.body.classList.toggle('light')
+ light.textContent=on?'深色背景':'浅色背景'
+ light.setAttribute('aria-pressed',String(on))
+}
+</script>
+</html>

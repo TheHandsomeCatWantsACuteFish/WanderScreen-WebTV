@@ -1,0 +1,48 @@
+{
+  "name": "wanderscreen-webtv",
+  "productName": "此时天涯-webTV",
+  "description": "此时天涯-webTV · WanderScreen-WebTV",
+  "main": "desktop/main.cjs",
+  "private": true,
+  "version": "0.7.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV.git"
+  },
+  "scripts": {
+    "start": "npm run build && electron .",
+    "dev": "vite --host 127.0.0.1",
+    "icons": "node scripts/icons.cjs",
+    "build": "tsc --noEmit && vite build",
+    "build:tv": "tsc --noEmit -p tv/tsconfig.json && vite build --config tv/vite.config.ts",
+    "test:tv": "npm run build:tv && node tests/tv.cjs",
+    "test": "tsx --test tests/*.test.ts",
+    "test:player": "npm run build && node tests/player.cjs",
+    "test:sync": "npm run build && node tests/sync.cjs",
+    "test:health": "npm run build && node tests/health.cjs",
+    "test:viewing": "npm run build && node tests/viewing.cjs",
+    "test:world": "npm run build && node tests/world.cjs",
+    "test:delivery": "npm run build && node tests/delivery.cjs",
+    "test:live": "npm run build && node tests/live.cjs",
+    "windows": "npm run build && node scripts/package.cjs",
+    "android": "npm run build && cd android && gradlew.bat :app:assembleDebug",
+    "android:tv": "npm run build:tv && cd android && gradlew.bat :tv:assembleDebug"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^41.10.7",
+    "hls.js": "^1.6.16",
+    "lucide-react": "^0.577.0",
+    "playwright-core": "^1.58.2",
+    "png-to-ico": "^3.0.2",
+    "rcedit": "^5.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.34.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

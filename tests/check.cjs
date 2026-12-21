@@ -1,0 +1,45 @@
+const { _electron: electron } = require('playwright-core')
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+async function run(){
+ const app = await electron.launch({args:['.','--mute-audio'],env:{...process.env,XIAOJU_TEST:'1'}})
+ try{
+  const win=await app.firstWindow()
+  win.on('pageerror',e=>console.log('ERROR',e.message))
+  win.on('console',m=>{if(m.type()==='error')console.log('LOG',m.text().slice(0,100))})
+  win.on('requestfailed',r=>console.log('FAIL',r.url().split('?')[0].slice(0,100),r.failure().errorText))
+  await win.locator('.channel').first().waitFor({timeout:10000})
+  await win.waitForTimeout(1900)
+  console.log('Channels',await win.locator('.channel').count())
+  await win.screenshot({path:'.tools/pc.png'})
+  await win.locator('.sourceOpen').click()
+  await win.screenshot({path:'.tools/sources.png'})
+  console.log('Feed:',await win.locator('.feed').allTextContents())
+  await win.getByLabel('关闭',{exact:true}).click()
+  await win.getByLabel('搜索频道').fill('兰州')
+  assert.equal(await win.locator('.channel').count(),2)
+  await win.getByTitle('清空搜索').click()
+  await win.getByText('兰州文旅',{exact:true}).filter({visible:true}).last().click()
+  for(let i=0;i<24;i++){
+   await win.waitForTimeout(1000)
+   const state=await win.evaluate(()=>{let v=document.querySelector('video');return [v.currentTime,v.videoWidth,v.videoHeight,v.paused,document.querySelector('.problem')?.textContent]})
+   if(i%4===1)console.log('VIDEO',state)
+   if(state[0]>1||state[4])break
+  }
+  await win.screenshot({path:'.tools/playing.png'})
+  console.log(await win.locator('.now').innerText())
+  console.log('Media',await win.locator('video').evaluate(v=>[v.currentTime,v.videoWidth,v.paused]))
+  if(await win.locator('.problem').count())return
+  await win.locator('.collect').click()
+  await win.locator('nav button').nth(1).click()
+  console.log('saved',await win.locator('.row').count())
+  await win.locator('.collect').click()
+  await win.locator('nav button').nth(0).click()
+  await win.getByTitle('换一个频道').click()
+  await win.waitForTimeout(6500)
+  console.log('Next',await win.locator('.now').innerText(),await win.locator('video').evaluate(v=>[v.currentTime,v.videoWidth,v.paused]))
+  await win.screenshot({path:'.tools/next.png'})
+ } finally {await app.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

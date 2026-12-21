@@ -1,0 +1,301 @@
+package org.xiaoju.player;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.*;
+import android.webkit.*;
+import android.widget.FrameLayout;
+import androidx.media3.common.*;
+import androidx.media3.common.util.UnstableApi;
+import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import androidx.media3.ui.AspectRatioFrameLayout;
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+@UnstableApi
+public class MainActivity extends Activity {
+    private static final String ORIGIN = "https://app.xiaoju.invalid";
+    private WebView browser;
+    private FrameLayout root, viewport;
+    private AspectRatioFrameLayout film;
+    private ExoPlayer player;
+    private int request;
+    private boolean fullscreen, background;
+    private long lastPosition, lastAdvance;
+    // Check only while the decoder reports actual playback. Buffering has its own UI deadline.
+    private final Runnable progressCheck=new Runnable(){
+        @Override public void run(){
+            if(request==0||background||player==null||!player.isPlaying())return;
+            long now=android.os.SystemClock.elapsedRealtime();
+            long position=player.getCurrentPosition();
+            if(lastPosition!=position){
+                lastPosition=position;
+                lastAdvance=now;
+            }else if(now-lastAdvance>=15000){
+                signal("network",0);
+                return;
+            }
+            root.postDelayed(this,2500);
+        }
+    };
+    private ValueCallback<Uri[]> selection;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(14,20,31));
+        root.setFitsSystemWindows(true);
+        viewport = new FrameLayout(this);
+        viewport.setBackgroundColor(Color.BLACK);
+        film = new AspectRatioFrameLayout(this);
+        TextureView texture = new TextureView(this);
+        film.addView(texture);
+        viewport.addView(film,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));
+        viewport.setVisibility(View.INVISIBLE);
+        root.addView(viewport);
+        browser = new WebView(this);
+        browser.setBackgroundColor(Color.TRANSPARENT);
+        root.addView(browser);
+        setContentView(root);
+        getWindow().setStatusBarColor(Color.rgb(14,20,31));
+        getWindow().setNavigationBarColor(Color.rgb(14,20,31));
+        DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
+            .setConnectTimeoutMs(9000).setReadTimeoutMs(12000);
+        player = new ExoPlayer.Builder(this)
+            .setMediaSourceFactory(new DefaultMediaSourceFactory(http)).build();
+        player.setVideoTextureView(texture);
+        player.setAudioAttributes(AudioAttributes.DEFAULT, true);
+        player.setHandleAudioBecomingNoisy(true);
+        player.addListener(new Player.Listener() {
+            @Override public void onVideoSizeChanged(VideoSize size) {
+                if (size.height>0) {
+                    film.setAspectRatio((float)size.width * size.pixelWidthHeightRatio / size.height);
+                    signal("quality",size.height);
+                }
+            }
+            @Override public void onIsPlayingChanged(boolean playing) {
+                root.setKeepScreenOn(playing);
+                root.removeCallbacks(progressCheck);
+                if (playing) {
+                    lastAdvance=android.os.SystemClock.elapsedRealtime();
+                    lastPosition=player.getCurrentPosition();
+                    root.postDelayed(progressCheck,2500);
+                    signal("playing",0);
+                }
+            }
+            @Override public void onPlaybackStateChanged(int state) {
+                if (state==Player.STATE_BUFFERING && player.getPlayWhenReady()) signal("loading",0);
+                if (state==Player.STATE_ENDED) signal("ended",0);
+            }
+            @Override public void onPlayWhenReadyChanged(boolean ready,int reason) {
+                if (!ready && request!=0 && player.getPlaybackState()!=Player.STATE_IDLE) signal("paused",0);
+            }
+            @Override public void onPlayerError(PlaybackException error) {
+                boolean network=error.errorCode==PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
+                    || error.errorCode==PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT;
+                signal(network?"network":"error",error.errorCode);
+            }
+        });
+        WebSettings web = browser.getSettings();
+        web.setJavaScriptEnabled(true);
+        web.setDomStorageEnabled(true);
+        web.setAllowFileAccess(false);
+        web.setAllowContentAccess(false);
+        web.setSupportMultipleWindows(false);
+        web.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        android.webkit.CookieManager.getInstance().setAcceptCookie(false);
+        browser.setWebViewClient(new LocalClient());
+        browser.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> callback,FileChooserParams params){
+                if(selection!=null) selection.onReceiveValue(null);
+                selection=callback;
+                Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                try { startActivityForResult(picker, 42); }
+                catch (Exception e) { callback.onReceiveValue(null); selection=null; }
+                return true;
+            }
+        });
+        browser.addJavascriptInterface(new Bridge(),"Xiaoju");
+        configureBrowser(browser);
+        browser.loadUrl(ORIGIN+"/index.html");
+    }
+
+    @Override protected void onActivityResult(int code,int result,Intent data) {
+        super.onActivityResult(code,result,data);
+        if(code==42 && selection!=null){
+            Uri value=data!=null?data.getData():null;
+            selection.onReceiveValue(result==RESULT_OK && value!=null && "content".equals(value.getScheme())
+                ?new Uri[]{value}:null);
+            selection=null;
+        }
+    }
+
+    private void signal(String state,int data) {
+        if(request!=0) js("window.mobileState?.("+request+",'"+state+"',"+data+")");
+    }
+    protected Class<? extends StationActivity> stationClass(){return StationActivity.class;}
+    protected void configureBrowser(WebView localView) {}
+    protected final void js(String code){ if(browser!=null) browser.evaluateJavascript(code,null); }
+
+    private boolean valid(String s) {
+        if (s==null || s.length()>4096) return false;
+        try {
+            URI u = new URI(s);
+            return ("https".equals(u.getScheme()) || "http".equals(u.getScheme())) &&
+                u.getHost()!=null && u.getRawUserInfo()==null;
+        } catch(Exception e){return false;}
+    }
+
+    private WebResourceResponse response(int code,byte[] bytes,String mime) {
+        return new WebResourceResponse(mime,null,code,code==200?"OK":"Failed",
+            Collections.singletonMap("Cache-Control","no-store"),new ByteArrayInputStream(bytes));
+    }
+    private class LocalClient extends WebViewClient {
+        @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r) {return true;}
+        @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest r){
+            Uri url = r.getUrl();
+            if (!url.toString().startsWith(ORIGIN+"/") || !"GET".equals(r.getMethod()))
+                return response(403,new byte[0],"text/plain");
+            if ("/playlist".equals(url.getPath()) && !r.isForMainFrame()) {
+                String address=url.getQueryParameter("url");
+                boolean probe="1".equals(url.getQueryParameter("probe"));
+                int maxBytes=probe?131072:4194304;
+                long deadline=android.os.SystemClock.elapsedRealtime()+(probe?6000:20000);
+                for(int redirects=0;redirects<5 && valid(address);redirects++){
+                    HttpURLConnection conn=null;
+                    try {
+                        conn=(HttpURLConnection)new URL(address).openConnection();
+                        conn.setInstanceFollowRedirects(false);
+                        int remaining=(int)(deadline-android.os.SystemClock.elapsedRealtime());
+                        if(remaining<=0)break;
+                        conn.setConnectTimeout(Math.min(probe?3500:8000,remaining));
+                        conn.setReadTimeout(Math.min(probe?3500:12000,remaining));
+                        if(probe)conn.setUseCaches(false);
+                        int status=conn.getResponseCode();
+                        if(status>=300 && status<400){
+                            String next=new URL(conn.getURL(),conn.getHeaderField("Location")).toString();
+                            if(address.startsWith("https:") && !next.startsWith("https:")) break;
+                            address=next;
+                            continue;
+                        }
+                        if(status!=200) return response(status,new byte[0],"text/plain");
+                        try(InputStream body=conn.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
+                            byte[] buffer=new byte[16384];
+                            for(int n;(n=body.read(buffer))!=-1;){
+                                if(android.os.SystemClock.elapsedRealtime()>=deadline) return response(504,new byte[0],"text/plain");
+                                if(out.size()+n>maxBytes) return response(413,new byte[0],"text/plain");
+                                out.write(buffer,0,n);
+                            }
+                            WebResourceResponse res=response(200,out.toByteArray(),"application/octet-stream");
+                            Map<String,String> headers = new HashMap<>(res.getResponseHeaders());
+                            headers.put("X-Playlist-URL",address);
+                            res.setResponseHeaders(headers);
+                            return res;
+                        }
+                    } catch(Exception ignored){break;}
+                    finally{if(conn!=null) conn.disconnect();}
+                }
+                return response(502,new byte[0],"text/plain");
+            }
+            String path=url.getPath().substring(1);
+            if (!path.contains("..") && path.matches("[A-Za-z0-9/_.-]+")) {
+                String mime = switch(path.substring(path.lastIndexOf('.')+1)){
+                    case "js" -> "application/javascript";
+                    case "css" -> "text/css";
+                    case "html" -> "text/html";
+                    case "svg" -> "image/svg+xml";
+                    case "png" -> "image/png";
+                    default -> "application/octet-stream";
+                };
+                try {return new WebResourceResponse(mime,"UTF-8",getAssets().open(path));}
+                catch(IOException ignored){}
+            }
+            return response(404,new byte[0],"text/plain");
+        }
+    }
+
+    private class Bridge {
+        @JavascriptInterface public void station(String url,boolean external) {
+            if(!StationActivity.validPage(url))return;
+            runOnUiThread(()->{
+                if(external)StationActivity.openBrowser(MainActivity.this,url);
+                else startActivity(new Intent(MainActivity.this,stationClass()).putExtra("page",url));
+            });
+        }
+        @JavascriptInterface public void resizeVideo(String mode) {
+            runOnUiThread(()->film.setResizeMode("cover".equals(mode)?AspectRatioFrameLayout.RESIZE_MODE_ZOOM:
+                "fill".equals(mode)?AspectRatioFrameLayout.RESIZE_MODE_FILL:AspectRatioFrameLayout.RESIZE_MODE_FIT));
+        }
+        @JavascriptInterface public void bounds(int left,int top,int w,int h) {
+            runOnUiThread(()->{
+                FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Math.max(w,1),Math.max(h,1));
+                lp.leftMargin=left; lp.topMargin=top;
+                viewport.setLayoutParams(lp);
+            });
+        }
+        @JavascriptInterface public void start(int id, String url) {
+            runOnUiThread(()->{
+                request=0;
+                player.stop();
+                request=id;
+                if (!valid(url)) {signal("error",0);return;}
+                viewport.setVisibility(View.VISIBLE);
+                MediaItem.Builder item = new MediaItem.Builder().setUri(url);
+                if(!url.toLowerCase(Locale.ROOT).matches(".*\\.(mp4|webm|m4v|ts|mp3)(\\?.*)?$"))
+                    item.setMimeType(MimeTypes.APPLICATION_M3U8);
+                player.setMediaItem(item.build());
+                player.prepare();
+                if(!background) player.play(); else {player.pause();signal("paused",0);}
+            });
+        }
+        @JavascriptInterface public void transport(String action) {
+            runOnUiThread(()->{
+                switch(action){
+                    case "play":
+                        if (!background) {
+                            if (player.isCurrentMediaItemLive()) player.seekToDefaultPosition();
+                            player.play();
+                        }
+                        break;
+                    case "pause": player.pause(); break;
+                    case "stop": request=0;player.stop();player.clearMediaItems();viewport.setVisibility(View.INVISIBLE);break;
+                    case "exit": finish(); break;
+                }
+            });
+        }
+        @JavascriptInterface public void volume(double v) {
+            runOnUiThread(()->player.setVolume((float)Math.min(1,Math.max(0,v))));
+        }
+        @JavascriptInterface public void fullscreen(boolean on) {
+            runOnUiThread(()->{
+                fullscreen=on;
+                getWindow().getDecorView().setSystemUiVisibility(on ?
+                    View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY : 0);
+                setRequestedOrientation(on ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE :
+                    ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+            });
+        }
+    }
+    @Override public void onBackPressed(){
+        browser.evaluateJavascript("window.mobileBack?.() || false",handled->{
+            if(!"true".equals(handled)) finish();
+        });
+    }
+    @Override protected void onPause(){background=true;js("window.dispatchEvent(new Event('pause'))");if(player!=null)player.pause();super.onPause();}
+    @Override protected void onResume(){super.onResume();background=false;js("window.dispatchEvent(new Event('resume'))");}
+    @Override protected void onDestroy(){
+        request=0;
+        root.removeCallbacks(progressCheck);
+        if(player!=null) player.release();
+        if(browser!=null) {root.removeView(browser);browser.destroy();browser=null;}
+        super.onDestroy();
+    }
+}

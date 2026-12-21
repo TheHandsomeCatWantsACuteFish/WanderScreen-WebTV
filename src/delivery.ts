@@ -1,0 +1,94 @@
+import {chinaFeeds} from './mainland'
+import {freeURL,newsURL,worldId,regionPrefix} from './world'
+import {indexURL} from './global'
+import {directory} from './catalog'
+import type {Source} from './playlist'
+
+export type Mode='auto'|'cdn'|'origin'
+export type Delivery={mode:Mode;mirror:string}
+export const defaultDelivery:Delivery={mode:'auto',mirror:''}
+export function mirrorRoot(raw:string){
+  if(!raw.trim())return ''
+  const u=new URL(raw.trim())
+  if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('请输入不含参数和账号的 HTTPS 目录地址')
+  return u.href.replace(/\/+$/,'')+'/'
+}
+
+const files=new Map<string,string>([
+  [freeURL,'Free-TV/IPTV@master/playlist.m3u8'],
+  [chinaFeeds[0].url,'ralph2009/live@main/output/live.m3u'],
+  [chinaFeeds[1].url,'vbskycn/iptv@master/tv/iptv4.m3u'],
+  [chinaFeeds[2].url,'Guovin/iptv-api@gd/output/result.m3u']
+])
+// Only fixed public paths can be looked up on a mirror. Never send personal addresses,
+// playback URLs, guide URLs or subscription tokens to any third party.
+export function resourcePath(url:string){
+  const match=url.match(/^https:\/\/iptv-org\.github\.io\/iptv\/(index\.m3u|categories\/news\.m3u|countries\/[a-z]{2}\.m3u|languages\/[a-z]{3}\.m3u)$/)
+  return match?'iptv-org/iptv@gh-pages/'+match[1]:files.get(url)
+}
+export function managed(source:Source,url:string){
+  if(source.id===worldId)return url===freeURL||url===newsURL
+  if(source.id==='public')return url===directory
+  if(source.id==='global-index')return url===indexURL
+  if(source.id==='global-free')return url===freeURL
+  if(source.id.startsWith(regionPrefix))return url==='https://iptv-org.github.io/iptv/'+source.id.slice(regionPrefix.length)+'.m3u'&&!!resourcePath(url)
+  return chinaFeeds.some(f=>f.id===source.id&&f.url===url)
+}
+export function candidates(source:Source,url:string,config:Delivery){
+  const path=resourcePath(url)
+  if(!path||!managed(source,url)||config.mode==='origin')return [url]
+  const options=['https://cdn.jsdelivr.net/gh/'+path,'https://fastly.jsdelivr.net/gh/'+path]
+  const github=/^https:\/\/(?:raw\.githubusercontent\.com|iptv-org\.github\.io)\//.test(url)
+  if(!github||config.mode!=='cdn')options.unshift(url)
+  if(config.mode==='auto'&&source.via){
+    const last=source.via.split('、')
+    options.sort((a,b)=>Number(last.includes(new URL(b).hostname))-Number(last.includes(new URL(a).hostname)))
+  }
+  if(config.mirror){
+    const root=mirrorRoot(config.mirror)
+    const h=new URL(root).hostname
+    if(config.mode!=='cdn'||!/(^|\.)(?:github\.com|github\.io|githubusercontent\.com)$/.test(h))options.unshift(root+path)
+  }
+  return [...new Set(options)]
+}
+
+type Download=(url:string,timeout:number)=>Promise<{text:string;base:string}>
+export async function delivered<T>(source:Source,url:string,config:Delivery,download:Download,
+  verify:(text:string,base:string)=>T){
+  const choices=candidates(source,url,config)
+  const errors:string[]=[]
+  const check=async(address:string,index:number)=>{
+    try{
+      const {text,base}=await download(address,index===0&&choices.length>1?10000:20000)
+      if(managed(source,url)&&(!base.startsWith('https://')||!text.trimStart().startsWith('#EXTM3U')||!/^#EXTINF:/m.test(text)))throw Error('不是有效的频道清单')
+      const data=verify(text,base)
+      return {data,host:new URL(address).hostname}
+    }catch(error){
+      errors.push((error as Error).message)
+      return undefined
+    }
+  }
+  // If a public origin stalls, let one alternate race it. Do not hedge personal or custom mirror traffic.
+  let i=0
+  if(choices.length>1&&managed(source,url)&&!config.mirror){
+    let timer:ReturnType<typeof setTimeout>|undefined
+    const first=check(choices[0],0)
+    const delay=new Promise<'slow'>(resolve=>{timer=setTimeout(()=>resolve('slow'),3000)})
+    const result=await Promise.race([first,delay])
+    clearTimeout(timer)
+    i=1
+    if(result==='slow'){
+      const second=check(choices[1],1)
+      const fastest=await Promise.race([first,second])
+      if(fastest)return fastest
+      const backup=await first||await second
+      if(backup)return backup
+      i=2
+    }else if(result)return result
+  }
+  for(;i<choices.length;i++){
+    const result=await check(choices[i],i)
+    if(result)return result
+  }
+  throw Error(choices.length===1?errors[0]:choices.length+' 个更新地址均未通过，'+errors[errors.length-1])
+}

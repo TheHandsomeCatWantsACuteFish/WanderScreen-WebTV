@@ -1,0 +1,962 @@
+[
+  {
+    "region": "cn",
+    "id": "local:平泉影视.cn",
+    "previous": [
+      "https://jwcdnqx.hebyun.com.cn/zb/pqys/1500k/tzwj_video.m3u8"
+    ],
+    "lines": [
+      "https://jwcdnqx.hebyun.com.cn/live/pqys/1500k/tzwj_video.m3u8"
+    ]
+  },
+  {
+    "region": "unknown",
+    "id": "VOD Italy|Clubbing TV",
+    "previous": [
+      "https://clubbingtv-samsunguk.amagi.tv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "AnimationPlus.us@SD",
+    "previous": [
+      "https://pb-ioe9d0fpkd6pp.akamaized.net/playlist.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-674f6a6cf44561420465f9f3.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "Backstage.us@SD",
+    "previous": [
+      "https://d2ah48mnofquik.cloudfront.net/Backstage.m3u8",
+      "https://fusexl-vizio.amagi.tv/playlist.m3u8",
+      "https://fuse-backstage-xumo.amagi.tv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/rok-2a243861dea754eabb13a92e1106a4af.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "BilliardTV.us@SD",
+    "previous": [
+      "https://pb-wm04vonaerv0k.akamaized.net/billi.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/rok-0b4814b9a5e53029e2b9aba64ddc1df0.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CNNHeadlines.us@SD",
+    "previous": [
+      "https://amg01918-cnnus-amg01918c1-vizio-us-1813.playouts.now.amagi.tv/playlist/amg01918-cnnus-cnnheadlines-vizious/playlist.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-66c45c274f25dd00092739ee.m3u8",
+      "https://jmp2.uk/plu-66dff9d46ad04d0008fda4de.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "ElectricNow.us@SD",
+    "previous": [
+      "https://amg01705-amg01705c1-amgplt0095.playout.now3.amagi.tv/playlist.m3u8",
+      "https://pb-aexv6wqzkg929.akamaized.net/ElectricNOW.m3u8",
+      "https://amg01705-amg01705c1-amgplt0022.playout.now3.amagi.tv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/rok-15cc44e50d8453e18f21ea37713319c5.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "FilmRiseForensicFiles.us@SD",
+    "previous": [
+      "https://pb-x9qsxrudiq9d2.akamaized.net/webvtt/v1/18584c3f3a2a4df8/88886014/master.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/rok-62945e18ab825bfd8b4995d9bd14917b.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "FuboSportsNetwork.us@SD",
+    "previous": [
+      "https://dnf08l6u6uxnz.cloudfront.net/master.m3u8",
+      "https://wurlfubo.global.transmit.live/hls/67eb094ee3ed1615e41629ae/v1/fubotv_fubo_sports_network_1/vizio_us/latest/main/hls/playlist.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/rok-b4273871759a5631bd536d2214f175e5.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "HerSphere.us@SD",
+    "previous": [
+      "https://amg00353-lionsgatestudios-amg00353c3-vizio-us-802.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-hersphere-vizious/playlist.m3u8"
+    ],
+    "lines": [
+      "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00353-lionsgatestudio-hersphere-lgus/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "Hungry.us@SD",
+    "previous": [
+      "https://dos35knl8v49a.cloudfront.net/v1/food/samsungheadend_us/latest/main/hls/playlist.m3u8"
+    ],
+    "lines": [
+      "https://wurljansonmedia.global.transmit.live/hls/67dd78702f042c9565eb1cfe/v1/food/lg_us/latest/main/hls/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "LaffMore.us@HD",
+    "previous": [
+      "https://amg01438-amg01438c45-vizio-us-9921.playouts.now.amagi.tv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://wurlewscripps.global.transmit.live/hls/68faa8c23714adc3f0f25388/v1/scripps_laffmore_1/lg_us/latest/main/hls/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "LoneStar.us@SD",
+    "previous": [
+      "https://lonestar-rakuten.amagi.tv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://wurlcineverse.global.transmit.live/hls/68cc54bdb014467887e8f3f8/v1/cinedigm_entertainment_corp_lonestar_1/lg_us/latest/main/hls/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "Movies.us@SD",
+    "previous": [
+      "https://bozztv.com/dvrfl03/hdirect/hdirect-ovair1-movies!/index.m3u8"
+    ],
+    "lines": [
+      "https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "Newsy.us@SD",
+    "previous": [
+      "https://547f72e6652371c3.mediapackage.us-east-1.amazonaws.com/out/v1/e3e6e29095844c4ba7d887f01e44a5ef/index.m3u8",
+      "https://linear-460.frequency.stream/dist/vix/460/hls/master/playlist.m3u8"
+    ],
+    "lines": [
+      "https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "NHRATV.us@SD",
+    "previous": [
+      "https://d265y4sk8257lt.cloudfront.net/nh.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/rok-82bd10ceb52152a7adb6bdc5d776e794.m3u8",
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-60aeb5cd87f9b1002ce12323.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "ShemarooBollywood.us@SD",
+    "previous": [
+      "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8",
+      "https://mumbai-edge.smartplaytv.in/ShemaroBollywood/index.m3u8",
+      "https://amg00864-shemarooenterta-shemabollywood-ono-nlwbw.amagi.tv/playlist/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-62d1a58e520656fda09e609d.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "Tapesh2.us@SD",
+    "previous": [
+      "https://maxtvhls.wns.live/hls/stream.m3u8"
+    ],
+    "lines": [
+      "https://iptv.tapesh.tv/tapeshiran/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "TheDoctors.us@HD",
+    "previous": [
+      "https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/Doctors/index.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/rok-1a2266aeb6892914c687ebb3b58c2324.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "TrueHistory.us@SD",
+    "previous": [
+      "https://linear-188.frequency.stream/dist/glewedtv/188/hls/master/playlist.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-614398a08f30fa61e0da7c97.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "Wired2FishTV.us@SD",
+    "previous": [
+      "https://wire2fish-klowdtv.amagi.tv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-6a8d96996d62a56d3bdd959c.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CBSNews.us",
+    "previous": [
+      "https://cbsnews.akamaized.net/hls/live/2020607/cbsnlineup_8/master.m3u8"
+    ],
+    "lines": [
+      "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
+      "https://dai.google.com/linear/hls/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8",
+      "https://dai.google.com/ssai/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8"
+    ]
+  },
+  {
+    "region": "uk",
+    "id": "MrBeanLiveAction.uk@SD",
+    "previous": [
+      "https://amg00627-amg00627c39-samsung-gb-5569.playouts.now.amagi.tv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "uk",
+    "id": "BBCOne.uk",
+    "previous": [
+      "https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_one_yorks/iptv_hd_abr_v1.m3u8"
+    ],
+    "lines": [
+      "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "uk",
+    "id": "BBCFour.uk",
+    "previous": [
+      "https://vs-hls-pushb-uk-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_four_hd/iptv_hd_abr_v1.m3u8"
+    ],
+    "lines": [
+      "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_four/live.livx/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "uk",
+    "id": "SkyNews.uk",
+    "previous": [
+      "https://linear021-gb-hls1-prd-ak.cdn.skycdp.com/Content/HLS_001_hd/Live/channel(skynews)/index_mob.m3u8"
+    ],
+    "lines": [
+      "https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/843b9d8c-6622-4872-a404-87fbbf02c829/4.m3u8",
+      "https://jmp2.uk/plu-55b285cd2665de274553d66f.m3u8"
+    ]
+  },
+  {
+    "region": "uk",
+    "id": "NHKWorldJapan.jp",
+    "previous": [
+      "https://master.nhkworld.jp/nhkworld-tv/playlist/live.m3u8"
+    ],
+    "lines": [
+      "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+      "https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8",
+      "https://nhk.lls.pbs.org/index.m3u8",
+      "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8"
+    ]
+  },
+  {
+    "region": "uk",
+    "id": "BBCDrama.uk@US",
+    "previous": [
+      "https://linear-938.frequency.stream/mt/vizio/938/hls/master/playlist.m3u8"
+    ],
+    "lines": [
+      "https://linear-938.frequency.stream/dist/lg-us/938/hls/master/playlist.m3u8",
+      "https://jmp2.uk/rok-b303cec301d263aec839829966112628.m3u8"
+    ]
+  },
+  {
+    "region": "uk",
+    "id": "Jail.uk@SD",
+    "previous": [
+      "https://e85541db4ae943d9b5a09477d6b1d8ab.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-eu_Jail/playlist.m3u8"
+    ],
+    "lines": [
+      "https://langleyproductions-jail-1-us.vizio.wurl.tv/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "fr",
+    "id": "CGTNFrench.cn",
+    "previous": [
+      "https://news.cgtn.com/resource/live/french/cgtn-f.m3u8"
+    ],
+    "lines": [
+      "https://francais-liveali.cgtn.com/hls/LSvev95OuFZtKLc6CeKEFYXj220802LSTeV6PO0Ut9r71Uq3k5goCA220802cd/playlist.m3u8",
+      "https://amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv/cgtn-fr-rakuten/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "DasErste.de@HD",
+    "previous": [
+      "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8",
+      "https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8"
+    ],
+    "lines": [
+      "https://derste247liveint.akamaized.net/hls/live/662735/daserste_int/master.m3u8",
+      "https://derste247livede.akamaized.net/hls/live/658317/daserste_de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "DMAX.de@HD",
+    "previous": [
+      "https://wer.hopslan.com/dmaxX/index.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-6a9a94817b2b887bbcb7b79a.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "Parlamentsfernsehen2.de@SD",
+    "previous": [
+      "https://bttv-live-z.r53.cdn.tv1.eu/13014bundestag-hk2/_definst_/live/video/hk2_de.smil/playlist.m3u8"
+    ],
+    "lines": [
+      "https://cldf-hlsgw.r53.cdn.tv1.eu/1000153copo/hk2.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "RTLSuper.de@HD",
+    "previous": [
+      "https://wer.hopslan.com/superX/index.m3u8"
+    ],
+    "lines": [
+      "https://dash4.antik.sk/live/test_super_rtl_tizen/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "TELE5.de@SD",
+    "previous": [
+      "https://wer.hopslan.com/tele5X/index.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-6b083805edfa1ae713a664d9.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "TLC.de@SD",
+    "previous": [
+      "https://wer.hopslan.com/tlcX/index.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-6b08381d28e76fad5af32671.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "TVMainfranken.de@SD",
+    "previous": [
+      "https://tvtouringw.iptv-playoutcenter.de/tvtouringw/tvtouringw.stream_1/playlist.m3u8"
+    ],
+    "lines": [
+      "https://stream01.welocal.stream/stream/fhd-tvmainfranken_255661/ngrp:stream_all/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Aachen",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018019-b/wdrlz_aachen/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/aachen/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Bielefeld",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018026-b/wdrlz_bielefeld/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/bielefeld/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Bonn",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018021-b/wdrlz_bonn/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/bonn/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Dortmund",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018022-b/wdrlz_dortmund/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/dortmund/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Duisburg",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018024-b/wdrlz_duisburg/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/duisburg/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Dusseldorf",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018023-b/wdrlz_duesseldorf/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/duesseldorf/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Essen",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018027-b/wdrlz_essen/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/essen/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Munster",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018025-b/wdrlz_muensterland/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/muensterland/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Siegen",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018020-b/wdrlz_siegen/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/siegen/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "de",
+    "id": "WDRFernsehen.de@Wuppertal",
+    "previous": [
+      "https://wdrlokalzeit.akamaized.net/hls/live/2018028-b/wdrlz_wuppertal/master.m3u8"
+    ],
+    "lines": [
+      "https://wdr-live.ard-mcdn.de/wdr/wuppertal/hls/de/master.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "9Gem.au@Sydney",
+    "previous": [
+      "https://9now-livestreams.akamaized.net/hls/live/2008311/gem-syd/master.m3u8"
+    ],
+    "lines": [
+      "https://i.mjh.nz/.r/gem-nsw.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "9Go.au@Sydney",
+    "previous": [
+      "https://9now-livestreams.akamaized.net/hls/live/2008312/go-syd/master.m3u8"
+    ],
+    "lines": [
+      "https://i.mjh.nz/.r/go-nsw.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "9Life.au@Sydney",
+    "previous": [
+      "https://9now-livestreams.akamaized.net/hls/live/2008313/life-syd/master.m3u8"
+    ],
+    "lines": [
+      "https://i.mjh.nz/.r/life-nsw.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "AusbizTV.au@SD",
+    "previous": [
+      "https://d9quh89lh7dtw.cloudfront.net/public-output/index.m3u8"
+    ],
+    "lines": [
+      "https://i.mjh.nz/.r/ausbiz-fast.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Channel9.au@Sydney",
+    "previous": [
+      "https://9now-livestreams-fhd-t.akamaized.net/u/prod/simulcast/syd/ch9/hls/r1/index.m3u8"
+    ],
+    "lines": [
+      "https://i.mjh.nz/.r/channel-9-nsw.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Channel9.au@Adelaide",
+    "previous": [
+      "https://9now-livestreams-fhd-t.akamaized.net/u/prod/simulcast/adl/ch9/hls/r1/index.m3u8"
+    ],
+    "lines": [
+      "https://i.mjh.nz/.r/channel-9-sa.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Channel9.au@Brisbane",
+    "previous": [
+      "https://9now-livestreams-fhd-t.akamaized.net/u/prod/simulcast/bne/ch9/hls/r1/index.m3u8"
+    ],
+    "lines": [
+      "https://i.mjh.nz/.r/channel-9-qld.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Channel9.au@Perth",
+    "previous": [
+      "https://9now-livestreams-fhd-t.akamaized.net/u/prod/simulcast/per/ch9/hls/r1/index.m3u8"
+    ],
+    "lines": [
+      "https://i.mjh.nz/.r/channel-9-wa.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Wicked Tuna",
+    "previous": [
+      "https://i.mjh.nz/.r/wtn-fast.m3u8",
+      "https://i.mjh.nz/.r/10-wicked-tuna.m3u8"
+    ],
+    "lines": [
+      "https://amg00353-amg00353c25-rakuten-us-4896.playouts.now.amagi.tv/playlist.m3u8",
+      "https://jmp2.uk/plu-63693fa2bfa0690007ebc880.m3u8",
+      "https://jmp2.uk/plu-686c2677ed17cf4c900a496d.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Antiques Road Trip",
+    "previous": [
+      "https://i.mjh.nz/.r/art-fast.m3u8"
+    ],
+    "lines": [
+      "https://d3v8uchko88gmi.cloudfront.net/PBSART_GB.m3u8",
+      "https://jmp2.uk/plu-66f135b45e4a6e0008b80606.m3u8",
+      "https://jmp2.uk/plu-615b8ec39e878900073f419a.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Hells Kitchen",
+    "previous": [
+      "https://i.mjh.nz/.r/heki-fast.m3u8"
+    ],
+    "lines": [
+      "https://itv-hellskitchen-rakuten.amagi.tv/playlist.m3u8",
+      "https://jmp2.uk/plu-5e6f38792075160007d85823.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Escape to the Country",
+    "previous": [
+      "https://i.mjh.nz/.r/etc-fast.m3u8"
+    ],
+    "lines": [
+      "https://amg00145-amg00145c11-samsung-au-6579.playouts.now.amagi.tv/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Million Dollar Listing VAULT",
+    "previous": [
+      "https://i.mjh.nz/.r/cas40-fast.m3u8"
+    ],
+    "lines": [
+      "https://xumo-xumoent-ch838-coy7x.fast.nbcuni.com/live/master.m3u8",
+      "https://jmp2.uk/plu-6549322e53fc97000838febc.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|BBC News",
+    "previous": [
+      "https://i.mjh.nz/.r/bbc-news-fast.m3u8",
+      "https://i.mjh.nz/.r/bbc-news.m3u8"
+    ],
+    "lines": [
+      "https://vs-hls-push-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_sd_abr_v2.m3u8",
+      "https://jmp2.uk/plu-65d92a8c8b24c80008e285c0.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|BBC Top Gear",
+    "previous": [
+      "https://i.mjh.nz/.r/bbc-top-gear-247-fast.m3u8"
+    ],
+    "lines": [
+      "https://amg00793-bbcstudios-amg00793c4-lg-us-2527.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8min-lgus/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|BBC Food",
+    "previous": [
+      "https://i.mjh.nz/.r/bbc-food-fast.m3u8"
+    ],
+    "lines": [
+      "https://d74d877d.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQkJDRm9vZF9ITFM/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|8 Out Of 10 Cats",
+    "previous": [
+      "https://i.mjh.nz/.r/10-eightoutof10cats.m3u8"
+    ],
+    "lines": [
+      "https://d1l7vcuh4hn9ei.cloudfront.net/8OutOf10Cats_GB.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|rookie-blue",
+    "previous": [
+      "https://i.mjh.nz/.r/10-rookieblue.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-63fe2ec4dff38e000835f786.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Project Runway",
+    "previous": [
+      "https://i.mjh.nz/.r/10-projectrunway.m3u8"
+    ],
+    "lines": [
+      "https://amg02189-amg02189c1-samsung-au-5798.playouts.now.amagi.tv/playlist.m3u8",
+      "https://d2zkt0rpioct1v.cloudfront.net/ProjectRunway_GB.m3u8",
+      "https://jmp2.uk/plu-68757c60552299d2b080eab6.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Undercover Boss",
+    "previous": [
+      "https://i.mjh.nz/.r/10-undercoverboss.m3u8"
+    ],
+    "lines": [
+      "https://all3media-international-undercoverboss-1-au.samsung.wurl.tv/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Highway Thru Hell",
+    "previous": [
+      "https://i.mjh.nz/.r/10-highwaythruhell.m3u8"
+    ],
+    "lines": [
+      "https://duplpbng64yvf.cloudfront.net/HighwayThruHell.m3u8",
+      "https://amg00627-amg00627c15-rakuten-uk-4803.playouts.now.amagi.tv/playlist.m3u8",
+      "https://jmp2.uk/rok-0b8a86b44ef0780c3b3226a63be07e0f.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Deadly Women",
+    "previous": [
+      "https://i.mjh.nz/.r/10-deadlywomen.m3u8"
+    ],
+    "lines": [
+      "https://d1mgh147xpmgs8.cloudfront.net/DeadlyWomen_GB.m3u8",
+      "https://jmp2.uk/plu-5ca1df0d50be2571e393ad31.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Haunt TV",
+    "previous": [
+      "https://i.mjh.nz/.r/10-haunt-tv.m3u8"
+    ],
+    "lines": [
+      "https://amg01446-blueantmediacan-haunttvaus-samsungnz-xo5xf.amagi.tv/playlist/amg01446-blueantmediacan-haunttvaus-samsungnz/playlist.m3u8",
+      "https://jmp2.uk/plu-6319f06067a3ee000708af95.m3u8",
+      "https://jmp2.uk/plu-63934c218ef524000757b122.m3u8",
+      "https://jmp2.uk/rok-285f3ba210e8561fa5261af0871ace90.m3u8",
+      "https://amg01446-blueantmediacan-haunttvaussam-samsungau-vcnai.amagi.tv/playlist/amg01446-blueantmediacan-haunttvaussam-samsungau/playlist.m3u8",
+      "https://bamcahaunttvrakuten.amagi.tv/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|History & Warfare",
+    "previous": [
+      "https://i.mjh.nz/.r/10-historyandwarfare.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-69dd5d7bfcb9bf5e3063cb16.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Moviesphere",
+    "previous": [
+      "https://i.mjh.nz/.r/10-moviesphere.m3u8"
+    ],
+    "lines": [
+      "https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8",
+      "https://jmp2.uk/plu-6401d85a49839300087b116c.m3u8",
+      "https://jmp2.uk/plu-645e7828e1979c00087b75b4.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|France 24",
+    "previous": [
+      "https://i.mjh.nz/.r/sbs-france24.m3u8"
+    ],
+    "lines": [
+      "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8",
+      "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_900.m3u8",
+      "https://amg00106-france24-france24-samsunguk-qvpp8.amagi.tv/playlist/amg00106-france24-france24-samsunguk/playlist.m3u8",
+      "https://a-cdn.klowdtv.com/live2/france24_720p/playlist.m3u8",
+      "https://dash3.antik.sk/live/test_france24_eng/playlist.m3u8",
+      "https://mumbai-edge.smartplaytv.in/france24/index.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|euronews",
+    "previous": [
+      "https://i.mjh.nz/.r/sbs-euronews.m3u8"
+    ],
+    "lines": [
+      "https://jmp2.uk/plu-5ca1da6c593a5d78f0e7edce.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|FIFA+",
+    "previous": [
+      "https://i.mjh.nz/.r/sbs-sysdata_s_p_a_fifa_6.m3u8"
+    ],
+    "lines": [
+      "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8",
+      "https://ba3e2e93.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c0VuZ2xpc2hfSExT/playlist.m3u8",
+      "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+      "https://5d95f7d7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWl0X0ZJRkFQbHVzSXRhbGlhbl9ITFM/playlist.m3u8",
+      "https://jmp2.uk/plu-660c29b5aec9680008f5b4a4.m3u8",
+      "https://jmp2.uk/plu-63d91d2560bc8f0008a225e4.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Sky Racing #1",
+    "previous": [
+      "https://i.mjh.nz/.r/sky-racing-1.m3u8"
+    ],
+    "lines": [
+      "https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "au",
+    "id": "Au|Sky Racing #2",
+    "previous": [
+      "https://i.mjh.nz/.r/sky-racing-2.m3u8"
+    ],
+    "lines": [
+      "https://636ffd31f0e12.streamlock.net/RacingStream2/RacingStream2/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "at",
+    "id": "ServusTV.at@SD",
+    "previous": [
+      "https://wer.hopslan.com/servuz1/index.m3u8",
+      "https://stv-live.akamaized.net/hls/live/20001604/lingeoSTVATwebPri-MSL5/master.m3u8",
+      "https://rbmn-live.akamaized.net/hls/live/2002825/geoSTVATweb/master.m3u8"
+    ],
+    "lines": [
+      "https://freqsyndlin.servustv.com/771_playlist.m3u8"
+    ]
+  },
+  {
+    "region": "at",
+    "id": "RedBullTV.at@SD",
+    "previous": [
+      "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
+      "https://shls-live-enc.edgenextcdn.net/out/v1/ad35123d4ad041068bce26ae67ee3180/index.m3u8",
+      "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8"
+    ],
+    "lines": [
+      "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
+      "https://d1hlbgn3fph0cz.cloudfront.net/playlist.m3u8",
+      "https://freqsyndlin.redbull.com/644/vizio/hls/master/playlist.m3u8",
+      "https://jmp2.uk/plu-5e7cb84a172a0f0007da69e4.m3u8",
+      "https://jmp2.uk/rok-c5e8a74546771de365652cd053f73351.m3u8"
+    ]
+  },
+  {
+    "region": "it",
+    "id": "ACISportTV.it@SD",
+    "previous": [
+      "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8.m3u8"
+    ],
+    "lines": [
+      "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8_output_0.m3u8"
+    ]
+  },
+  {
+    "region": "it",
+    "id": "DonnaTV.it@SD",
+    "previous": [
+      "https://streaming.softwarecreation.it/DonnaTv/DonnaTv/playlist.m3u8",
+      "https://5f11919dca3bd.streamlock.net/donnatv/donnatv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://5f11919dca3bd.streamlock.net/donnatv/_definst_/donnatv/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "it",
+    "id": "AlmaTV.it",
+    "previous": [
+      "https://5f11919dca3bd.streamlock.net/almatv/almatv/playlist.m3u8"
+    ],
+    "lines": [
+      "https://5f11919dca3bd.streamlock.net/almatv/_definst_/almatv/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "mo",
+    "id": "CanalMacau.mo@SD",
+    "previous": [
+      "https://live3.tdm.com.mo/ch2/ch2.live/playlist.m3u8"
+    ],
+    "lines": [
+      "https://www.tdm.com.mo/zh-hant/live?Channel=2&type=tv"
+    ]
+  },
+  {
+    "region": "mo",
+    "id": "TDMEntertainment.mo@SD",
+    "previous": [
+      "https://live3.tdm.com.mo/ch6/hd_ch6.live/playlist.m3u8"
+    ],
+    "lines": [
+      "https://www.tdm.com.mo/zh-hant/live?Channel=7&type=tv"
+    ]
+  },
+  {
+    "region": "mo",
+    "id": "TDMInformation.mo@SD",
+    "previous": [
+      "https://live3.tdm.com.mo/ch5/info_ch5.live/playlist.m3u8"
+    ],
+    "lines": [
+      "https://www.tdm.com.mo/zh-hant/live?Channel=5&type=tv"
+    ]
+  },
+  {
+    "region": "mo",
+    "id": "TDMSports.mo@SD",
+    "previous": [
+      "https://live3.tdm.com.mo/ch4/sport_ch4.live/playlist.m3u8"
+    ],
+    "lines": [
+      "https://www.tdm.com.mo/zh-hant/live?Channel=6&type=tv"
+    ]
+  },
+  {
+    "region": "mo",
+    "id": "TDMMacauSatellite.mo@SD",
+    "previous": [
+      "https://live3.tdm.com.mo/ch3/ch3.live/playlist.m3u8"
+    ],
+    "lines": [
+      "https://www.tdm.com.mo/zh-hant/live?Channel=8&type=tv"
+    ]
+  },
+  {
+    "region": "mo",
+    "id": "TDMOuMun.mo@SD",
+    "previous": [
+      "https://live3.tdm.com.mo/ch1/ch1.live/playlist.m3u8"
+    ],
+    "lines": [
+      "https://www.tdm.com.mo/zh-hant/live?Channel=1&type=tv"
+    ]
+  },
+  {
+    "region": "cn",
+    "id": "web:河南:洛阳新闻综合.cn",
+    "previous": [
+      "https://wshlslive.migucloud.com/live/6AL7GTQX_C0/playlist.m3u8"
+    ],
+    "lines": [
+      "https://live.lytv.com.cn/live/LYTV1.m3u8"
+    ]
+  },
+  {
+    "region": "cn",
+    "id": "web:河南:洛阳科教.cn",
+    "previous": [
+      "https://wshlslive.migucloud.com/live/RJ0EYBCZ_C0/playlist.m3u8"
+    ],
+    "lines": [
+      "https://live.lytv.com.cn/live/LYTV2.m3u8"
+    ]
+  }
+]

@@ -30,9 +30,17 @@ https://github.com/AdeelWajid/iptv_validated_list and https://github.com/GoonhoL
 https://github.com/jnk22/kodinerds-iptv and https://github.com/skinred78/jp-iptv-epg
 Japanese station references cross-checked with https://github.com/wanghailing0119/IPTV-JAPAN-M3U
 Additional public directory references: https://github.com/iptv-org/api, https://github.com/nexonic-technologies/nexonic-iptv, https://github.com/zero-context/tv
-Public broadcaster page directory: https://github.com/qq994865664/WebViewTV (data only, loaded at runtime)
+Additional channel references checked against public playlists:
+https://github.com/iptv-org/iptv, https://github.com/jnk22/kodinerds-iptv,
+https://github.com/iptvjs/m3u, https://github.com/zero-context/tv,
+https://github.com/BuddyChewChew/app-m3u-generator, https://github.com/Free-TV/IPTV,
+https://github.com/xN1ckuz/OpenIPTVItaly and https://www.tdm.com.mo/zh-hant/live
+Selected public live channel references: https://github.com/Carl-Vince/iptv and https://github.com/wnhhh/iptv-list
+Movie channel page: https://www.1905.com/cctv6/live/
+Public broadcaster page directory: https://github.com/qq994865664/WebViewTV (page URLs only, with selected regional entries also bundled for offline directory access)
 Web player approach inspired by https://github.com/hxh19950701/WebViewTvLive and WebView TV by vasthread.
 Additional official players: https://oireachtas.heanet.ie/players/ and https://www.channelnewsasia.com/watch
+ABC News Live 24/7: https://abcnews.com/US/abc-news-live/story?id=65127516
 US official players: https://www.cbsnews.com/live/ and https://www.bloomberg.com/live/us
 International listings: https://github.com/Free-TV/IPTV and https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md
 Regional listing references: https://github.com/ralph2009/live, https://github.com/vbskycn/iptv, https://github.com/Guovin/iptv-api
@@ -391,3 +399,32 @@ THE SOFTWARE.
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+Supplemental channel listings used for route review (2026-12).
+The channels and streams belong to their respective broadcasters.
+https://github.com/BuddyChewChew/app-m3u-generator
+https://github.com/CCSH/IPTV
+https://github.com/CeresLabX/us-tv
+https://github.com/DMcFee711/free-iptv-playlist
+https://github.com/Fraewin/iptv
+https://github.com/Lautekk/IPTV
+https://github.com/Lightconer/TVBox-Sources
+https://github.com/Meroser/IPTV
+https://github.com/PrinzMichiDE/iptv-kodi-german
+https://github.com/RW1986/IPTV
+https://github.com/Smore10/free-us-tv
+https://github.com/Whitey2024/Custom_US_IPTV_No_Sportz
+https://github.com/akiralereal/iptv
+https://github.com/bstillitano/free-iptv
+https://github.com/cony8888/tvbox-ipv4-live
+https://github.com/gdydg/iptv
+https://github.com/hujingguang/ChinaIPTV
+https://github.com/iptv-org/iptv
+https://github.com/iptvjs/m3u
+https://github.com/jnk22/kodinerds-iptv
+https://github.com/maginetweb-arch/TVITALIA
+https://github.com/reviselabs/austv
+https://github.com/wnhhh/iptv-list
+https://github.com/xN1ckuz/OpenIPTVItaly
+https://github.com/xkloveme/iptv-m3u
+https://github.com/zero-context/tv

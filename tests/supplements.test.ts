@@ -50,7 +50,9 @@ test('同台原有收藏可找到合并后的所有线路，地区或语言不�
   const ids=['DWEnglish.de','DW.de@English','DW.de@Russian']
   const {all,map}=indexChannels([{...de,updated:0,channels:ids.map(channel)}])
   assert.equal(all.length,2)
-  assert.equal(all[0].urls.length,2)
+  assert.deepEqual(all[0].urls.slice(0,2),ids.slice(0,2).map(id=>channel(id).urls[0]))
+  assert.equal(all[0].urls.length,3)
+  assert.equal(all[0].origins?.[all[0].urls[2]]?.reviewed,true)
   assert.equal(map.get(JSON.stringify([de.id,ids[1]])),all[0])
   assert.equal(map.get(JSON.stringify([de.id,ids[2]])),all[1])
 })

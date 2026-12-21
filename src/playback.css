@@ -50,3 +50,19 @@
   .segments button{padding:0 8px}
   .cinema .playerTools button:first-child{display:none}
 }
+.connecting{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;background:#0b1324ed;box-shadow:0 3px 18px #0003;border-radius:28px;padding:4px}
+.connecting button{height:40px;padding:0 13px;border-radius:22px;font-size:14px;gap:7px;white-space:nowrap}
+.connecting button:last-child{color:#ffda8a;background:#ffda8a1a}
+.connecting button:last-child:hover{background:#ffda8a33}
+@media(max-width:400px){.connecting button{padding:0 10px;height:36px;font-size:13px}}
+@media(max-width:375px){.screen:not(.cinema) .controls:has(.linePick) .quality{display:none}}
+
+.viewerHeading .openRoutes{width:auto;border-radius:9px;margin-left:auto;font-size:13px;font-weight:500;padding:0 10px;color:var(--accent)}
+.viewerMenu.routeMenu{width:min(415px,100%);padding:0 12px 8px;overscroll-behavior:contain}
+.routeMenu .viewerHeading{position:sticky;top:0;padding:6px 0;background:#111e30;z-index:1}
+.routeMenu .routeEntry{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;width:100%;padding:10px 12px;text-align:left;overflow-wrap:anywhere;line-height:1.42;border-radius:10px;background:#ffffff09;margin-bottom:5px}
+.routeEntry[aria-current=true]{background:#214048}
+.routeEntry strong{color:white;font-weight:600}
+.routeEntry span{color:var(--accent);font-size:12px}
+.routeEntry small{flex-basis:100%;font-size:12px;color:#c8d5e2;white-space:normal}
+.routeEntry:hover,.routeEntry:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}

@@ -37,7 +37,7 @@ public class MainActivity extends Activity {
     private AspectRatioFrameLayout film;
     private ExoPlayer player;
     private int request;
-    private boolean fullscreen, background;
+    private boolean fullscreen, background, renderedFrame, recoveredLiveWindow;
     private long lastPosition, lastAdvance;
     // Check only while the decoder reports actual playback. Buffering has its own UI deadline.
     private final Runnable progressCheck=new Runnable(){
@@ -91,6 +91,11 @@ public class MainActivity extends Activity {
                     signal("quality",size.height);
                 }
             }
+            @Override public void onRenderedFirstFrame(){
+                if(stationPlayer!=null||request==0||renderedFrame)return;
+                renderedFrame=true;
+                if(player.isPlaying())signal("playing",0);
+            }
             @Override public void onIsPlayingChanged(boolean playing) {
                 if(stationPlayer!=null)return;
                 root.setKeepScreenOn(playing);
@@ -99,7 +104,8 @@ public class MainActivity extends Activity {
                     lastAdvance=android.os.SystemClock.elapsedRealtime();
                     lastPosition=player.getCurrentPosition();
                     root.postDelayed(progressCheck,2500);
-                    signal("playing",0);
+                    // Avoid marking a stalled video track healthy before its first decoded frame.
+                    if(renderedFrame||!player.getCurrentTracks().isTypeSelected(C.TRACK_TYPE_VIDEO))signal("playing",0);
                 }
             }
             @Override public void onPlaybackStateChanged(int state) {
@@ -113,9 +119,27 @@ public class MainActivity extends Activity {
             }
             @Override public void onPlayerError(PlaybackException error) {
                 if(stationPlayer!=null)return;
+                // A sliding playlist can drop the requested segment. Rejoin once
+                // without resetting the watchdog or overriding a user's pause.
+                if(error.errorCode==PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW
+                        &&request!=0&&!background&&!recoveredLiveWindow&&player.getPlayWhenReady()){
+                    recoveredLiveWindow=true;
+                    renderedFrame=false;
+                    signal("loading",0);
+                    player.seekToDefaultPosition();
+                    player.prepare();
+                    return;
+                }
                 boolean network=error.errorCode==PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
                     || error.errorCode==PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT;
-                signal(network?"network":"error",error.errorCode);
+                int code=error.errorCode;
+                for(Throwable cause=error;cause!=null;cause=cause.getCause()){
+                    if(cause instanceof androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException http){
+                        code=http.responseCode;
+                        break;
+                    }
+                }
+                signal(network||code==408||code>=500&&code<=599?"network":"error",code);
             }
         });
         WebSettings web = browser.getSettings();
@@ -125,7 +149,8 @@ public class MainActivity extends Activity {
         web.setAllowContentAccess(false);
         web.setSupportMultipleWindows(false);
         web.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        android.webkit.CookieManager.getInstance().setAcceptCookie(false);
+        // setAcceptCookie(false) would also break first-party live sessions in station WebViews.
+        android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(browser,false);
         browser.setWebViewClient(new LocalClient());
         browser.setWebChromeClient(new WebChromeClient(){
             @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> callback,FileChooserParams params){
@@ -182,12 +207,14 @@ public class MainActivity extends Activity {
             if ("/playlist".equals(url.getPath()) && !r.isForMainFrame()) {
                 String address=url.getQueryParameter("url");
                 boolean probe="1".equals(url.getQueryParameter("probe"));
+                boolean head=probe&&"1".equals(url.getQueryParameter("head"));
                 int maxBytes=probe?131072:4194304;
                 long deadline=android.os.SystemClock.elapsedRealtime()+(probe?6000:20000);
                 for(int redirects=0;redirects<5 && valid(address);redirects++){
                     HttpURLConnection conn=null;
                     try {
                         conn=(HttpURLConnection)new URL(address).openConnection();
+                        if(head)conn.setRequestMethod("HEAD");
                         conn.setInstanceFollowRedirects(false);
                         int remaining=(int)(deadline-android.os.SystemClock.elapsedRealtime());
                         if(remaining<=0)break;
@@ -201,11 +228,15 @@ public class MainActivity extends Activity {
                             address=next;
                             continue;
                         }
-                        if(status!=200) return response(status,new byte[0],"text/plain");
+                        if(head||status!=200) return response(status,new byte[0],"text/plain");
                         try(InputStream body=conn.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
                             byte[] buffer=new byte[16384];
                             for(int n;(n=body.read(buffer))!=-1;){
                                 if(android.os.SystemClock.elapsedRealtime()>=deadline) return response(504,new byte[0],"text/plain");
+                                if(probe&&out.size()+n>=maxBytes){
+                                    out.write(buffer,0,maxBytes-out.size());
+                                    break;
+                                }
                                 if(out.size()+n>maxBytes) return response(413,new byte[0],"text/plain");
                                 out.write(buffer,0,n);
                             }
@@ -238,6 +269,31 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        private final android.content.SharedPreferences preferences =
+            getSharedPreferences("viewing", MODE_PRIVATE);
+        private boolean allowedPreference(String key){
+            if(key==null)return false;
+            if(key.matches("lastLine[.](?:[0-9]|1[0-5])"))return true;
+            return switch(key){
+                case "history","record","favorites","recentLineHints","skipRed",
+                     "autoPlay","tvAutoplay","tvReverse","big","videoFit",
+                     "volume","previousVolume","lite","interval","weeklyHealth","delivery" -> true;
+                default -> false;
+            };
+        }
+        @JavascriptInterface public String readPreference(String key){
+            return allowedPreference(key)?preferences.getString(key,null):null;
+        }
+        @JavascriptInterface public boolean writePreference(String key,String value){
+            if(!allowedPreference(key)||value==null)return false;
+            if(value.length()>524288){
+                preferences.edit().remove(key).apply();
+                return false;
+            }
+            preferences.edit().putString(key,value).apply();
+            return true;
+        }
+
         @JavascriptInterface public void station(String url,boolean external) {
             if(!StationActivity.validPage(url))return;
             runOnUiThread(()->{
@@ -291,6 +347,14 @@ public class MainActivity extends Activity {
                 MediaItem.Builder item = new MediaItem.Builder().setUri(url);
                 if(!url.toLowerCase(Locale.ROOT).matches(".*\\.(mp4|webm|m4v|ts|mp3)(\\?.*)?$"))
                     item.setMimeType(MimeTypes.APPLICATION_M3U8);
+                // This origin retains just three 3-second segments. The usual
+                // three-segment starting point can expire during startup.
+                if("live.vtibet.cn".equals(Uri.parse(url).getHost())){
+                    item.setLiveConfiguration(new MediaItem.LiveConfiguration.Builder()
+                        .setTargetOffsetMs(4500).build());
+                }
+                renderedFrame=false;
+                recoveredLiveWindow=false;
                 player.setMediaItem(item.build());
                 player.prepare();
                 if(!background) player.play(); else {player.pause();signal("paused",0);}

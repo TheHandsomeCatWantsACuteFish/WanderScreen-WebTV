@@ -1,6 +1,7 @@
 import {religious} from './scope'
 export interface Channel { id: string; name: string; group: string; urls: string[]; code?: string; art?: number; country?:string; groups?:string[]; website?:string; pages?:string[]; provider?:string }
 export interface Source {
+  lineUpdates?:Record<string,{url:string;at:number}>
   partial?:boolean
   id: string; name: string; url: string; channels: Channel[]; updated: number
   attempted?: number; error?: string; failures?: number; disabled?: boolean; via?:string

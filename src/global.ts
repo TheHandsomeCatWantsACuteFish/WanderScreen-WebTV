@@ -1,11 +1,16 @@
+import {offlineChannels,noteOrigins,addReviewed,type Origin} from './provenance'
+import {addReserves} from './reserves'
+import {mainlandRoutes,stationChoice} from './stationRoutes'
 import {webFeed,isPack} from './regional'
 import {religious,nations,inScope,channelKey} from './scope'
 import {parse,type Channel,type Source} from './playlist'
-import {categories,compatible,freeURL,regionPrefix,worldId} from './world'
+import {abcLines,categories,compatible,freeURL,regionPrefix,worldId} from './world'
 import lists from './directory.json'
+import preferences from './preferred-routes.json'
 import {normalizeText} from './tuning'
-import {officialId,isChinaFeed,extraCategories,localName,domesticKey} from './mainland'
+import {officialId,isChinaFeed,extraCategories,localName,domesticKey,currentStationPage,satellitePage,mainlandType,type MainlandType} from './mainland'
 
+const preferredRoutes=new Map(Object.entries(preferences))
 export const indexId='global-index'
 export const freeId='global-free'
 export const indexURL='https://iptv-org.github.io/iptv/index.m3u'
@@ -79,8 +84,9 @@ export function includeGlobal(list:Source[],cached:Record<string,Channel[]>){
 }
 
 export type Item=Channel & {
+  origins?:Record<string,Origin>
   uid:string;number:number;source:string;feedId:string;indexText:string
-  nation:string;region:string;categories:string[];aliases:string[];sources:string[]
+  nation:string;region:string;mainlandType?:MainlandType;categories:string[];aliases:string[];sources:string[]
 }
 export function scopedChannel(ch:Channel,id:string,lite:boolean){
   return !religious(ch)&&(!lite||inScope(location(ch,id)))
@@ -129,6 +135,12 @@ export function indexChannels(list:Source[]){
   // Keep the original order of personal playlists above the built-in catalog.
   const rank=(id:string)=>id==='public'||id===worldId?0:id===officialId?1:isChinaFeed(id)?2:id===indexId?3:id===freeId?4:isPack(id)?5:id===webFeed.id?6:id.startsWith(regionPrefix)?5:-1
   const ordered=list.filter(s=>!s.disabled).sort((a,b)=>rank(a.id)-rank(b.id))
+  const packs=new Map(ordered.filter(s=>isPack(s.id)).map(s=>[s.id.slice(5),s]))
+  // Append offline-only seeds last so existing channel numbers and merged IDs stay stable.
+  for(const [region,pack] of packs){
+    const channels=offlineChannels(region)
+    if(channels.length)ordered.push({...pack,channels})
+  }
   for(const feed of ordered){
     const shared=builtIn(feed.id)||feed.id.startsWith(regionPrefix)
     for(const ch of feed.channels){
@@ -155,6 +167,7 @@ export function indexChannels(list:Source[]){
         if(isPack(feed.id)||feed.id===webFeed.id||(prior.feedId!==worldId&&(prior.feedId!=='public'||isChinaFeed(feed.id)))){
           prior.urls=[...new Set([...prior.urls,...ch.urls])].slice(0,12)
         }
+        noteOrigins(prior,ch,feed)
         map.set(uid,prior)
         if(named)titles.set(named,prior)
         ids.set(key,prior)
@@ -170,13 +183,32 @@ export function indexChannels(list:Source[]){
           country,code,regions[code]?.[1],labelNation(nation)].join(' '))}
       if(shared){if(named)titles.set(named,item);ids.set(key,item);if(ch.urls.length)routes.set(route,item)}
       if(domestic)mainland.set(domesticKey(ch),item)
+      noteOrigins(item,ch,feed)
       all.push(item)
       map.set(uid,item)
     }
   }
   for(const item of all){
+    if(item.region==='cn')item.mainlandType=mainlandType(item)
     const stationId=channelKey(item.id)
     if(item.sources.some(builtIn)){
+      // A shipped preference only reorders an existing pair. An upstream change to
+      // either URL invalidates it. Manual selection and local playback data still win.
+      const preferred=preferredRoutes.get(item.urls[0])
+      if(preferred&&item.urls.includes(preferred))item.urls=[preferred,...item.urls.filter(url=>url!==preferred)]
+      if(item.region==='au'&&stationId==='abcnews.au'&&item.name==='ABC News'){
+        item.name='ABC News · 澳大利亚'
+        item.indexText+=' abc news australia'
+      }
+      if(item.region==='us'&&stationId==='abcnewslive.us'){
+        item.name='ABC News Live'
+        item.urls=abcLines(item.urls)
+        item.indexText+=' abc news live 美国 abc新闻 美国广播公司'
+      }
+      if(item.region==='us'&&/^abcnewslive(?:[1-9]|10)\.us$/.test(stationId)&&!item.name.includes('事件直播')){
+        item.name=item.name.replace(/\s*\(\d+p\)/,'')+' · 事件直播'
+        item.indexText+=' 事件直播'
+      }
       const room=stationId.match(/^oireachtastv(?:committeeroom([1-4])|daileireann|seanadeireann)?\.ie$/)
       if(room){
         const key=room[1]?'cr'+room[1]:stationId.includes('dail')?'dail':stationId.includes('seanad')?'seanad':''
@@ -187,11 +219,25 @@ export function indexChannels(list:Source[]){
       if(page)item.pages=[...(item.pages||[]),page]
     }
     if(item.pages?.length||item.website){
-      item.pages=[...new Set([...(item.website?[item.website]:[]),...(item.pages||[])])]
+      const stationPage=item.sources.includes(officialId)&&item.region==='cn'&&item.name.endsWith('卫视')
+        ?satellitePage(item.name):undefined
+      const urls=[...(stationPage?[stationPage]:[]),...(item.website?[item.website]:[]),...(item.pages||[])]
+      item.pages=[...new Set(item.sources.some(builtIn)?urls.map(currentStationPage):urls)]
+      if(item.sources.includes(webFeed.id)&&item.region==='cn'){
+        item.pages=item.pages.map(u=>stationChoice(u,item.name))
+      }
       const pages=item.pages.filter(u=>!item.urls.includes(u))
       if(item.website?.startsWith('https://tv.cctv.com/')){
         item.urls=[item.website,...item.urls.filter(u=>u!==item.website),...pages.filter(u=>u!==item.website)]
+      }else if(item.website&&stationPage&&['广东卫视','深圳卫视'].includes(item.name)){
+        // Both legacy direct endpoints returned HTTP errors. Keep them available for manual playback.
+        item.urls=[...new Set([...(item.name==='广东卫视'?[stationPage]:[]),item.website,...item.urls,...pages])]
       }else item.urls=[...item.urls,...pages]
+    }
+    if(item.region==='cn')item.urls=mainlandRoutes(item,item.sources.includes(officialId),item.sources.includes(webFeed.id))
+    if(item.sources.some(builtIn)){
+      addReserves(item)
+      addReviewed(item,packs.get(item.region))
     }
     // A bookmark from the old global lists must resolve in country-only mode too.
     for(const alias of [...item.aliases]){

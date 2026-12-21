@@ -82,7 +82,7 @@ test('国内网页目录验证 JSON，拒绝陌生主机、非 HTTPS、敏感参
   assert.ok(!JSON.stringify(result.data).includes('untrusted'))
   const cctv=indexChannels([official,{...source,channels:result.data}]).all.filter(c=>c.website?.startsWith('https://tv.cctv.com/'))
   assert.equal(cctv.length,18)
-  assert.ok(cctv.every(c=>c.urls[0]===c.website&&c.pages!.length>=2))
+  assert.ok(cctv.every(c=>c.urls.includes(c.website!)&&c.pages!.length>=2&&(c.code==='8'||c.urls[0]===c.website)))
   assert.equal(lines({...source,channels:result.data}).length,0)
 })
 

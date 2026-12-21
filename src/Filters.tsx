@@ -1,14 +1,15 @@
+import {mainlandTypes} from './mainland'
 import {useMemo} from 'react'
 import {Globe2,LayoutGrid,ChevronDown} from 'lucide-react'
 import {chinaRegions,countryOptions,labelRegion,labelNation,type Item} from './global'
 
 interface Props {
-  items:Item[];country:string;area:string;group:string;active:boolean
+  items:Item[];country:string;area:string;tier:string;pickTier:(value:string)=>void;group:string;active:boolean
   pickCountry:(code:string)=>void;pickArea:(code:string)=>void;pickGroup:(value:string)=>void
   reset:()=>void
 }
 const priority=['央视','卫视','地方台','新闻','综合','财经','体育','影视','电影','剧集','纪录','文旅','少儿','娱乐','音乐']
-export function Filters({items,country,area,group,active,pickCountry,pickArea,pickGroup,reset}:Props){
+export function Filters({items,country,area,tier,pickTier,group,active,pickCountry,pickArea,pickGroup,reset}:Props){
   const countries=useMemo(()=>countryOptions(items),[items])
   const groups=useMemo(()=>{
     const found=new Set(items.flatMap(c=>c.categories))
@@ -41,5 +42,10 @@ export function Filters({items,country,area,group,active,pickCountry,pickArea,pi
         {groups.map(g=><option key={g}>{g}</option>)}
       </select>
     </label>
+    {china&&area==='cn'&&<div className="mainlandTypes" role="group" aria-label="大陆频道分类">
+      {['',...mainlandTypes].map(type=><button key={type} aria-pressed={type===tier}
+        className={type===tier?'on':''} onClick={()=>pickTier(type)}
+        title={type==='地方卫视'?'含地方卫视与各地频道':undefined}>{type||'全部'}</button>)}
+    </div>}
   </div>
 }

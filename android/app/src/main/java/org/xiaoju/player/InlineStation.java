@@ -41,7 +41,10 @@ final class InlineStation {
         JSONArray hosts=new JSONArray(asset(a,"broadcast-hosts.json"));
         for(int i=0;i<hosts.length();i++)domains.add(hosts.getString(i));
         if(!allowed(url))throw new IOException("Unsupported broadcast page");
-        script=asset(a,"station.js");
+        URI target=new URI(url);
+        String marker=target.getRawFragment();
+        String choice=marker!=null&&marker.startsWith("ws-channel=")?marker.substring(11):"";
+        script="(window.__wanderVideo=window.__wanderVideo||{}).choice="+org.json.JSONObject.quote(choice)+";\n"+asset(a,"station.js");
         view=new WebView(a);
         view.setAlpha(0f);
         view.setFocusable(false);
@@ -56,16 +59,32 @@ final class InlineStation {
         config.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         config.setUseWideViewPort(true);
         config.setLoadWithOverviewMode(true);
+        StationActivity.configureLayout(config,url);
         CookieManager.getInstance().setAcceptThirdPartyCookies(view,false);
         view.setWebChromeClient(new WebChromeClient(){
             @Override public void onPermissionRequest(PermissionRequest req){req.deny();}
         });
         view.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
-                return r.isForMainFrame()?!allowed(r.getUrl().toString()):!"https".equals(r.getUrl().getScheme());
+                if(!r.isForMainFrame())return !"https".equals(r.getUrl().getScheme());
+                if(allowed(r.getUrl().toString()))return false;
+                if(!closed&&r.isRedirect()&&"https".equals(r.getUrl().getScheme())&&!"playing".equals(last))
+                    listener.status("unavailable");
+                return true;
             }
             @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){
-                if(!closed&&r.isForMainFrame())listener.status("error");
+                if(closed||!r.isForMainFrame())return;
+                boolean connection=switch(e.getErrorCode()){
+                    case ERROR_CONNECT,ERROR_TIMEOUT,ERROR_HOST_LOOKUP,ERROR_IO -> true;
+                    default -> false;
+                };
+                listener.status(connection?"network":"error");
+            }
+            @Override public void onReceivedHttpError(WebView v,WebResourceRequest r,WebResourceResponse response){
+                if(!closed&&r.isForMainFrame()){
+                    int code=response.getStatusCode();
+                    listener.status(code>=500||code==408?"network":"unavailable");
+                }
             }
             @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail d){
                 if(!closed){close();listener.status("error");}
@@ -73,7 +92,7 @@ final class InlineStation {
             }
         });
         parent.addView(view,new FrameLayout.LayoutParams(-1,-1));
-        view.loadUrl(url);
+        view.loadUrl(choice.isEmpty()?url:url.substring(0,url.indexOf('#')));
         view.postDelayed(poll,500);
     }
     private final Runnable poll=new Runnable(){

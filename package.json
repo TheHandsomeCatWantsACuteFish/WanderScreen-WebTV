@@ -4,7 +4,7 @@
   "description": "此时天涯-webTV · WanderScreen-WebTV",
   "main": "desktop/main.cjs",
   "private": true,
-  "version": "0.8.1",
+  "version": "0.8.7",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -20,6 +20,7 @@
     "test": "tsx --test tests/*.test.ts",
     "test:player": "npm run build && node tests/player.cjs",
     "test:sync": "npm run build && node tests/sync.cjs",
+    "test:weekly": "npm run build && node tests/weekly.cjs",
     "test:health": "npm run build && node tests/health.cjs",
     "test:viewing": "npm run build && node tests/viewing.cjs",
     "test:world": "npm run build && node tests/world.cjs",

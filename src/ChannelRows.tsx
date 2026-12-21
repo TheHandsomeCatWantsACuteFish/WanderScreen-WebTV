@@ -43,7 +43,7 @@ export function ChannelRows<T>({items,resetKey,reveal,selected,render,empty}:Pro
     }
   },[reveal])
   const {start,end}=rowRange(items.length,view.top,view.height,view.pitch)
-  return <div className="rows" ref={root}>
+  return <div id="channelRows" className="rows" ref={root}>
     {start>0&&<div aria-hidden style={{height:start*view.pitch}}/>}
     {items.slice(start,end).map(render)}
     {end<items.length&&<div aria-hidden style={{height:(items.length-end)*view.pitch}}/>}

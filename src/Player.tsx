@@ -1,22 +1,24 @@
+import {origin,hostname} from './provenance'
+import {storePreference} from './preferences'
 import { useEffect, useRef, useState } from 'react'
-import {pageLabel} from './tuning'
 import { Play, Pause, SkipBack, SkipForward, RotateCw, Maximize, Minimize, Volume2, VolumeX, LoaderCircle, TriangleAlert, ChevronLeft, PictureInPicture2, Radio, Heart, LockKeyhole, LockKeyholeOpen, Ellipsis, Timer, Square, X, Undo2 } from 'lucide-react'
 import { mobile, read } from './platform'
-import type { Channel } from './playlist'
+import type {Item} from './global'
+import {preferredLine,usePlayedLine} from './routeMemory'
 import {ListVideo,ChevronDown} from 'lucide-react'
 import type { Results } from './health'
-import {playOrder,rememberLine,recentCheck} from './tuning'
+import {playOrder,rememberLine,lineLabel,rememberFailure,playbackIssue,pageLabel} from './tuning'
 import {sizes,sizing,durationName,durations,useNetworkRecovery,type Viewer} from './viewer'
 
 interface Props {
-  panel:'tools'|'locked'|''
-  setPanel:(value:'tools'|'locked'|'')=>void
+  panel:'tools'|'locked'|'lines'|''
+  setPanel:(value:'tools'|'locked'|'lines'|'')=>void
   viewer:Viewer
   onStop:()=>void
   previous?:(()=>void)
   onStar:()=>void
   favorite:boolean
-  item:Channel | undefined
+  item:Item | undefined
   session:number
   full:boolean
   setFull:(on:boolean)=>void
@@ -37,12 +39,14 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   const film=useRef<HTMLVideoElement>(null)
   const [state,setState]=useState('idle')
   // A session owns its route order. Background catalog updates cannot interrupt a healthy stream.
-  const [plan]=useState(()=>playOrder(item?.urls||[],results,firstLine))
+  const [station]=useState(item)
+  const [plan]=useState(()=>playOrder(item?.urls||[],results,firstLine,preferredLine(item)))
   const [position,setPosition]=useState(0)
   const [retried,setRetried]=useState(false)
   const [networkError,setNetworkError]=useState(false)
+  const [issue,setIssue]=useState('')
   const route=plan[position]
-  const choices=session?plan:playOrder(item?.urls||[],results)
+  const choices=session?plan:playOrder(item?.urls||[],results,-1,preferredLine(item))
   const [quality,setQuality]=useState(0)
   const [volume,setVolume]=useState(()=>read('volume',0.75))
   const savedVolume=useRef(read('previousVolume',0.75))
@@ -65,6 +69,20 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   const waiting=networkError&&failed&&!userPaused.current
   useNetworkRecovery(waiting,()=>{if(!userPaused.current)onPlay()})
   const url=route?.url
+  usePlayedLine(station,playing?url:undefined)
+  const canAdvance=position+1<plan.length
+  function nextLine(){
+    if(!item||choices.length<2||locked)return
+    if(session&&!failed&&canAdvance){
+      // Advance inside this plan so skipped lines aren't tried again after a failure.
+      // A manual skip is not evidence of an outage.
+      setPosition(position+1)
+      setRetried(false)
+    }else{
+      const next=choices[(position+1)%choices.length]
+      onPlay(item.urls.indexOf(next.url))
+    }
+  }
   const webOnly=!!item?.website&&!item.urls.length
   function visit(external=false){
     if(!item?.website)return
@@ -117,11 +135,13 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     setNetworkError(false)
     userPaused.current=false
     setState('loading');setQuality(0);setHint(retried?'正在重新连接':position?'正在尝试备用线路 '+(route.index+1):'')
-    const fail=(network=false)=>{
+    const fail=(network=false,reason=playbackIssue(network?'network':'error'))=>{
       if(dead || handled) return
       handled=true
       clearTimeout(timer)
       clearInterval(monitor)
+      if(navigator.onLine&&!document.hidden&&!userPaused.current)rememberFailure(route.url,reason)
+      setIssue(navigator.onLine?reason:'网络已断开')
       network=network||!navigator.onLine
       if(!userPaused.current&&position+1<plan.length&&navigator.onLine) setPosition(position+1)
       else {
@@ -137,7 +157,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     }
     function event(kind:string,value=0){
       if(dead||handled)return
-      if(kind==='error'||kind==='ended'||kind==='network'||kind==='unavailable') {fail(kind==='network');return}
+      if(kind==='error'||kind==='ended'||kind==='network'||kind==='unavailable') {fail(kind==='network',playbackIssue(kind,value));return}
       if(kind==='quality'){setQuality(value);return}
       if(kind==='paused')userPaused.current=true
       if(kind==='playing')userPaused.current=false
@@ -145,13 +165,13 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
       buffering=kind==='loading'
       clearTimeout(timer)
       setState(kind)
+      if(kind==='playing')setHint('')
       if(kind==='playing' && !watched){
         watched=true;setHasFrame(true)
         rememberLine(route.url)
-        setHint('')
         latest.current()
       }
-      if(kind==='loading')timer=window.setTimeout(()=>fail(true),inline?21000:position+1<plan.length?10000:15000)
+      if(kind==='loading')timer=window.setTimeout(()=>fail(true,playbackIssue('timeout')),inline?21000:position+1<plan.length?12500:16000)
     }
     event('loading')
     if(mobile){
@@ -194,7 +214,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
       monitor=window.setInterval(()=>{
         if(video.paused||document.hidden||!watched||buffering||userPaused.current||lastTime!==video.currentTime){
           lastTime=video.currentTime;changed=performance.now()
-        }else if(performance.now()-changed>15000)fail(true)
+        }else if(performance.now()-changed>15000)fail(true,playbackIssue('timeout'))
       },2500)
       video.onplaying=()=>{event('playing');event('quality',video.videoHeight)}
       video.onresize=()=>event('quality',video.videoHeight)
@@ -216,12 +236,14 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
         import('hls.js').then(({default:Hls,Events})=>{
           if(dead||handled)return
           if(!Hls.isSupported()){video.src=url;play();return}
-          const hls=new Hls({enableWorker:true,maxBufferLength:18,backBufferLength:15,liveSyncDurationCount:3})
+          const hls=new Hls({enableWorker:true,abrEwmaDefaultEstimate:500000,maxBufferLength:18,backBufferLength:15,liveSyncDurationCount:3})
           teardown=()=>hls.destroy()
           hls.on(Events.ERROR,(_,data)=>{
-            if(!data.fatal)return
-            const status=data.response?.code
-            fail(data.type==='networkError'&&(!status||status>=500))
+            const status=data.response?.code||0
+            const denied=[401,403,404,410,451].includes(status)&&data.details==='manifestLoadError'
+            if(!data.fatal&&!(denied&&position+1<plan.length))return
+            const network=data.type==='networkError'&&(!status||status>=500)
+            fail(network,playbackIssue(network&&!status?'network':'error',status))
           })
           hls.on(Events.MANIFEST_PARSED,play)
           hls.loadSource(url)
@@ -250,10 +272,10 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   useEffect(()=>{
     if(mobile)mobile.volume(volume)
     else if(film.current)film.current.volume=volume
-    localStorage.setItem('volume',String(volume))
+    storePreference('volume',String(volume))
     if(volume>0){
       savedVolume.current=volume
-      localStorage.setItem('previousVolume',String(volume))
+      storePreference('previousVolume',String(volume))
     }
   },[volume])
 
@@ -290,6 +312,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
       if(e.repeat)return
       if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();step(e.code==='ArrowUp'?-1:1);return}
       if(e.code==='KeyL')previous?.()
+      if(e.code==='KeyR'&&choices.length>1){e.preventDefault();nextLine();reveal()}
       if(e.code==='Space'&&(e.target as HTMLElement)?.matches('.officialPage button,.officialLink'))return
       if(e.code==='Space'){e.preventDefault();toggle()}
       if(e.code==='KeyF') setFull(!full)
@@ -299,6 +322,19 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     return ()=>window.removeEventListener('keydown',key)
   })
 
+  const sorted=[...choices].sort((a,b)=>a.index-b.index)
+  const source=station||item
+  const last=preferredLine(source)
+  const lineOptions=choices.length>1&&source&&sorted.map(c=>
+    <option key={c.url} value={c.index}>线路 {c.index+1}{last===c.url?' · 上次播放':''} · {origin(source,c.url).source} · {lineLabel(c.url,!!pages?.includes(c.url),results)}</option>)
+  const failureInfo=failed&&lineOptions&&item?<select className="retryLine" aria-label="失败后选择线路" value=""
+    onChange={e=>{
+      const chosen=choices.find(c=>c.index===Number(e.target.value))
+      if(chosen)onPlay(item.urls.indexOf(chosen.url))
+    }}>
+    <option value="" disabled>{issue} · 查看 {choices.length} 条线路</option>
+    {lineOptions}
+  </select>:<span>{issue}{source&&url?' · '+origin(source,url).source:''}{waiting?' · 联网后自动重试':''}</span>
   return <div ref={box} className={'screen '+(full?'cinema ':'')+(show?'':'quiet')}
     onMouseMove={e=>{if(!mobile && (e.movementX||e.movementY))reveal()}}>
     <video ref={film} style={{objectFit:viewer.fit}} playsInline className={mobile?'native':''}/>
@@ -308,6 +344,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
         const t=e.touches[0]
         swipe.current=mobile&&full&&!panel&&e.touches.length===1?{x:t.clientX,y:t.clientY}:null
       }}
+      onTouchCancel={()=>{swipe.current=null}}
       onTouchEnd={e=>{
         const origin=swipe.current
         swipe.current=null
@@ -320,9 +357,9 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     {show&&<div className="overhead">
       {full&&<><button title="退出全屏" onClick={()=>setFull(false)}><ChevronLeft/><span>{item?.name||'返回'}</span></button>
         <button className="openList" title="全屏选台" onClick={openChannels}><ListVideo size={19}/>选台</button></>}
-      {!full&&item&&!webOnly&&<span className="live"><Radio size={15}/> {playing?'直播中':loading?'连接中':failed?'已断开':state==='paused'?'已暂停':'电视直播'}</span>}
+      {!full&&item&&!webOnly&&<span className="live"><Radio size={15}/> {playing?'直播中':loading?(canAdvance?'电视直播':'连接中'):failed?'已断开':state==='paused'?'已暂停':'电视直播'}</span>}
       {item?.website&&!webOnly&&!failed&&<button className="officialLink" onClick={()=>visit()}>官网</button>}
-      {hint&&<small>{hint}</small>}
+      {hint&&<small role="status">{hint}</small>}
       {item&&!webOnly&&!failed&&<div className="playerTools">
         {full&&<button className={favorite?'starred':''} title={favorite?'取消当前收藏':'收藏当前频道'} onClick={onStar}><Heart size={18} fill={favorite?'currentColor':'none'}/></button>}
         {full&&mobile&&<button title="锁定屏幕" onClick={()=>setPanel('locked')}><LockKeyhole size={18}/></button>}
@@ -332,17 +369,21 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     </div>}
     {item?.website&&(webOnly||failed)?<div className="problem officialPage">
       <strong>{item.name}</strong>
-      <span>{failed?'内嵌播放暂不可用 · ':''}{item.website.includes('cctv.com')?'央视网':'央视频'}官方直播页 · 部分节目需登录或有地区限制</span>
+      {failed?failureInfo:<span>{pageLabel(item.website)}官方直播页 · 部分节目需登录或有地区限制</span>}
       <div><button className="primary" onClick={()=>visit()}>打开官网直播</button>
         <button className="secondary" onClick={()=>visit(true)}>浏览器打开</button>
         {failed&&<button className="secondary" title={waiting?'取消重试':'重试直连'} onClick={waiting?onStop:start}>{waiting?<Square size={15}/>:<RotateCw size={16}/>}</button>}</div>
     </div>:(!item||failed)&&<div className="problem"><TriangleAlert size={30}/>
       <strong>{!item?'还没有可用频道':'暂时无法播放'}</strong>
-      <span>{!item?'添加或启用电视源后即可观看':waiting?'连接中断，网络恢复时将自动重试':'线路可能离线、受地区限制或格式不兼容'}</span>
+      {!item?<span>添加或启用电视源后即可观看</span>:failureInfo}
       <div><button className="primary" onClick={toggle}>{!item?'管理电视源':'重新播放'}</button>
       {waiting?<button className="secondary" onClick={onStop}>取消重试</button>:item&&<button className="secondary" onClick={()=>step(1)}>下一台</button>}</div>
     </div>}
-    {item&&!webOnly&&!failed&&!playing&&<button className="bigplay" aria-label={loading?'取消连接':'开始播放'} onClick={toggle}>
+    {loading&&canAdvance&&show&&!webOnly&&item&&<div className="connecting">
+      <button title="停止连接" aria-label="取消连接" onClick={toggle}><LoaderCircle className="spin" size={21}/>正在连接</button>
+      <button title={mobile?'换下一条线路':'换下一条线路 (R)'} aria-label="换下一条线路" onClick={nextLine}>换线路<SkipForward size={15}/></button>
+    </div>}
+    {item&&!webOnly&&!failed&&!playing&&(!loading||!canAdvance)&&<button className="bigplay" aria-label={loading?'取消连接':'开始播放'} onClick={toggle}>
       {loading?<LoaderCircle className="spin" size={32}/>:<Play size={30} fill="white"/>}</button>}
     {show&&item&&!webOnly&&!failed&&<div className="controls">
       <button title="上一台" onClick={()=>step(-1)}><SkipBack size={19} fill="currentColor"/></button>
@@ -354,7 +395,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
       <div className="spacer"/>
       {quality>0&&<span className="quality">{quality}P</span>}
       {choices.length>1&&<label className="linePick" title="切换线路">
-        线路 {(choices[position]?.index??0)+1}<ChevronDown size={14}/>
+        线路 {(choices[position]?.index??0)+1}/{choices.length}<ChevronDown size={14}/>
         <select aria-label="切换线路" value={choices[position]?.index} onFocus={()=>{choosing.current=true}}
           onBlur={()=>{choosing.current=false;reveal()}}
           onChange={e=>{
@@ -362,10 +403,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
             const index=chosen?item.urls.indexOf(chosen.url):-1
             onPlay(index)
           }}>
-          {[...choices].sort((a,b)=>a.index-b.index).map(c=>{
-            const status=recentCheck(c.url,results)
-              return <option key={c.url} value={c.index}>线路 {c.index+1} · {pages?.includes(c.url)?'内嵌 '+pageLabel(c.url):status===true?'清单可达':status===false?'清单异常':'未检测'}</option>
-          })}
+          {lineOptions}
         </select>
       </label>}
       <button className="retry" title="重新连接" onClick={start}><RotateCw size={19}/></button>
@@ -378,9 +416,29 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     {locked&&<div className="lockLayer" onClick={reveal}>
       {visible&&<button title="解锁屏幕" onClick={()=>setPanel('')}><LockKeyholeOpen size={18}/>点击解锁</button>}
     </div>}
+    {panel==='lines'&&source&&item&&<div className="toolShade" onClick={()=>setPanel('')}>
+      <div className="viewerMenu routeMenu" role="dialog" aria-label="线路详情" onClick={e=>e.stopPropagation()}>
+        <div className="viewerHeading">线路详情 · {sorted.length} 条
+          <button title="关闭线路详情" onClick={()=>setPanel('')}><X size={18}/></button>
+        </div>
+        {sorted.map(c=>{
+          const info=origin(source,c.url)
+          const current=!!session&&url===c.url
+          const index=item.urls.indexOf(c.url)
+          return <button className="routeEntry" key={c.url} aria-current={current} disabled={index<0}
+            onClick={()=>{setPanel('');if(!current||!playing)onPlay(index)}}>
+            <strong>线路 {c.index+1}{current?' · 当前':''}{last===c.url?' · 上次播放':''}</strong>
+            <span>{index<0?'清单已更换':lineLabel(c.url,!!pages?.includes(c.url),results)}</span>
+            <small>{info.source} · {info.mode}{info.at?' · '+new Date(info.at).toLocaleDateString('zh-CN')+' 核对':''}</small>
+            <small>{hostname(c.url)}</small>
+          </button>
+        })}
+      </div>
+    </div>}
     {panel==='tools'&&<div className="toolShade" onClick={()=>setPanel('')}>
       <div className="viewerMenu" role="dialog" aria-label="播放设置" onClick={e=>e.stopPropagation()}>
         <div className="viewerHeading">播放设置
+          {!!choices.length&&<button className="openRoutes" onClick={()=>setPanel('lines')}>线路详情</button>}
           <button title="关闭播放设置" onClick={()=>setPanel('')}><X size={18}/></button>
         </div>
         <div className="viewerRow"><span>画面</span><div className="segments">{sizes.map(f=>

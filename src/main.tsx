@@ -1,7 +1,8 @@
+import {clearLines} from './routeMemory'
 import {useState, useEffect, useRef, useMemo} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Heart, History, Settings, TvMinimalPlay, Search, RefreshCw, Minus, Square, X, Radio, ListFilter, ChevronLeft, ChevronRight, CirclePlay, Layers3, LoaderCircle, ListVideo, Trash2} from 'lucide-react'
-import {useLibrary,useLocal,useCatalog} from './library'
+import {useLibrary,useLocal} from './library'
 import {Manage,Modal,Schedule} from './Manage'
 import { mobile } from './platform'
 import Player from './Player'
@@ -12,7 +13,10 @@ import {type Item} from './global'
 import {Filters} from './Filters'
 import {ChannelRows} from './ChannelRows'
 import {useViewer} from './viewer'
-import {searchMatch,searchTerms,recentCheck} from './tuning'
+import {allUnavailable} from './weekly'
+import {recentCheck} from './tuning'
+import {searchChannels,nextChannel} from './browse'
+import {version} from '../package.json'
 import type { Results } from './health'
 import './style.css'
 import './world.css'
@@ -30,11 +34,11 @@ function Mark({item}:{item:Item}){
   </span>
 }
 function LineStatus({urls,results}:{urls:string[];results?:Results}){
-  if(!urls.length||!results?.size)return null
+  if(!urls.length||!results?.size||!urls.some(u=>results.get(u)?.manual))return null
   const checks=urls.map(url=>recentCheck(url,results))
   const ok=checks.includes(true)
   if(!ok&&checks.includes(undefined))return null
-  const description=ok?'有线路清单可达':'线路清单检测异常'
+  const description=ok?'有线路可达':'直连检测异常'
   return <span role="img" title={description} aria-label={description} className={'lineDot '+(ok?'passed':'accent')}/>
 }
 function App(){
@@ -52,6 +56,9 @@ function App(){
   // channel to the top immediately would make "next" alternate between two channels.
   const [recentOrder,setRecentOrder]=useState<string[]>([])
   const [record,setRecord]=useLocal('record',true)
+  const [skipRed,setSkipRed]=useLocal('skipRed',false)
+  const [autoPlay,setAutoPlay]=useLocal('autoPlay',false)
+  const initialised=useRef(false)
   const [big,setBig]=useLocal('big',false)
   const [dialog,setDialog]=useState('')
   const [tab,setTab]=useState(0)
@@ -68,16 +75,19 @@ function App(){
   const [reveal,setReveal]=useState(0)
   const [country,setCountry]=useState('')
   const [area,setArea]=useState('')
+  const [tier,setTier]=useState('')
+  function pickArea(area:string){setArea(area);setTier('')}
+  const [cursor,setCursor]=useState(-1)
   const search=useRef<HTMLInputElement>(null)
 
-  const [panel,setPanel]=useState<'tools'|'locked'|''>('')
+  const [panel,setPanel]=useState<'tools'|'locked'|'lines'|''>('')
   const [last,setLast]=useState('')
   function stop(){
     setPanel('');setPlaying(false);setSession(0);setFirstLine(-1)
     if(full)fullscreen(false)
   }
   const viewer=useViewer(()=>{stop();notify('定时结束，已停止播放')})
-  const {all,map}=useCatalog(lib.list)
+  const {all,map}=lib.catalog
   const fav=useMemo(()=>new Set(favorites.map(id=>map.get(id)?.uid||id)),[map,favorites])
   const items=useMemo(()=>{
     const base=tab===0?all:Array.from(new Set((tab===1?favorites:recentOrder)
@@ -85,17 +95,26 @@ function App(){
     return scope?base.filter(x=>x.sources.includes(scope)):base
   },[map,tab,all,scope,recentOrder,favorites])
   const filtered=useMemo(()=>{
-    const terms=searchTerms(query)
-    return group||country||terms.length?items.filter(c=>(!country||c.nation===country)&&
-      (!area||c.region===area)&&(!group||c.categories.includes(group))&&searchMatch(c.indexText,c.number,terms)):items
-  },[items,country,area,group,query])
-  const current=map.get(chosen)||map.get(history[0])||all[0]
+    const subset=group||country?items.filter(c=>(!country||c.nation===country)&&
+      (!area||c.region===area)&&(!tier||c.mainlandType===tier)&&(!group||c.categories.includes(group))):items
+    return searchChannels(subset,query)
+  },[items,country,area,tier,group,query])
+  const resume=record?history.map(id=>map.get(id)).find(c=>c?.urls.length):undefined
+  const target=cursor>=0&&cursor<filtered.length?cursor:-1
+  const current=map.get(chosen)||resume||all[0]
   const selected=useMemo(()=>filtered.findIndex(c=>c.uid===current?.uid),[filtered,current])
   const guide=useGuide(lib.interval,current)
   const recs=useMemo(()=>all.filter(x=>x.art!=null&&x.uid!==current?.uid),[all,current])
   const display=recs.length?recs:all.slice(0,17).filter(x=>x.uid!==current?.uid).slice(0,16)
   useEffect(()=>{
     if(!lib.ready)return
+    if(!initialised.current){
+      initialised.current=true
+      if(autoPlay&&resume&&!chosen&&!document.hidden){
+        setChosen(resume.uid);setSession(1);setReveal(n=>n+1)
+        return
+      }
+    }
     if(!map.has(chosen)){
       setChosen(current?.uid||'')
       setSession(0)
@@ -106,7 +125,7 @@ function App(){
   },[map,scope,chosen,lib.ready,current])
   function pickCountry(code:string){
     setCountry(code)
-    setArea('')
+    pickArea('')
   }
   function reset(){
     pickCountry('');setGroup('');setQuery('');setScope('')
@@ -131,17 +150,11 @@ function App(){
     setReveal(n=>n+1)
   }
   function step(by:number){
-    const ordered=filtered.length?filtered:all
-    const i=ordered.findIndex(x=>x.uid===current?.uid)
-    let pos=i<0?(by<0?0:-1):i
-    for(let n=0;n<ordered.length;n++){
-      pos=(pos+by+ordered.length)%ordered.length
-      if(!ordered[pos].urls.length)continue
-      if(ordered[pos]===current&&playing)return notify('当前列表只有一个直连频道')
-      choose(ordered[pos]);setReveal(v=>v+1)
-      return
-    }
-    notify('此列表仅有官网入口，请从频道列表选择')
+    if(!filtered.length)return notify('当前列表为空，请先调整筛选')
+    const index=nextChannel(filtered,selected<0&&by<0?0:selected,by,skipRed,lib.health.results)
+    if(index<0)return notify('请从列表中手动选台')
+    if(filtered[index]===current&&playing)return notify('当前列表没有其他可切换的频道')
+    choose(filtered[index]);setReveal(v=>v+1)
   }
   function heart(c:Item){
     setFavorites(v=>fav.has(c.uid)?v.filter(id=>!c.aliases.includes(id)):[c.uid,...v])
@@ -173,7 +186,10 @@ function App(){
     window.mobileBack=back
     const exit=()=>{setPanel('');setDrawer(false);setFull(false)}
     function key(e:KeyboardEvent){
-      if(e.key==='Escape')back()
+      if(e.key==='Escape'&&!e.isComposing){
+        if(!drawer&&!dialog&&!panel&&document.activeElement===search.current){setCursor(-1);search.current?.blur();if(query)setQuery('')}
+        else back()
+      }
       if(e.ctrlKey&&e.key.toLowerCase()==='f'&&!dialog&&!panel){
         e.preventDefault()
         if(full)openChannels()
@@ -226,7 +242,7 @@ function App(){
           onWatched={()=>{watched.current=current?.uid||'';if(current&&record)setHistory(v=>[current.uid,...v.filter(x=>!current.aliases.includes(x))].slice(0,60))}}/>
         {current&&<div className="now">
           <Mark item={current}/>
-          <div className="details"><h1>{current.name}</h1>
+          <div className="details"><h1 className={allUnavailable(current,lib.health.results)?'unavailable':undefined}>{current.name}</h1>
             {guide.data?<button className="program" onClick={()=>setDialog('guide')}>
               <span>{guide.playing?.title||'查看节目单'}</span><ChevronRight size={14}/></button>:
               <div>{current.country==='未标注'?current.source:current.country}<span>·</span>{current.group}</div>}</div>
@@ -243,7 +259,7 @@ function App(){
             const c=display[(offset+i)%display.length]
             return <button key={c.uid} onClick={()=>choose(c)} className="card">
               {c.art!=null?<span className={'art a'+c.art}/>:<Mark item={c}/>}
-              <b>{c.name}</b><CirclePlay size={18}/></button>
+              <b className={allUnavailable(c,lib.health.results)?'unavailable':undefined}>{c.name}</b><CirclePlay size={18}/></button>
           })}</div>
         </section>}
       </section>
@@ -264,10 +280,16 @@ function App(){
               <RefreshCw className={lib.busy.length?'spin':''} size={17}/></button>}
         </div>
         <div className="search"><Search size={17}/><input ref={search} placeholder="搜索频道或 #台号" value={query}
-          onChange={e=>setQuery(e.target.value)} aria-label="搜索频道"
+          onChange={e=>{setQuery(e.target.value);setCursor(-1)}} aria-label="搜索频道"
+          onBlur={()=>setCursor(-1)}
+          aria-controls="channelRows" aria-activedescendant={target>=0?'row-'+filtered[target].number:undefined}
           onKeyDown={e=>{
             if(e.key==='Enter'&&query.trim()&&filtered.length&&!e.nativeEvent.isComposing){
-              e.preventDefault();choose(filtered[0])
+              e.preventDefault();choose(filtered[target<0?0:target])
+            }
+            if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!e.nativeEvent.isComposing&&filtered.length){
+              e.preventDefault()
+              setCursor(e.key==='ArrowDown'?Math.min(filtered.length-1,target+1):Math.max(0,target-1));setReveal(n=>n+1)
             }
           }}/>
           {query?<button title="清空搜索" onClick={()=>setQuery('')}><X size={16}/></button>:!mobile&&<kbd>Ctrl F</kbd>}
@@ -279,14 +301,17 @@ function App(){
           <button className="accent resetScope" onClick={()=>goto(0)}>查看全部 {all.length} 台<ChevronRight size={14}/></button>
         </div>}
         <Filters items={items} country={country} area={area} group={group} active={narrowed}
-          pickCountry={pickCountry} pickArea={setArea} pickGroup={setGroup} reset={reset}/>
-        <ChannelRows items={filtered} selected={selected} reveal={reveal} resetKey={JSON.stringify([tab,query,scope,group,country,area])}
-          render={c=><div key={c.uid} className={'row '+(current?.uid===c.uid?'selected':'')}>
-            <button className="channel" title={c.name} onClick={()=>choose(c)}>
+          pickCountry={pickCountry} pickArea={pickArea} tier={tier} pickTier={setTier} pickGroup={setGroup} reset={reset}/>
+        <ChannelRows items={filtered} selected={target<0?selected:target} reveal={reveal} resetKey={JSON.stringify([tab,query,scope,group,country,area,tier])}
+          render={c=><div key={c.uid} id={'row-'+c.number} className={'row '+(filtered[target]===c?'cursor ':'')+(current?.uid===c.uid?'selected':'')}>
+            <button className="channel" title={allUnavailable(c,lib.health.results)?c.name+' · 所有线路检测失败，仍可尝试播放':c.name} onClick={()=>choose(c)}>
               <span className="number">{String(c.number).padStart(2,'0')}</span>
-              <Mark item={c}/><span className="channelText"><span className="name">{c.name}</span>
-              <small className="region">{c.country!=='未标注'&&c.country+' · '}{group||c.group}</small></span>
-              {c.pages?.includes(c.urls[0])?<span className="webBadge">内嵌</span>:<LineStatus urls={c.urls.filter(url=>!c.pages?.includes(url))} results={lib.health.results}/>}
+              <Mark item={c}/><span className="channelText"><span className={allUnavailable(c,lib.health.results)?'name unavailable':'name'}>{c.name}</span>
+              <small className="region">{c.country!=='未标注'&&c.country+' · '}{group||c.group}
+                {c.urls.length>1&&<span className="lineCount"> · {c.urls.length} 条线路</span>}
+                {c.pages?.includes(c.urls[0])&&<span className="webBadge">内嵌</span>}
+              </small></span>
+              {!c.pages?.includes(c.urls[0])&&<LineStatus urls={c.urls.filter(url=>!c.pages?.includes(url))} results={lib.health.results}/>}
               {c.uid===current?.uid&&<span className={'equalizer '+(playing?'run':'')}><i/><i/><i/><i/></span>}
             </button>
             <button className={fav.has(c.uid)?'liked':''} aria-label={(fav.has(c.uid)?'取消收藏 ':'收藏 ')+c.name} onClick={()=>heart(c)}>
@@ -294,26 +319,30 @@ function App(){
           </div>}
           empty={<div className="empty"><ListVideo size={34}/>
             <strong>{narrowed?'没有找到相关频道':tab===1?'还没有收藏的频道':tab===2?'暂无观看记录':'暂无频道'}</strong>
-            <button className="accent" onClick={()=>all.length?goto(0):sources()}>{all.length?'查看全部频道':'管理电视源'}</button>
+            {narrowed&&<button className="accent" onClick={reset}>清除筛选</button>}
+            {(!narrowed||!!tab)&&<button className="accent" onClick={()=>all.length?goto(0):sources()}>{all.length?'查看全部频道':'管理电视源'}</button>}
           </div>}
         />
       </aside>
     </main>
-    {dialog==='world'&&<World lib={lib} items={all} filter={(code,area)=>{goto(0);setCountry(code);setArea(area);setDialog('')}} close={()=>setDialog('')} show={showFeed}/>}
+    {dialog==='world'&&<World lib={lib} items={all} filter={(code,area)=>{goto(0);setCountry(code);pickArea(area);setDialog('')}} close={()=>setDialog('')} show={showFeed}/>}
     {dialog==='sources'&&<Manage lib={lib} show={showFeed} openWorld={()=>setDialog('world')} close={()=>setDialog('')} added={id=>{
       showFeed(id);notify('导入成功，已筛选新电视源')
     }}/>}
     {dialog==='settings'&&<Modal title="设置" close={()=>setDialog('')}>
       <Schedule lib={lib}/>
       <GuideControl guide={guide}/>
-      <div className="setting"><strong>大字模式</strong><input type="checkbox" checked={big} onChange={()=>setBig(!big)}/></div>
-      <div className="setting"><strong>在本机记录最近观看</strong><input type="checkbox" checked={record} onChange={()=>setRecord(!record)}/></div>
+      <label className="setting"><strong>大字模式</strong><input type="checkbox" checked={big} onChange={()=>setBig(!big)}/></label>
+      <label className="setting"><strong>换台时跳过标红频道</strong><input type="checkbox" checked={skipRed} onChange={()=>setSkipRed(!skipRed)}/></label>
+      <label className="setting"><strong>在本机记录最近观看</strong><input type="checkbox" checked={record} onChange={()=>{setRecord(!record);if(record){clearLines();setAutoPlay(false)}}}/></label>
+      <label className="setting"><strong>启动时自动播放上次频道</strong><input type="checkbox" disabled={!record} checked={autoPlay&&record} onChange={()=>setAutoPlay(!autoPlay)}/></label>
+      <p>每个频道默认使用上次播通的线路。关闭记录或清空历史会清除线路记忆。</p>
       <div className="setting"><button onClick={()=>setDialog('clear')}>清空观看记录</button><button className="accent" onClick={sources}>管理电视源</button></div>
       <h3>此时天涯</h3>
-      <p>版本 0.8.1</p>
+      <p>版本 {version}</p>
       <p>公益播放器，无广告、无需登录。收藏和订阅保存在本机，关闭应用后不在后台更新。封面为 AI 示意图。</p>
       {mobile&&<p>全屏上下滑动换台，点锁形按钮防止误触。搜索时输入 # 加台号可以精确定位。</p>}
-      {!mobile&&<p>上下键换台，左右键调节音量，空格播放或暂停。F 全屏，M 静音，L 返回上一台，Ctrl + F 搜索，Esc 返回。</p>}
+      {!mobile&&<p>上下键换台，左右键调节音量，空格播放或暂停。F 全屏，M 静音，R 切换线路，L 返回上一台，Ctrl + F 搜索，Esc 返回。</p>}
     </Modal>}
     {dialog==='guide'&&<Modal title={(current?.name||'')+' · 节目单'} close={()=>setDialog('')}>
       {!guide.upcoming.length&&<p>暂未匹配到该频道的后续节目。请检查节目单日期、频道 ID 和名称。</p>}
@@ -323,7 +352,7 @@ function App(){
     </Modal>}
     {dialog==='clear'&&<Modal title="清空观看记录？" close={()=>setDialog('')}>
       <p>将删除本机的最近观看记录，保留收藏和电视源。</p>
-      <button className="primary" onClick={()=>{setHistory([]);setRecentOrder([]);setDialog('');notify('已清空观看记录')}}>确认清空</button>
+      <button className="primary" onClick={()=>{clearLines();setHistory([]);setRecentOrder([]);setDialog('');notify('已清空观看记录')}}>确认清空</button>
     </Modal>}
     {toast&&<div className="toast" role="status">{toast}</div>}
   </div>

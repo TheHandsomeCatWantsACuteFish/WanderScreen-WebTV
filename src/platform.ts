@@ -1,3 +1,5 @@
+import {preference} from './preferences'
+import type {Results,Result} from './health'
 import { decode, parse, accept, webUrl, type Source } from './playlist'
 import {defaultDelivery,delivered,refreshEdition,type Delivery} from './delivery'
 import {parseChina,isChinaFeed} from './mainland'
@@ -10,6 +12,8 @@ import {inScope} from './scope'
 declare global {
   interface Window {
     Xiaoju?: {
+      readPreference?(key:string):string|null
+      writePreference?(key:string,value:string):boolean
       bounds(x:number,y:number,w:number,h:number):void
       start(id:number,url:string):void
       inlineStart?(id:number,url:string):void
@@ -40,8 +44,8 @@ export async function get(url:string,guide=false,probe?:AbortSignal,timeoutMs=20
     const r=await fetch(mobile?'/playlist?'+(probe?'probe=1&':'')+'url='+encodeURIComponent(url):url,{
       cache:'no-store', credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
     })
-    if (r.status===413 || Number(r.headers.get('Content-Length'))>limit) {abort();throw Error(oversized)}
-    if(!r.ok || !r.body) {abort();throw Error('请求失败（'+r.status+'）')}
+    if (r.status===413 || (!probe&&Number(r.headers.get('Content-Length'))>limit)) {abort();throw Error(oversized)}
+    if(!r.ok || !r.body) {abort();throw Object.assign(Error('请求失败（'+r.status+'）'),{status:r.status})}
     const base=mobile?webUrl(r.headers.get('X-Playlist-URL') || url):r.url
     const reader=r.body.getReader()
     const bytes=new Uint8Array(limit)
@@ -49,9 +53,25 @@ export async function get(url:string,guide=false,probe?:AbortSignal,timeoutMs=20
     while(true){
       const {value,done}=await reader.read()
       if(done) break
+      if(probe&&size+value.length>=limit){
+        bytes.set(value.subarray(0,limit-size),size)
+        size=limit
+        await reader.cancel()
+        break
+      }
       if(size+value.length>limit) {await reader.cancel(); throw Error(oversized)}
       bytes.set(value,size)
       size+=value.length
+    }
+    // For a large live DVR playlist, inspect complete lines within the same
+    // 128 KiB probe budget. No incomplete address may be followed.
+    if(probe&&size===limit){
+      const end=bytes.lastIndexOf(10)
+      if(end<1)throw Error(oversized)
+      const text=decode(bytes.buffer.slice(0,end+1))
+      if(!text.trimStart().startsWith('#EXTM3U')||!/^#EXT-X-TARGETDURATION:\s*[1-9]\d*\s*$/m.test(text)
+          ||!/^#EXTINF:[^\r\n]+\r?\n[^#\s].+/m.test(text))throw Error(oversized)
+      return {text,base}
     }
     let body=bytes.buffer.slice(0,size)
     if(guide&&bytes[0]===31&&bytes[1]===139){
@@ -128,7 +148,7 @@ export async function fileText(file:File) {
 }
 
 export function read<T>(key:string,init:T):T{
-  try {return JSON.parse(localStorage.getItem(key)??'null')??init}catch{return init}
+  try {return JSON.parse(preference(key)??'null')??init}catch{return init}
 }
 
 const db=new Promise<IDBDatabase>((resolve,reject)=>{
@@ -154,6 +174,46 @@ export async function save(list:unknown,key='feeds'){
     tx.oncomplete=()=>resolve()
     tx.onabort=()=>reject(Error('保存失败，请检查剩余空间'))
     tx.objectStore('catalog').put(list,key)
+    tx.commit?.()
+  })
+}
+
+export async function checkHeaders(url:string,signal:AbortSignal){
+  const controller=new AbortController()
+  const abort=()=>controller.abort()
+  const timer=window.setTimeout(abort,6000)
+  signal.addEventListener('abort',abort,{once:true})
+  try{
+    if(signal.aborted)throw Error('检测已暂停')
+    const r=await fetch(mobile?'/playlist?probe=1&head=1&url='+encodeURIComponent(url):url,{
+      method:mobile?'GET':'HEAD',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
+    })
+    return r.status
+  }finally{clearTimeout(timer);signal.removeEventListener('abort',abort)}
+}
+
+// Each completed URL is an independent checkpoint. Updating one record never
+// serializes the whole directory or waits for an unreliable unload callback.
+const inspectionPrefix='weekly/'
+export async function loadInspections():Promise<Results>{
+  const database=await db
+  const store=database.transaction('catalog','readonly').objectStore('catalog')
+  return new Promise((resolve,reject)=>{
+    const request=store.getAll(IDBKeyRange.bound(inspectionPrefix,inspectionPrefix+'\uffff'))
+    request.onsuccess=()=>resolve(new Map(request.result))
+    request.onerror=()=>reject(request.error)
+  })
+}
+export async function saveInspections(entries:Iterable<[string,Result]>,remove:string[]=[],migrate=false){
+  const database=await db
+  const tx=database.transaction('catalog','readwrite')
+  const store=tx.objectStore('catalog')
+  return new Promise<void>((resolve,reject)=>{
+    tx.oncomplete=()=>resolve()
+    tx.onabort=()=>reject(Error('保存检测进度失败'))
+    for(const pair of entries)store.put(pair,inspectionPrefix+pair[0])
+    for(const url of remove)store.delete(inspectionPrefix+url)
+    if(migrate)store.delete('lineHealth')
     tx.commit?.()
   })
 }

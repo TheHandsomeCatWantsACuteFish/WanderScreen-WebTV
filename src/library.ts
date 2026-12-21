@@ -1,3 +1,4 @@
+import {storePreference} from './preferences'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { directory, preset } from './catalog'
 import { due, rejected, type Source } from './playlist'
@@ -16,7 +17,7 @@ export function useCatalog(list:Source[]){
   const prev=cache.current
   if(prev&&list.length===prev.sources.length&&list.every((s,i)=>{
     const x=prev.sources[i]
-    return x.id===s.id&&x.name===s.name&&x.channels===s.channels&&x.disabled===s.disabled
+    return x.id===s.id&&x.name===s.name&&x.channels===s.channels&&x.lineUpdates===s.lineUpdates&&x.disabled===s.disabled
   }))return prev.index
   const index=indexChannels(list)
   cache.current={sources:list,index}
@@ -27,7 +28,7 @@ const initial:Source={id:'public',name:'公共频道',channels:preset,url:direct
 
 export function useLocal<T>(key:string,initial:T){
   const [value,setValue]=useState(()=>read(key,initial))
-  useEffect(()=>{localStorage.setItem(key,JSON.stringify(value))},[value,key])
+  useEffect(()=>{storePreference(key,JSON.stringify(value))},[value,key])
   return [value,setValue] as const
 }
 
@@ -45,7 +46,7 @@ export function useLibrary(notify:(s:string)=>void){
       }catch{notify('无法载入完整频道库');return}
     }
     generation.current++
-    localStorage.setItem('lite',JSON.stringify(value))
+    storePreference('lite',JSON.stringify(value))
     setMode(value)
     notify(value?'精简模式已开启，范围外的订阅已暂停':'已恢复完整频道库')
   }
@@ -53,7 +54,7 @@ export function useLibrary(notify:(s:string)=>void){
   const [interval,setIntervalHours]=useLocal('interval',6)
   const [delivery,setConfig]=useState(()=>read<Delivery>('delivery',defaultDelivery))
   function setDelivery(next:Delivery){
-    localStorage.setItem('delivery',JSON.stringify(next))
+    storePreference('delivery',JSON.stringify(next))
     setConfig(next)
   }
   const [busy,setBusy]=useState<string[]>([])
@@ -173,7 +174,8 @@ export function useLibrary(notify:(s:string)=>void){
       for(const ev of ['resume','online','focus','visibilitychange'])window.removeEventListener(ev,tick,true)
     }
   },[interval,ready,lite])
-  const health=useHealth(list,ready,interval,!!busy.length,notify)
-  return {list,ready,lite,setLite,interval,setIntervalHours,refresh,busy,add,remove,replace,health,delivery,setDelivery}
+  const catalog=useCatalog(list)
+  const health=useHealth(list,catalog.all,raw,ready,!!busy.length,notify)
+  return {catalog,list,ready,lite,setLite,interval,setIntervalHours,refresh,busy,add,remove,replace,health,delivery,setDelivery}
 }
 export type Library=ReturnType<typeof useLibrary>

@@ -89,3 +89,9 @@ aside .catalog-name{font-size:1.375rem}
 .keypad div{border-radius:.65rem;font-size:1.5rem;display:grid;place-items:center;height:3.5rem}
 .keypad div:not(.focus){background:var(--card)}
 .keypad div:nth-child(10),.keypad div:nth-child(12){font-size:1.1rem}
+
+.filters.mainland{gap:.3rem}
+.filters.mainland .filter{padding:0 .2rem;font-size:.85rem;gap:.15rem}
+.filters.mainland .filter:first-child{flex:.68}
+.title strong.unavailable,.channel b.unavailable{color:#ff767c}
+.channel.focus b.unavailable{color:#9a1424}

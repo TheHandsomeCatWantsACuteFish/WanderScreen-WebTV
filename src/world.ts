@@ -47,8 +47,18 @@ export function compatible(items:Channel[]){
   })
 }
 
+// The 24-hour US newscast on ABC's public About ABC News Live page. The numbered
+// event feeds and the Australian broadcaster carry different programmes.
+const abcBase='https://abcnews-streams.akamaized.net/hls/live/2023570/abcnewslive_applenews/'
+export const abcMaster=abcBase+'master.m3u8'
+export const abcLow=abcBase+'master_800.m3u8'
+export const abcLiveId='ABCNewsLive.us@SD'
+export function abcLines(urls:string[]){
+  return [...new Set([abcMaster,abcLow,...urls.filter(url=>
+    !/^https:\/\/abcnews-streams\.akamaized\.net\/hls\/live\/2023560\/abcnews(?:hudson)?1\//i.test(url))])]
+}
 const channels=[
-  ['ABCNewsLive.us@SD','ABC News Live','美国','ABC','https://jmp2.uk/plu-6508be683a0d700008c534e4.m3u8'],
+  [abcLiveId,'ABC News Live','美国','ABC',abcMaster,abcLow,'https://jmp2.uk/plu-6508be683a0d700008c534e4.m3u8'],
   ['BBCNews.uk','BBC News','英国','BBC','https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8','https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_news/live.livx/playlist.m3u8'],
   ['NBCNewsNOW.us@SD','NBC News NOW','美国','NBC','https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001'],
   ['GBNews.uk','GB News','英国','GBN','https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8'],
@@ -79,6 +89,7 @@ export function refreshWorld(news:Channel[],free:Channel[],previous:Channel[]){
     const alternatives=ch.id==='BBCNews.uk'?combined.get('BBCNews.uk@UKHD')||[]:[]
     const old=previous.find(x=>x.id===ch.id)
     const urls=ch.urls.map(base=>{
+      if(base===abcMaster||base===abcLow)return base
       const origin=new URL(base).origin
       const matching=[...candidates,...alternatives].find(url=>new URL(url).origin===origin && /\.m3u8$/i.test(new URL(url).pathname))
       return matching||old?.urls.find(url=>new URL(url).origin===origin)||base
@@ -88,6 +99,10 @@ export function refreshWorld(news:Channel[],free:Channel[],previous:Channel[]){
 }
 
 export function includeWorld(initial:Source[]){
-  if(initial.some(s=>s.id===worldId))return initial
+  if(initial.some(s=>s.id===worldId))return initial.map(s=>{
+    if(s.id!==worldId)return s
+    // Lite mode never refreshes the global news feed. Upgrade old offline copies too.
+    return {...s,channels:s.channels.map(c=>c.id===abcLiveId?{...c,urls:abcLines(c.urls)}:c)}
+  })
   return [...initial,{...globalNews,disabled:initial.find(x=>x.id==='public')?.disabled??false}]
 }

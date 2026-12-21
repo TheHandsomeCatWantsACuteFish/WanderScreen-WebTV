@@ -53,7 +53,7 @@ export function settings(page:SettingsPage,lib:Library,feedId:string,autoplay:bo
     choice('自动更新间隔',()=>open('interval'),interval(lib.interval)),
     choice('更新网络',()=>open('delivery'),networks[lib.delivery.mode]),
     choice('自定义镜像',()=>edit('mirror'),lib.delivery.mirror?'已设置':'默认'),
-    choice('自动检测线路',()=>health.setEnabled(!health.enabled),!lib.interval?'随更新暂停':toggle(health.enabled)),
+    choice('自动检测线路',()=>health.setEnabled(!health.enabled),health.enabled?health.state+' '+health.done+'/'+health.total:'已关闭'),
     ...(health.progress?[choice('停止检测',health.cancel,health.progress.done+' / '+health.progress.total)]:[])
-  ],note:lib.lite?'仅显示和更新 15 个国家及未标注频道。关闭精简模式可查看全球频道。':'已启用完整频道库。开启精简模式可暂停范围外的更新和检测。'}
+  ],note:'播放时每条线路七天内最多检测一次，跳过中国大陆。台名标红表示所有线路均检测失败。'}
 }

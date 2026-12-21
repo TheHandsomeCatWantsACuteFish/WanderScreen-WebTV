@@ -184,3 +184,22 @@
  .large .routeSetting select{font-size:13px}
  .cinema .overhead .officialLink{display:none}
 }
+
+.problem .retryLine{max-width:90%;color:white;border:1px solid #ffffff42;border-radius:8px;background:#172035;font:inherit;font-size:13px;padding:6px 8px;text-overflow:ellipsis;cursor:pointer}
+
+.facets.withAreas{flex-wrap:wrap}
+.facets .mainlandTypes{display:flex;flex:0 0 100%;gap:4px}
+.facets .mainlandTypes button{min-width:0;flex:1;padding:0 2px;white-space:nowrap;font-size:clamp(11px,3.25vw,13px);height:32px}
+.facets .mainlandTypes button:first-child{flex:.6}
+.row .channelText .name.unavailable,.card b.unavailable,.now h1.unavailable{color:#ff767c}
+.row.cursor{outline:2px solid var(--accent);outline-offset:-2px}
+.channel .lineCount{font-variant-numeric:tabular-nums;color:#afc9d7}
+label.setting{cursor:pointer}
+label.setting:has(input:disabled){opacity:.6;cursor:default}
+.channel .webBadge{background:none;color:#93dfd9;padding:0 0 0 6px}
+.row .channel{gap:8px}
+.row .channelText .region{max-width:none}
+@media(min-width:1025px){.app:not(.isFull) main{grid-template-columns:minmax(0,1fr) clamp(360px,29%,430px)}}
+@media(min-width:825px) and (max-width:1180px){.facets label{gap:4px;font-size:13px;padding-inline:4px}}
+@media(max-width:1024px){.facets label>svg:first-child{display:none}}
+@media(max-width:375px){.channel:has(.lineCount) .webBadge{display:none}}

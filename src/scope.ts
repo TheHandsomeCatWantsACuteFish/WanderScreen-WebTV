@@ -15,7 +15,7 @@ const aliases:Record<string,string>={
   'joaxdtv.jp':'nippontv.jp@joaxdtv','joexdtv.jp':'tvasahi.jp@joexdtv',
   'jotxdtv.jp':'tvtokyo.jp@jotxdtv','jocxdtv.jp':'fujitv.jp@jocxdtv',
   'kctv.kp':'koreancentraltelevision.kp','ryongnamsantv.kp':'ryongnamsantelevision.kp',
-  'bbcnews.uk@ukhd':'bbcnews.uk','dw.de@english':'dwenglish.de',
+  'abcnews.us':'abcnewslive.us','bbcnews.uk@ukhd':'bbcnews.uk','dw.de@english':'dwenglish.de',
   'heartlandeastern.us':'heartland.us@eastern','retrotveast.us':'retrotv.us@east',
   'qvcstyleuk.uk':'qvcstyle.uk','rete.4.it':'rete4.it','la7.hd.it':'la7.it',
   "italy|tele liberta' hd":'teleliberta.it','italy|tvl (tv libera pistoia)':'tvl.it'

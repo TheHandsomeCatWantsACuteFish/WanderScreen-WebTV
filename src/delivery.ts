@@ -1,3 +1,4 @@
+import {publisherNames as labels,feedList,matchUpdates} from './provenance'
 import {editions,webFeed,parseEdition} from './regional'
 import {chinaFeeds} from './mainland'
 import {freeURL,newsURL,worldId,regionPrefix} from './world'
@@ -22,7 +23,7 @@ const files=new Map<string,string>([
   [chinaFeeds[1].url,'vbskycn/iptv@master/tv/iptv4.m3u'],
   [chinaFeeds[2].url,'Guovin/iptv-api@gd/output/result.m3u']
 ])
-for(const {inputs} of editions)for(const {url} of inputs){
+for(const {inputs} of [...editions,{inputs:feedList}])for(const {url} of inputs){
   if(url.startsWith('https://raw.githubusercontent.com/')){
     files.set(url,url.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/([^/]+)\//,'$1@$2/'))
   }
@@ -35,6 +36,7 @@ export function resourcePath(url:string){
   return match?'iptv-org/iptv@gh-pages/'+match[1]:files.get(url)
 }
 export function managed(source:Source,url:string){
+  if(feedList.some(f=>source.id==='pack/'+f.region&&f.url===url))return true
   if(source.id===webFeed.id)return url===webFeed.url
   if(editions.some(e=>e.id===source.id&&e.inputs.some(i=>i.url===url)))return true
   if(source.id===worldId)return url===freeURL||url===newsURL
@@ -108,27 +110,26 @@ export async function delivered<T>(source:Source,url:string,config:Delivery,down
   throw Error(choices.length===1?errors[0]:choices.length+' 个更新地址均未通过，'+errors[errors.length-1])
 }
 
-const labels:Record<string,string>={
-  org:'IPTV-org',raw:'IPTV-org Raw',free:'Free-TV',nex:'Nexonic',ocean:'澳新目录',daily:'IPTV Daily',
-  satellite:'卫视精选',checked:'AdeelWajid',korean:'韩国直播',localtv:'Kodinerds',japan:'日本直播',doubo:'Doubo',
-  ccsh:'CCSH',usa1:'Free IPTV 1',usa2:'Free IPTV 2'
-}
-
 export async function refreshEdition(source:Source,pack:typeof editions[number],config:Delivery,
   download:Download,active:()=>boolean){
   const channels:Source['channels']=[]
   const hosts=new Set<string>()
   const missing:string[]=[]
+  const backups=feedList.filter(f=>f.region===pack.code)
+  const lineUpdates={...source.lineUpdates}
+  let count=0
   for(const {provider,url} of pack.inputs){
     if(!active())throw Error('模式已切换')
     const previous=source.channels.filter(ch=>ch.provider===provider)
     try{
       const next=await delivered(source,url,config,download,(text,base)=>{
         const rows=parseEdition(text,pack.code,provider,base)
-        return accept({...source,channels:previous},rows).channels
+        const feed=backups.find(f=>f.url===url)
+        return {list:accept({...source,channels:previous},rows).channels,changes:feed?matchUpdates(feed.key,text):{}}
       })
       hosts.add(next.host)
-      channels.push(...next.data)
+      channels.push(...next.data.list)
+      if(Object.keys(next.data.changes).length){Object.assign(lineUpdates,next.data.changes);count++}
     }catch{
       channels.push(...previous)
       missing.push(labels[provider]||provider)
@@ -136,7 +137,26 @@ export async function refreshEdition(source:Source,pack:typeof editions[number],
   }
   if(!active())throw Error('模式已切换')
   if(!hosts.size)throw Error('地区清单更新失败，保留原频道')
+  // Reuse matching regional downloads. Limit additional downloads to two at a time.
+  const queue=backups.filter(f=>!pack.inputs.some(i=>i.url===f.url))
+  async function collect(){
+    while(queue.length&&active()){
+      const feed=queue.shift()!
+      try{
+        const next=await delivered(source,feed.url,config,download,text=>{
+          const changes=matchUpdates(feed.key,text)
+          if(!Object.keys(changes).length)throw Error('没有匹配的备用线路')
+          return changes
+        })
+        Object.assign(lineUpdates,next.data)
+        count++
+      }catch{/* Keep the previous mapping, including during partial CDN failures. */}
+    }
+  }
+  await Promise.all([collect(),collect()])
+  if(!active())throw Error('模式已切换')
   channels.push(...source.channels.filter(c=>c.provider==='extra'))
   const via=[...hosts].join('、')+' · '+(pack.inputs.length-missing.length)+'/'+pack.inputs.length+' 份已更新'
-  return {...accept(source,channels),via:via+(missing.length?' · 未更新 '+missing.join('、'):'')}
+  const extra=backups.length?' · 备用清单 '+count+'/'+backups.length:''
+  return {...accept(source,channels),lineUpdates,via:via+extra+(missing.length?' · 未更新 '+missing.join('、'):'')}
 }

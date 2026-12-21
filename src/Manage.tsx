@@ -8,6 +8,7 @@ import {mirrorRoot,type Mode} from './delivery'
 import { fileText, update } from './platform'
 import { accept, parse, webUrl, type Source } from './playlist'
 import type { Library } from './library'
+import {fresh} from './weekly'
 import { batchSize } from './health'
 import {recentCheck} from './tuning'
 
@@ -21,11 +22,11 @@ export function Modal({title,close,children}:{title:string;close:()=>void;childr
 }
 
 export function Schedule({lib}:{lib:Library}){
-  const {enabled,setEnabled,progress,cancel}=lib.health
+  const {enabled,setEnabled,progress,cancel,state,done,total}=lib.health
   const [root,setRoot]=useState(lib.delivery.mirror)
   const [feedback,setFeedback]=useState('')
   return <><div className="setting"><div><strong>精简模式</strong>
-    <p>{lib.lite?'仅显示、更新和检测 15 个国家及未标注频道。':'已显示完整频道库。开启后暂停范围外订阅，保留收藏。'}</p>
+    <p>{lib.lite?'仅显示和更新 15 个国家及未标注频道。':'已显示完整频道库。开启后暂停范围外订阅，保留收藏。'}</p>
     <details><summary>查看精简范围</summary><p>{liteDescription}</p></details></div>
     <input type="checkbox" aria-label="精简模式" checked={lib.lite} onChange={e=>lib.setLite(e.target.checked)}/></div>
   <div className="setting"><div><strong>自动更新</strong><p>启动、回到前台和使用期间检查到期订阅</p></div>
@@ -52,31 +53,32 @@ export function Schedule({lib}:{lib:Library}){
     {feedback&&<p role="status">{feedback}</p>}
   </details>}
   <div className="setting"><div><strong>自动检测线路</strong>
-    <p>{lib.interval?'随更新周期轮检，每轮最多 '+batchSize+' 条。':'自动更新已关闭，仍可手动检测。'}仅检查 M3U8 清单，可能产生流量。</p>
+    <p>播放稳定后逐条检测，跳过中国大陆。每条七天内最多一次，退出后自动续检。只读取清单或响应头，可能产生少量流量。</p>
+    <p role="status" className="weeklyState">{state} · {done} / {total} 条</p>
     {progress&&<button className="accent" onClick={cancel}>检测中 {progress.done}/{progress.total} · 停止</button>}
-  </div><input type="checkbox" aria-label="自动检测线路" checked={enabled&&!!lib.interval} disabled={!lib.interval} onChange={e=>setEnabled(e.target.checked)}/></div></>
+  </div><input type="checkbox" aria-label="自动检测线路" checked={enabled} onChange={e=>setEnabled(e.target.checked)}/></div></>
 }
 
 function LineSummary({source,health}:{source:Source;health:Library['health']}){
   const urls=health.feeds.get(source.id)
   const minute=Math.floor(Date.now()/60000)
-  const {ok,failed,latest}=useMemo(()=>{
-    let ok=0,failed=0,latest=0
+  const {ok,failed,uncertain,latest}=useMemo(()=>{
+    let ok=0,failed=0,uncertain=0,latest=0
     const now=Date.now()
     if(urls&&health.results?.size)for(const url of urls){
       const status=recentCheck(url,health.results,now)
-      if(status===undefined)continue
-      if(status)ok++;else failed++
+      if(!fresh(health.results.get(url),now))continue
+      if(status===undefined)uncertain++;else if(status)ok++;else failed++
       latest=Math.max(latest,health.results.get(url)!.at)
     }
-    return {ok,failed,latest}
+    return {ok,failed,uncertain,latest}
   },[urls,health.results,minute])
   if(!urls?.length)return null
-  const cached=ok+failed
+  const cached=ok+failed+uncertain
   return <div className="lineCheck">
-    <div>{cached?<><span className="passed">{ok} 可达</span> · {failed} 异常 · {urls.length-cached} 未测</>:urls.length+' 条 M3U8 线路'}
+    <div>{cached?<><span className="passed">{ok} 可达</span> · {failed} 异常{uncertain?' · '+uncertain+' 未确认':''} · {urls.length-cached} 未测</>:urls.length+' 条线路'}
     {!!latest&&<small>最近检测 {new Date(latest).toLocaleString('zh-CN')}</small>}</div>
-    <button className="accent" aria-label={'检测 '+source.name} disabled={!health.results||!!health.progress}
+    <button className="accent" aria-label={'检测 '+source.name} disabled={!health.results||!!health.progress||health.error}
       onClick={()=>health.run(source.id)}>{urls.length>batchSize?'轮检 '+batchSize+' 条':'检测线路'}</button>
   </div>
 }
@@ -130,7 +132,7 @@ export function Manage({lib,close,added,openWorld,show}:{lib:Library;show:(id:st
       <LineSummary source={s} health={lib.health}/>
       {confirm===s.id&&<button className="warning" onClick={()=>lib.remove(s.id)}>确认删除此源和缓存</button>}
     </div>)}
-    <p>绿色表示有清单可达，橙色表示全部清单异常。优先播放 24 小时内检测可达的线路。检测不下载视频，也不删除频道。</p>
+    <p>红色台名表示七天内该台所有线路均检测失败，仍可手动播放。超时或无法确认的线路不会导致标红。检测不删除频道。</p>
     <div className="addbox" ref={form}>
       <h3><ListPlus size={18}/> 添加电视源</h3>
       <input aria-label="电视源名称" placeholder="名称（选填）" maxLength={40} value={name} onChange={e=>setName(e.target.value)}/>

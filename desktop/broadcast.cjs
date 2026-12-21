@@ -33,6 +33,9 @@ module.exports=function attachBroadcaster(win,ui,origin){
     dispose()
     const view=new WebContentsView({webPreferences:{session:partition,contextIsolation:true,sandbox:true,
       nodeIntegration:false,webSecurity:true,webviewTag:false,devTools:false,autoplayPolicy:'no-user-gesture-required'}})
+    const page=new URL(url)
+    const choice=page.hash.startsWith('#ws-channel=')?page.hash.slice(12):''
+    if(choice)page.hash=''
     const task=channel={id,view,timer:0,status:'',volume:1,fit:'contain'}
     const wc=view.webContents
     let moved=0
@@ -62,7 +65,7 @@ module.exports=function attachBroadcaster(win,ui,origin){
     const poll=async()=>{
       if(channel!==task||wc.isDestroyed())return
       try{
-        const config=JSON.stringify({fit:task.fit,volume:task.volume})
+        const config=JSON.stringify({fit:task.fit,volume:task.volume,choice})
         const state=await wc.executeJavaScript('Object.assign(window.__wanderVideo??={},'+config+');\n'+statusScript)
         signal(state)
       }catch{}
@@ -70,7 +73,7 @@ module.exports=function attachBroadcaster(win,ui,origin){
     }
     wc.on('render-process-gone',()=>signal('error'))
     wc.once('dom-ready',poll)
-    wc.loadURL(url).catch(err=>{if(err.code!=='ERR_ABORTED')signal('error')})
+    wc.loadURL(page.href).catch(err=>{if(err.code!=='ERR_ABORTED')signal('error')})
   })
   ipcMain.on('inline-control',(event,id,cmd,value)=>{
     if(!trusted(event)||!channel||id!==channel.id)return

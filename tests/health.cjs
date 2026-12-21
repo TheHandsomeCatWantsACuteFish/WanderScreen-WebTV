@@ -4,7 +4,7 @@ const http=require('node:http')
 const assert=require('node:assert/strict')
 
 async function run(){
-  let hits=0,segments=0,rev=1
+  let hits=0,headers=0,segments=0,rev=1
   const server=http.createServer((req,res)=>{
     res.setHeader('Content-Type','text/plain;charset=utf-8')
     if(req.url==='/feed'){
@@ -12,9 +12,10 @@ async function run(){
         '\n#EXTINF:-1 tvg-id="b",无效清单\nfail.m3u8\n#EXTINF:-1 tvg-id="c",普通媒体\nfixture.mp4')
       return
     }
+    if(req.url==='/fixture.mp4'&&req.method==='HEAD'){headers++;res.end();return}
     hits++
     if(req.url.startsWith('/main.m3u8'))res.end('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=123\nmedia.m3u8')
-    else if(req.url==='/media.m3u8')res.end('#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:6,\nsegment.ts')
+    else if(req.url==='/media.m3u8')res.end('#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:6,\nsegment.ts\n'+'#EXTINF:6,\nsegment.ts\n'.repeat(22000))
     else if(req.url==='/fail.m3u8')res.end('<html>unavailable</html>')
     else {segments++;res.end('not a playlist')}
   })
@@ -42,13 +43,16 @@ async function run(){
     await manage()
     assert.equal(hits,0)
     await page.getByLabel('检测 回环线路').click()
-    await feed.getByText(/1 异常/).waitFor()
+    await feed.getByText(/0 未测/).waitFor()
+    assert.equal(headers,1)
     assert.equal(hits,3)
     assert.equal(segments,0)
     await close()
     await page.reload()
-    await page.locator('.lineDot.passed').waitFor()
+    await page.locator('.lineDot.passed').first().waitFor()
+    assert.equal(await page.locator('.lineDot.passed').count(),2)
     await page.locator('.lineDot.accent').waitFor()
+    assert.equal(await page.locator('.name.unavailable').textContent(),'无效清单')
     await page.getByLabel('取消收藏 无效清单',{exact:true}).waitFor()
     assert.equal(await page.locator('.channel').count(),3)
     await manage()
@@ -56,19 +60,21 @@ async function run(){
     await page.getByLabel('更新 回环线路').click()
     await feed.getByText(/1 未测/).waitFor()
     assert.equal(hits,3)
-    await page.getByLabel('自动更新',{exact:true}).selectOption('1')
-    await page.getByLabel('自动检测线路').check()
-    await feed.getByText(/1 可达/).waitFor()
+    assert.equal(await page.getByLabel('自动检测线路').isChecked(),true)
+    await page.getByLabel('检测 回环线路').click()
+    await feed.getByText(/0 未测/).waitFor()
     assert.equal(hits,5)
-    await page.evaluate(()=>window.dispatchEvent(new Event('resume')))
-    await page.waitForTimeout(900)
+    await page.getByLabel('检测 回环线路').click()
+    await page.getByText('这些线路在七天内已检测过').waitFor()
     assert.equal(hits,5)
-    await page.evaluate(()=>{const t=Date.now();Date.now=()=>t+3605000;window.dispatchEvent(new Event('resume'))})
-    await page.waitForFunction(()=>!!localStorage.lastAutoHealth && Date.now()-Number(localStorage.lastAutoHealth)<60000)
+    await page.evaluate(()=>{const t=Date.now();Date.now=()=>t+7*86400000+10;window.dispatchEvent(new Event('resume'))})
+    await page.getByLabel('检测 回环线路').click()
+    await page.waitForFunction(()=>!document.querySelector('.lineCheck button').disabled)
     assert.equal(hits,8)
+    assert.equal(headers,2)
     assert.equal(segments,0)
     assert.equal(await page.locator('.feed .lineCheck').count(),1)
-    console.log('PASS manual, automatic, retry interval, disabled sources, URL change, persistence, no video requests or lost favorites')
+    console.log('PASS manual, weekly cooldown, header-only files, disabled sources, URL change, persistence, no video requests or lost favorites')
   }finally{
     if(app)await app.close()
     server.close()

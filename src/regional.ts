@@ -1,7 +1,7 @@
 import {type Channel,type Source,parse,webUrl} from './playlist'
 import {compatible} from './world'
 import {regions, religious} from './scope'
-import {classify} from './mainland'
+import {classify,currentStationPage} from './mainland'
 import {supplements,supplemental,parseSupplement} from './supplements'
 import names from './directory.json'
 import domains from '../public/broadcast-hosts.json'
@@ -84,7 +84,8 @@ export function parseBroadcasts(body:string){
       const u=new URL(raw)
       if(/\.(?:mpd|flv|mp3|ts|m3u|js|apk|exe)$/i.test(u.pathname))continue
       const values=/\.m3u8$/i.test(u.pathname)?urls:pages
-      if(!values.includes(u.href))values.push(u.href)
+      const next=currentStationPage(u.href)
+      if(!values.includes(next))values.push(next)
     }
     if(pages.length||urls.length)channels.push({id:'web:'+group+':'+name+'.cn',country:'cn',name,group:classify(name),urls,pages})
   }

@@ -2,8 +2,9 @@ import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 import type {Item} from '../src/global'
 import type {Library} from '../src/library'
 import {mobile} from '../src/platform'
+import {preferredLine,usePlayedLine} from '../src/routeMemory'
 import {useNetworkRecovery} from '../src/viewer'
-import {playOrder,rememberLine} from '../src/tuning'
+import {playOrder,rememberLine,rememberFailure,playbackIssue} from '../src/tuning'
 
 type Status='loading'|'playing'|'paused'|'failed'
 type Session={
@@ -16,6 +17,7 @@ type Session={
   recorded:boolean
   interrupted?:boolean
   retried?:boolean
+  issue?:string
 }
 
 export function usePlayer(health:Library['health'],record:(item:Item)=>void){
@@ -25,6 +27,7 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
   const [current,setCurrent]=useState<Session>()
   const [full,setFull]=useState(false)
   const timeout=useRef(0)
+  usePlayedLine(current?.item,current?.status==='playing'?current.plan[current.at].url:undefined)
 
   function show(s?:Session){
     active.current=s
@@ -42,7 +45,7 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
   }
   function watchdog(request:number,web=false){
     clearTimeout(timeout.current)
-    timeout.current=window.setTimeout(()=>signal(request,'network',0),web?21000:12000)
+    timeout.current=window.setTimeout(()=>signal(request,'timeout',0),web?21000:15000)
   }
   function attempt(s:Session,at:number){
     clearTimeout(timeout.current)
@@ -64,11 +67,11 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
   }
   function tune(item:Item,first=-1){
     if(!item.urls.length)return
-    const plan=playOrder(item.urls,health.results,first)
+    const plan=playOrder(item.urls,health.results,first,preferredLine(item))
     attempt({item,plan,at:0,request:0,quality:0,recorded:false,status:'loading'},0)
   }
   function signal(id:number,kind:string,data:number){
-    const s=active.current
+    let s=active.current
     if(!s||s.request!==id||s.status==='failed')return
     if(kind==='quality')return show({...s,quality:data})
     if(kind==='playing'){
@@ -79,22 +82,34 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
       return show({...s,status:'playing',recorded:true})
     }
     if(kind==='paused'){
+      health.onPlayback('')
       clearTimeout(timeout.current)
       return show({...s,status:'paused'})
     }
     if(kind==='loading'){
       if(s.status!=='loading'){
-        watchdog(id)
+        health.onPlayback('')
+        watchdog(id,!!s.item.pages?.includes(s.plan[s.at].url))
         show({...s,status:'loading'})
       }
       return
     }
-    if(!['network','ended','error','unavailable'].includes(kind))return
+    if(!['network','timeout','ended','error','unavailable'].includes(kind))return
+    if(s.status!=='paused'&&navigator.onLine&&!document.hidden){
+      const issue=playbackIssue(kind,data)
+      rememberFailure(s.plan[s.at].url,issue)
+      s={...s,issue}
+    }
+    if(kind==='timeout')kind='network'
     if(s.status==='paused'||!navigator.onLine||document.hidden){
       attempt({...s,interrupted:s.status!=='paused'&&!document.hidden},s.plan.length)
     }else if(kind==='network'&&s.at+1===s.plan.length&&!s.retried){
       attempt({...s,retried:true},s.at)
     }else attempt({...s,interrupted:kind==='network'},s.at+1)
+  }
+  function nextLine(){
+    const s=active.current
+    if(s&&s.at+1<s.plan.length)attempt({...s,retried:false},s.at+1)
   }
   function control(cmd='toggle'){
     const s=active.current
@@ -105,7 +120,7 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
     }else if(cmd==='pause'||(cmd==='toggle'&&s.status!=='paused')){
       mobile?.transport('pause')
     }else if(s.status==='paused'){
-      watchdog(s.request)
+      watchdog(s.request,!!s.item.pages?.includes(s.plan[s.at].url))
       mobile?.transport('play')
     }
   }
@@ -128,5 +143,5 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
     window.addEventListener('pause',pause)
     return ()=>{pause();window.removeEventListener('pause',pause)}
   },[])
-  return {frame,full,setFull,current,control,tune,stop}
+  return {frame,full,setFull,current,control,tune,stop,nextLine}
 }

@@ -1,3 +1,4 @@
+import {storePreference} from './preferences'
 import {useEffect,useRef,useState} from 'react'
 import {mobile,read} from './platform'
 
@@ -18,7 +19,7 @@ export function useViewer(onStop:()=>void){
   const stop=useRef(onStop)
   stop.current=onStop
   useEffect(()=>{
-    localStorage.setItem('videoFit',JSON.stringify(fit))
+    storePreference('videoFit',JSON.stringify(fit))
     mobile?.resizeVideo?.(fit)
   },[fit])
   function sleep(m:number){
@@ -68,7 +69,19 @@ export function useNetworkRecovery(interrupted:boolean,restart:()=>void){
       done=true
       action.current()
     }
-    window.addEventListener('online',resume)
-    return ()=>{done=true;window.removeEventListener('online',resume)}
+    // An online event can arrive while the app is hidden. Do not reconnect
+    // on an ordinary focus change after an unrelated server error.
+    let reconnected=false
+    const online=()=>{reconnected=true;resume()}
+    const visible=()=>{if(reconnected)resume()}
+    window.addEventListener('online',online)
+    document.addEventListener('visibilitychange',visible)
+    window.addEventListener('resume',visible)
+    return ()=>{
+      done=true
+      window.removeEventListener('online',online)
+      document.removeEventListener('visibilitychange',visible)
+      window.removeEventListener('resume',visible)
+    }
   },[interrupted])
 }

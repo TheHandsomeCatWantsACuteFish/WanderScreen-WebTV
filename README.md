@@ -30,21 +30,27 @@ WanderScreen-WebTV is an open-source live TV player for Android, Android TV and 
 
 ## 精简模式
 
-三端默认开启。只显示、更新和检测中国（含中国香港、中国澳门和中国台湾）、美国、英国、日本、韩国、法国、德国、加拿大、澳大利亚、新加坡、爱尔兰、奥地利、朝鲜、新西兰、意大利，以及未标注的频道。进入「设置 → 精简模式」可恢复完整频道库。范围外的订阅、收藏和观看记录会保留。两种模式都过滤标为宗教的频道。
+三端默认开启。只显示和更新中国（含中国香港、中国澳门和中国台湾）、美国、英国、日本、韩国、法国、德国、加拿大、澳大利亚、新加坡、爱尔兰、奥地利、朝鲜、新西兰、意大利，以及未标注的频道。进入「设置 → 精简模式」可恢复完整频道库。范围外的订阅、收藏和观看记录会保留。两种模式都过滤标为宗教的频道。
 
-本版给 60 个已有频道增加了 81 条候选线路，其中 32 台首次拥有备选。播放器在状态相同的直连线路中优先尝试不同主机，手选和近期播放成功的线路仍优先。各地区清单按来源分别更新，部分更新失败时保留相应缓存。详见[本次补充的频道和实测结果](docs/verification-0.8.1.md)。
+选择「中国 → 中国大陆」后，可以进一步选择中央台、省级卫视或地方卫视，并叠加节目类别。三端默认在观看期间低速检测线路，跳过中国大陆。每个地址七天最多一次，退出后保存进度。仅在全部线路都检测失败时，频道名才标红。详见[线路检测](docs/guide.md#线路检测)。
 
-央视主频道优先内嵌央视网播放器。选台后在当前画面播放，失败时尝试其他候选线路。电视上按右键打开播放菜单，再选「选择线路」。需要登录、存在地区限制或当前时段停播时，页面可能无法播放。
+本版为 113 个频道补入 128 条经 Windows 实播检查的线路。手机和 Windows 在「播放设置 → 线路详情」查看来源、检测情况和更新方式，电视按右键进入「选择线路」。默认会记住每台上次成功播放的线路，失效时尝试其他线路。详见[本版测试记录](docs/verification-0.8.7.md)。
 
-[手机设置](docs/android-lite-08.png) · [电视设置](docs/tv-lite-03.png) · [各国频道及多线路统计](docs/coverage.md) · [本版验证记录](docs/verification-0.8.1.md)
+0.8.5 针对上次检测失败的 992 个频道，为其中 90 个补入 134 条线路，包含 79 个原单线路频道。Windows 实播时，新旧线路共让 131 个频道出现连续画面，861 个仍未确认。地区、节目时段和网络条件都会影响结果。详见[逐台验证和限制](docs/verification-0.8.5.md)。
+
+[上版](docs/verification-0.8.4.md)增加了央视和卫视的直连候选。美国 ABC News Live 提供自适应和省流两种选择。播放器会在本次使用期间将刚播放失败的线路后移 10 分钟，仍可手动重试。
+
+央视主频道保留央视网和央视频入口，CCTV-8 与部分省级卫视优先尝试实测可播的直连线路。选台后在当前画面播放，失败时尝试其他候选线路。电视上按右键打开播放菜单，再选「选择线路」。安卓内嵌官网允许原站保存第一方 Cookie 以建立播放会话，第三方 Cookie 保持禁用。需要登录、存在地区限制或当前时段停播时，页面可能无法播放。
+
+[手机设置](docs/android-lite-08.png) · [电视设置](docs/tv-lite-03.png) · [各国频道及多线路统计](docs/coverage.md) · [本版播放验证记录](docs/verification-0.8.7.md)
 
 ## 从这里开始
 
 | 平台 | 版本 | 操作 |
 | --- | --- | --- |
-| Android 8.0+ 手机和平板 | 0.8.1 | 点频道播放，全屏上下滑动换台，可锁定防误触 |
-| Windows 10 / 11 x64 | 0.8.1 | ↑ ↓ 换台，← → 调音量，L 回上一台，Ctrl + F 搜索 |
-| Android TV 8.0+ | 0.3.1 | 方向键选台，确定全屏，长按确定收藏，全屏右键打开播放菜单 |
+| Android 8.0+ 手机和平板 | 0.8.7 | 点频道播放，全屏上下滑动换台，可锁定防误触 |
+| Windows 10 / 11 x64 | 0.8.7 | ↑ ↓ 换台，← → 调音量，R 换线路，L 回上一台，Ctrl + F 搜索 |
+| Android TV 8.0+ | 0.3.7 | 方向键选台，确定全屏，长按确定收藏，连接时右键换线路，播放时右键打开菜单 |
 
 从 [GitHub Releases](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases) 的 Assets 下载对应版本。手机和平板请选择文件名以 `-Android.apk` 结尾的安装包，电视请选择 `WanderScreen-TV-` 开头的 APK，Windows 请选择 `-Windows-x64.zip`，完整解压后运行。当前 APK 使用预览证书签名，Windows 便携包未签名。
 
@@ -53,7 +59,7 @@ Android 设备需要较新的系统 WebView。电视版需要兼容 Android TV �
 - **选台**　首页「全部」列出所有已启用来源，可组合选择国家、地区和类别。选择「中国」后，可进一步筛选中国大陆、中国香港、中国澳门和中国台湾。搜索支持频道名和 `#004` 这样的精确台号。
 - **节目和线路**　支持 M3U、M3U8、TXT 和 XMLTV 节目单。优先使用近期成功的线路，播放失败时尝试备选线路。首选网页播放器的频道标有「内嵌」。[示例清单](docs/example.m3u)使用测试视频。
 - **更新**　默认每 6 小时检查网络清单。应用退出后不常驻，下次打开补检。更新失败保留上次有效内容。无法直连 GitHub 时，可选择「不直连 GitHub」并点「全部更新」。个人订阅、节目单和播放地址不会转给清单镜像。
-- **检测**　可以手动检测，也可选择开启前台自动检测。检测读取 HLS 清单，不下载视频分片。清单可达并不保证视频可播放。
+- **检测**　可在设置中关闭自动检测。检测读取 HLS 清单或其他地址的响应头，必要时尝试第二个码率，不下载视频分片。清单可达并不保证视频可播放。
 
 [全球频道目录](docs/world.md) · [更多播放操作和源格式](docs/guide.md) · [国内网络和镜像配置](docs/mirror.md)
 
@@ -73,7 +79,7 @@ npm.cmd start
 
 | 目标 | 在项目根目录执行 | 本机生成的文件 |
 | --- | --- | --- |
-| Windows 便携包 | `npm.cmd run windows` | `release/WanderScreen-WebTV-0.8.1-Windows-x64.zip` |
+| Windows 便携包 | `npm.cmd run windows` | `release/WanderScreen-WebTV-0.8.7-Windows-x64.zip` |
 | 手机调试包 | `npm.cmd run android` | `android/app/build/outputs/apk/debug/app-debug.apk` |
 | 电视调试包 | `npm.cmd run android:tv` | `android/tv/build/outputs/apk/debug/tv-debug.apk` |
 
@@ -83,7 +89,7 @@ Windows 便携包请完整解压后运行 `此时天涯-webTV.exe`。Android 构
 
 - `src/` 包含 React 界面与共享频道逻辑。`desktop/` 使用 Electron 和 hls.js，`android/app/` 使用 Java 与 Media3。`tv/` 和 `android/tv/` 分别实现电视界面和原生遥控器适配。
 - `npm.cmd run test:player` 和 `npm.cmd run test:tv` 分别验证播放操作和电视遥控器。需要 Edge 或 Chrome，可用环境变量 `TV_CHROME` 指定浏览器路径。
-- `npm.cmd run test:sync`、`npm.cmd run test:health` 和 `npm.cmd run test:delivery` 验证订阅同步、线路检测和更新切换。部分集成测试会连接外部网络。[测试说明](docs/verification-0.7.md)记录了此前测试包的验证范围。
+- `npm.cmd run test:sync`、`npm.cmd run test:health`、`npm.cmd run test:weekly` 和 `npm.cmd run test:delivery` 验证订阅同步、线路检测和更新切换。部分集成测试会连接外部网络。[测试说明](docs/verification-0.7.md)记录了此前测试包的验证范围。
 
 内置快照用于首次启动。生成脚本会跳过带查询参数、疑似临时凭据等地址。应用仍可从上游正常更新。频道数量随来源变化，条目数包含内嵌网页线路，不能用作可播放数量。
 
@@ -95,6 +101,6 @@ Windows 便携包请完整解压后运行 `此时天涯-webTV.exe`。Android 构
 
 本项目原创代码采用 [MIT 许可证](LICENSE)。允许商业使用、修改和闭源再分发，复制或分发软件或其实质部分时须保留版权和许可声明。
 
-第三方依赖、频道清单、台标和节目内容的权利归各自权利人。清单来源包括 [IPTV-org](https://github.com/iptv-org/iptv)、[Free-TV](https://github.com/Free-TV/IPTV)、[ralph2009/live](https://github.com/ralph2009/live)、[vbskycn/iptv](https://github.com/vbskycn/iptv) 和 [Guovin/iptv-api](https://github.com/Guovin/iptv-api)。另有 [Nexonic](https://github.com/nexonic-technologies/nexonic-iptv)、[澳新频道](https://github.com/zero-context/tv) 和 [WebViewTV 网页目录](https://github.com/qq994865664/WebViewTV)。详见[第三方声明](public/NOTICE.txt)。
+第三方依赖、频道清单、台标和节目内容的权利归各自权利人。清单来源包括 [IPTV-org](https://github.com/iptv-org/iptv)、[Free-TV](https://github.com/Free-TV/IPTV)、[ralph2009/live](https://github.com/ralph2009/live)、[vbskycn/iptv](https://github.com/vbskycn/iptv) 和 [Guovin/iptv-api](https://github.com/Guovin/iptv-api)。另有 [Nexonic](https://github.com/nexonic-technologies/nexonic-iptv)、[澳新频道](https://github.com/zero-context/tv)、[Carl-Vince](https://github.com/Carl-Vince/iptv)、[wnhhh](https://github.com/wnhhh/iptv-list) 和 [WebViewTV 网页目录](https://github.com/qq994865664/WebViewTV)。详见[第三方声明](public/NOTICE.txt)。
 
 本项目不托管或转播电视信号。请只使用有权访问的来源，遵守节目方的地区和使用限制。若发现频道链接失效或需移除，可通过 Issues 提供频道名称和公开来源。

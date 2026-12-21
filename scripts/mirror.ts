@@ -1,3 +1,4 @@
+import {feedList,matchUpdates} from '../src/provenance'
 /**
  * Refresh an operator-owned static directory. This script never uploads files,
  * publishes a server, or reads client preferences and personal subscriptions.
@@ -16,7 +17,8 @@ async function refresh(){
   const [, ,target,...additional]=process.argv
   if(!target)throw Error('Usage: npx tsx scripts/mirror.ts <output-directory> [countries/us] [languages/zho]')
   const extra=[...options('countries'),...options('languages')]
-  const jobs=[{id:'public',url:directory},{id:worldId,url:newsURL},...globalFeeds,...chinaFeeds]
+  const jobs=[{id:'public',url:directory},{id:worldId,url:newsURL},...globalFeeds,...chinaFeeds,
+    ...feedList.map(f=>({id:'pack/'+f.region,url:f.url}))]
   for(const code of additional){
     const entry=extra.find(r=>r.id==='directory/'+code)
     if(!entry)throw Error('Unknown directory '+code)
@@ -26,6 +28,8 @@ async function refresh(){
     const url=job.url
     const dest=resolve(target,resourcePath(url)!)
     function count(text:string){
+      const backup=feedList.find(f=>f.url===url)
+      if(backup)return Object.keys(matchUpdates(backup.key,text)).length
       if(job.id==='public')return curated(parse(text,url)).length
       if(isChinaFeed(job.id))return parseChina(text).length
       if(url===newsURL){

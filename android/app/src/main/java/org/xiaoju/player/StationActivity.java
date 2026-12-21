@@ -17,6 +17,19 @@ public class StationActivity extends Activity {
     protected void configurePage(FrameLayout parent,WebView page,TextView title){}
     private WebChromeClient.CustomViewCallback callback;
 
+    // The mobile homepage drops the selected pid. The official TV layout keeps the channel selection.
+    static void configureLayout(WebSettings settings,String url){
+        String host=Uri.parse(url).getHost();
+          if("www.yangshipin.cn".equals(host)||"tv.cctv.com".equals(host)
+                  ||"tv.gxtv.cn".equals(host)||"www.1905.com".equals(host)
+                  ||"www.jxntv.cn".equals(host)||"www.btime.com".equals(host)){
+            String desktop=settings.getUserAgentString()
+                .replaceFirst("\\(Linux;[^)]+\\)","(X11; Linux x86_64)")
+                .replace(" Mobile "," ");
+            settings.setUserAgentString(desktop);
+        }
+    }
+
     static boolean validPage(String url){
         return url!=null && url.matches("https://(tv\\.cctv\\.com/live/cctv(\\d{1,2}|5plus|child|jilu)/|www\\.yangshipin\\.cn/tv/home\\?pid=\\d{9})");
     }
@@ -57,6 +70,8 @@ public class StationActivity extends Activity {
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        configureLayout(settings,url);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(view,false);
         view.setWebViewClient(new WebViewClient(){
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
                 Uri target=r.getUrl();

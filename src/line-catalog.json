@@ -1,0 +1,2179 @@
+{
+  "feeds": {
+    "s63-6": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us.m3u",
+      "name": "iptv-org/iptv"
+    },
+    "s48-1": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/gdydg/iptv/main/us.m3u",
+      "name": "gdydg/iptv"
+    },
+    "s63-18": {
+      "region": "uk",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/uk.m3u",
+      "name": "iptv-org/iptv"
+    },
+    "s63-19": {
+      "region": "fr",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/fr_rakuten.m3u",
+      "name": "iptv-org/iptv"
+    },
+    "s9-2": {
+      "region": "de",
+      "url": "https://raw.githubusercontent.com/PrinzMichiDE/iptv-kodi-german/master/playlist.m3u",
+      "name": "PrinzMichiDE/iptv-kodi-german"
+    },
+    "s10-2": {
+      "region": "de",
+      "url": "https://raw.githubusercontent.com/jnk22/kodinerds-iptv/master/iptv/clean/clean.m3u",
+      "name": "jnk22/kodinerds-iptv"
+    },
+    "s7-1": {
+      "region": "it",
+      "url": "https://raw.githubusercontent.com/maginetweb-arch/TVITALIA/main/iptvit.m3u",
+      "name": "maginetweb-arch/TVITALIA"
+    },
+    "s63-4": {
+      "region": "cn",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u",
+      "name": "iptv-org/iptv"
+    },
+    "s93-1": {
+      "region": "cn",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+      "name": "CCSH/IPTV"
+    },
+    "s63-24": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us_sofast.m3u",
+      "name": "iptv-org/iptv"
+    },
+    "s63-14": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us_xumo.m3u",
+      "name": "iptv-org/iptv"
+    },
+    "s18-1": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/CeresLabX/us-tv/main/full_playlist.m3u",
+      "name": "CeresLabX/us-tv"
+    },
+    "s63-26": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us_klowdtv.m3u",
+      "name": "iptv-org/iptv"
+    },
+    "s63-15": {
+      "region": "uk",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/uk_bbc.m3u",
+      "name": "iptv-org/iptv"
+    },
+    "s9-1": {
+      "region": "de",
+      "url": "https://raw.githubusercontent.com/PrinzMichiDE/iptv-kodi-german/master/iptvde.m3u8",
+      "name": "PrinzMichiDE/iptv-kodi-german"
+    },
+    "s30-1": {
+      "region": "au",
+      "url": "https://raw.githubusercontent.com/reviselabs/austv/main/austv.m3u",
+      "name": "reviselabs/austv"
+    },
+    "s20-1": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/Smore10/free-us-tv/main/playlist.m3u",
+      "name": "Smore10/free-us-tv"
+    }
+  },
+  "offline": [
+    {
+      "id": "local:南国都市.cn",
+      "name": "南国都市",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "CineRomantico.us@SD",
+      "name": "Cine Romantico (720p)",
+      "group": "电影",
+      "region": "us"
+    },
+    {
+      "id": "BBCArabic.uk@SD",
+      "name": "BBC Arabic",
+      "group": "新闻",
+      "region": "uk"
+    },
+    {
+      "id": "BBCPersian.uk@SD",
+      "name": "BBC Persian",
+      "group": "新闻",
+      "region": "uk"
+    },
+    {
+      "id": "AntenneReunion.fr@SD",
+      "name": "Antenne Reunion (720p) · 非全天",
+      "group": "综合",
+      "region": "fr"
+    },
+    {
+      "id": "StingrayTikTokRadio.ca@HD",
+      "name": "Stingray TikTok Radio (1080p)",
+      "group": "其他",
+      "region": "ca"
+    },
+    {
+      "id": "web:广东:广州新闻.cn",
+      "name": "广州新闻",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "web:浙江:绍兴新闻综合.cn",
+      "name": "绍兴新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "web:福建:晋江电视台.cn",
+      "name": "晋江电视台",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "web:山东:临沂公共.cn",
+      "name": "临沂公共",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "web:吉林:长春综合.cn",
+      "name": "长春综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "web:吉林:四平新闻综合.cn",
+      "name": "四平新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "web:吉林:辽源新闻综合.cn",
+      "name": "辽源新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "web:吉林:松原新闻综合.cn",
+      "name": "松原新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    }
+  ],
+  "rows": [
+    {
+      "region": "cn",
+      "id": "local:平泉影视.cn",
+      "url": "https://jwcdnqx.hebyun.com.cn/live/pqys/1500k/tzwj_video.m3u8",
+      "extra": false,
+      "source": "Lightconer/TVBox-Sources"
+    },
+    {
+      "region": "unknown",
+      "id": "VOD Italy|Clubbing TV",
+      "url": "https://a-cdn.klowdtv.com/live3/clubbingtv_720p/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "AnimationPlus.us@SD",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-674f6a6cf44561420465f9f3.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Backstage.us@SD",
+      "url": "https://jmp2.uk/rok-2a243861dea754eabb13a92e1106a4af.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "BilliardTV.us@SD",
+      "url": "https://jmp2.uk/rok-0b4814b9a5e53029e2b9aba64ddc1df0.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "CNNHeadlines.us@SD",
+      "url": "https://jmp2.uk/plu-66c45c274f25dd00092739ee.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "CNNHeadlines.us@SD",
+      "url": "https://jmp2.uk/plu-66dff9d46ad04d0008fda4de.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "ElectricNow.us@SD",
+      "url": "https://jmp2.uk/rok-15cc44e50d8453e18f21ea37713319c5.m3u8",
+      "extra": false,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "us",
+      "id": "FilmRiseForensicFiles.us@SD",
+      "url": "https://jmp2.uk/rok-62945e18ab825bfd8b4995d9bd14917b.m3u8",
+      "extra": false,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "us",
+      "id": "FuboSportsNetwork.us@SD",
+      "url": "https://jmp2.uk/rok-b4273871759a5631bd536d2214f175e5.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "HerSphere.us@SD",
+      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00353-lionsgatestudio-hersphere-lgus/playlist.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Hungry.us@SD",
+      "url": "https://wurljansonmedia.global.transmit.live/hls/67dd78702f042c9565eb1cfe/v1/food/lg_us/latest/main/hls/playlist.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "LaffMore.us@HD",
+      "url": "https://wurlewscripps.global.transmit.live/hls/68faa8c23714adc3f0f25388/v1/scripps_laffmore_1/lg_us/latest/main/hls/playlist.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "LoneStar.us@SD",
+      "url": "https://wurlcineverse.global.transmit.live/hls/68cc54bdb014467887e8f3f8/v1/cinedigm_entertainment_corp_lonestar_1/lg_us/latest/main/hls/playlist.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Movies.us@SD",
+      "url": "https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8",
+      "extra": false,
+      "source": "iptv-org/iptv",
+      "feed": "s63-6",
+      "title": "Movies! KPVM-LD (480p)",
+      "tvg": "Movies.us@KPVMLD"
+    },
+    {
+      "region": "us",
+      "id": "Newsy.us@SD",
+      "url": "https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8",
+      "extra": false,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "us",
+      "id": "NHRATV.us@SD",
+      "url": "https://jmp2.uk/rok-82bd10ceb52152a7adb6bdc5d776e794.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "NHRATV.us@SD",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-60aeb5cd87f9b1002ce12323.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "ShemarooBollywood.us@SD",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-62d1a58e520656fda09e609d.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Tapesh2.us@SD",
+      "url": "https://iptv.tapesh.tv/tapeshiran/playlist.m3u8",
+      "extra": false,
+      "source": "gdydg/iptv",
+      "feed": "s48-1",
+      "title": "Tapesh 2",
+      "tvg": "Tapesh2.us"
+    },
+    {
+      "region": "us",
+      "id": "TheDoctors.us@HD",
+      "url": "https://jmp2.uk/rok-1a2266aeb6892914c687ebb3b58c2324.m3u8",
+      "extra": false,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "us",
+      "id": "TrueHistory.us@SD",
+      "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-614398a08f30fa61e0da7c97.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Wired2FishTV.us@SD",
+      "url": "https://jmp2.uk/plu-6a8d96996d62a56d3bdd959c.m3u8",
+      "extra": false,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "CBSNews.us",
+      "url": "https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8",
+      "extra": false,
+      "source": "gdydg/iptv",
+      "feed": "s48-1",
+      "title": "CBS News 24/7",
+      "tvg": "CBSNews247.us"
+    },
+    {
+      "region": "us",
+      "id": "CBSNews.us",
+      "url": "https://dai.google.com/linear/hls/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8",
+      "extra": false,
+      "source": "Lautekk/IPTV"
+    },
+    {
+      "region": "us",
+      "id": "CBSNews.us",
+      "url": "https://dai.google.com/ssai/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8",
+      "extra": false,
+      "source": "Fraewin/iptv"
+    },
+    {
+      "region": "uk",
+      "id": "MrBeanLiveAction.uk@SD",
+      "url": "https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8",
+      "extra": false,
+      "source": "iptv-org/iptv",
+      "feed": "s63-18",
+      "title": "Mr Bean Live Action (1080p)",
+      "tvg": "MrBeanLiveAction.uk@English"
+    },
+    {
+      "region": "uk",
+      "id": "BBCOne.uk",
+      "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8",
+      "extra": false,
+      "source": "iptv-org/iptv",
+      "feed": "s63-18",
+      "title": "BBC One (720p)",
+      "tvg": "BBCOne.uk@London"
+    },
+    {
+      "region": "uk",
+      "id": "BBCFour.uk",
+      "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_four/live.livx/playlist.m3u8",
+      "extra": false,
+      "source": "iptv-org/iptv",
+      "feed": "s63-18",
+      "title": "BBC Four (720p) [Not 24/7]",
+      "tvg": "BBCFour.uk@UK"
+    },
+    {
+      "region": "uk",
+      "id": "SkyNews.uk",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/843b9d8c-6622-4872-a404-87fbbf02c829/4.m3u8",
+      "extra": false,
+      "source": "Whitey2024/Custom_US_IPTV_No_Sportz"
+    },
+    {
+      "region": "uk",
+      "id": "SkyNews.uk",
+      "url": "https://jmp2.uk/plu-55b285cd2665de274553d66f.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "uk",
+      "id": "NHKWorldJapan.jp",
+      "url": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "uk",
+      "id": "NHKWorldJapan.jp",
+      "url": "https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "uk",
+      "id": "NHKWorldJapan.jp",
+      "url": "https://nhk.lls.pbs.org/index.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "uk",
+      "id": "NHKWorldJapan.jp",
+      "url": "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "uk",
+      "id": "BBCDrama.uk@US",
+      "url": "https://linear-938.frequency.stream/dist/lg-us/938/hls/master/playlist.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "uk",
+      "id": "BBCDrama.uk@US",
+      "url": "https://jmp2.uk/rok-b303cec301d263aec839829966112628.m3u8",
+      "extra": false,
+      "source": "Smore10/free-us-tv"
+    },
+    {
+      "region": "uk",
+      "id": "Jail.uk@SD",
+      "url": "https://langleyproductions-jail-1-us.vizio.wurl.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "fr",
+      "id": "CGTNFrench.cn",
+      "url": "https://francais-liveali.cgtn.com/hls/LSvev95OuFZtKLc6CeKEFYXj220802LSTeV6PO0Ut9r71Uq3k5goCA220802cd/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "fr",
+      "id": "CGTNFrench.cn",
+      "url": "https://amg01314-cgtn-amg01314c2-rakuten-us-1319.playouts.now.amagi.tv/cgtn-fr-rakuten/playlist.m3u8",
+      "extra": false,
+      "source": "iptv-org/iptv",
+      "feed": "s63-19",
+      "title": "CGTN Français (1080p)",
+      "tvg": "CGTNFrench.cn@SD"
+    },
+    {
+      "region": "de",
+      "id": "DasErste.de@HD",
+      "url": "https://derste247liveint.akamaized.net/hls/live/662735/daserste_int/master.m3u8",
+      "extra": false,
+      "source": "PrinzMichiDE/iptv-kodi-german",
+      "feed": "s9-2",
+      "title": "Das Erste (1080p)",
+      "tvg": "Das.Erste.de"
+    },
+    {
+      "region": "de",
+      "id": "DasErste.de@HD",
+      "url": "https://derste247livede.akamaized.net/hls/live/658317/daserste_de/master.m3u8",
+      "extra": false,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "de",
+      "id": "DMAX.de@HD",
+      "url": "https://jmp2.uk/plu-6a9a94817b2b887bbcb7b79a.m3u8",
+      "extra": false,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "de",
+      "id": "Parlamentsfernsehen2.de@SD",
+      "url": "https://cldf-hlsgw.r53.cdn.tv1.eu/1000153copo/hk2.m3u8",
+      "extra": false,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "de",
+      "id": "RTLSuper.de@HD",
+      "url": "https://dash4.antik.sk/live/test_super_rtl_tizen/playlist.m3u8",
+      "extra": false,
+      "source": "cony8888/tvbox-ipv4-live"
+    },
+    {
+      "region": "de",
+      "id": "TELE5.de@SD",
+      "url": "https://jmp2.uk/plu-6b083805edfa1ae713a664d9.m3u8",
+      "extra": false,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "de",
+      "id": "TLC.de@SD",
+      "url": "https://jmp2.uk/plu-6b08381d28e76fad5af32671.m3u8",
+      "extra": false,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "de",
+      "id": "TVMainfranken.de@SD",
+      "url": "https://stream01.welocal.stream/stream/fhd-tvmainfranken_255661/ngrp:stream_all/playlist.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "TV Mainfranken",
+      "tvg": "tvmainfranken.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Aachen",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/aachen/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Aachen HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Bielefeld",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/bielefeld/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Ostwestfalen HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Bonn",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/bonn/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Bonn HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Dortmund",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/dortmund/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Dortmund HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Duisburg",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/duisburg/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Duisburg HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Dusseldorf",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/duesseldorf/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Düsseldorf HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Essen",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/essen/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Ruhr HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Munster",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/muensterland/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Münsterland HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Siegen",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/siegen/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Südwestfalen HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "de",
+      "id": "WDRFernsehen.de@Wuppertal",
+      "url": "https://wdr-live.ard-mcdn.de/wdr/wuppertal/hls/de/master.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv",
+      "feed": "s10-2",
+      "title": "WDR Bergisches Land HD",
+      "tvg": "WDRFernsehen.de"
+    },
+    {
+      "region": "au",
+      "id": "9Gem.au@Sydney",
+      "url": "https://i.mjh.nz/.r/gem-nsw.m3u8",
+      "extra": false,
+      "source": "bstillitano/free-iptv"
+    },
+    {
+      "region": "au",
+      "id": "9Go.au@Sydney",
+      "url": "https://i.mjh.nz/.r/go-nsw.m3u8",
+      "extra": false,
+      "source": "bstillitano/free-iptv"
+    },
+    {
+      "region": "au",
+      "id": "9Life.au@Sydney",
+      "url": "https://i.mjh.nz/.r/life-nsw.m3u8",
+      "extra": false,
+      "source": "bstillitano/free-iptv"
+    },
+    {
+      "region": "au",
+      "id": "AusbizTV.au@SD",
+      "url": "https://i.mjh.nz/.r/ausbiz-fast.m3u8",
+      "extra": false,
+      "source": "bstillitano/free-iptv"
+    },
+    {
+      "region": "au",
+      "id": "Channel9.au@Sydney",
+      "url": "https://i.mjh.nz/.r/channel-9-nsw.m3u8",
+      "extra": false,
+      "source": "bstillitano/free-iptv"
+    },
+    {
+      "region": "au",
+      "id": "Channel9.au@Adelaide",
+      "url": "https://i.mjh.nz/.r/channel-9-sa.m3u8",
+      "extra": false,
+      "source": "zero-context/tv"
+    },
+    {
+      "region": "au",
+      "id": "Channel9.au@Brisbane",
+      "url": "https://i.mjh.nz/.r/channel-9-qld.m3u8",
+      "extra": false,
+      "source": "zero-context/tv"
+    },
+    {
+      "region": "au",
+      "id": "Channel9.au@Perth",
+      "url": "https://i.mjh.nz/.r/channel-9-wa.m3u8",
+      "extra": false,
+      "source": "zero-context/tv"
+    },
+    {
+      "region": "au",
+      "id": "Au|Wicked Tuna",
+      "url": "https://amg00353-amg00353c25-rakuten-us-4896.playouts.now.amagi.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Wicked Tuna",
+      "url": "https://jmp2.uk/plu-63693fa2bfa0690007ebc880.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Wicked Tuna",
+      "url": "https://jmp2.uk/plu-686c2677ed17cf4c900a496d.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Antiques Road Trip",
+      "url": "https://d3v8uchko88gmi.cloudfront.net/PBSART_GB.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Antiques Road Trip",
+      "url": "https://jmp2.uk/plu-66f135b45e4a6e0008b80606.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Antiques Road Trip",
+      "url": "https://jmp2.uk/plu-615b8ec39e878900073f419a.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Hells Kitchen",
+      "url": "https://itv-hellskitchen-rakuten.amagi.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Hells Kitchen",
+      "url": "https://jmp2.uk/plu-5e6f38792075160007d85823.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Escape to the Country",
+      "url": "https://amg00145-amg00145c11-samsung-au-6579.playouts.now.amagi.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Million Dollar Listing VAULT",
+      "url": "https://xumo-xumoent-ch838-coy7x.fast.nbcuni.com/live/master.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Million Dollar Listing VAULT",
+      "url": "https://jmp2.uk/plu-6549322e53fc97000838febc.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|BBC News",
+      "url": "https://vs-hls-push-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/mobile_wifi_main_sd_abr_v2.m3u8",
+      "extra": false,
+      "source": "Fraewin/iptv"
+    },
+    {
+      "region": "au",
+      "id": "Au|BBC News",
+      "url": "https://jmp2.uk/plu-65d92a8c8b24c80008e285c0.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|BBC Top Gear",
+      "url": "https://amg00793-bbcstudios-amg00793c4-lg-us-2527.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8min-lgus/playlist.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "Au|BBC Food",
+      "url": "https://d74d877d.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQkJDRm9vZF9ITFM/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|8 Out Of 10 Cats",
+      "url": "https://d1l7vcuh4hn9ei.cloudfront.net/8OutOf10Cats_GB.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|rookie-blue",
+      "url": "https://jmp2.uk/plu-63fe2ec4dff38e000835f786.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Project Runway",
+      "url": "https://amg02189-amg02189c1-samsung-au-5798.playouts.now.amagi.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Project Runway",
+      "url": "https://d2zkt0rpioct1v.cloudfront.net/ProjectRunway_GB.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Project Runway",
+      "url": "https://jmp2.uk/plu-68757c60552299d2b080eab6.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Undercover Boss",
+      "url": "https://all3media-international-undercoverboss-1-au.samsung.wurl.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Highway Thru Hell",
+      "url": "https://duplpbng64yvf.cloudfront.net/HighwayThruHell.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Highway Thru Hell",
+      "url": "https://amg00627-amg00627c15-rakuten-uk-4803.playouts.now.amagi.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Highway Thru Hell",
+      "url": "https://jmp2.uk/rok-0b8a86b44ef0780c3b3226a63be07e0f.m3u8",
+      "extra": false,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "au",
+      "id": "Au|Deadly Women",
+      "url": "https://d1mgh147xpmgs8.cloudfront.net/DeadlyWomen_GB.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Deadly Women",
+      "url": "https://jmp2.uk/plu-5ca1df0d50be2571e393ad31.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Haunt TV",
+      "url": "https://amg01446-blueantmediacan-haunttvaus-samsungnz-xo5xf.amagi.tv/playlist/amg01446-blueantmediacan-haunttvaus-samsungnz/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Haunt TV",
+      "url": "https://jmp2.uk/plu-6319f06067a3ee000708af95.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Haunt TV",
+      "url": "https://jmp2.uk/plu-63934c218ef524000757b122.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Haunt TV",
+      "url": "https://jmp2.uk/rok-285f3ba210e8561fa5261af0871ace90.m3u8",
+      "extra": false,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "Au|Haunt TV",
+      "url": "https://amg01446-blueantmediacan-haunttvaussam-samsungau-vcnai.amagi.tv/playlist/amg01446-blueantmediacan-haunttvaussam-samsungau/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Haunt TV",
+      "url": "https://bamcahaunttvrakuten.amagi.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|History & Warfare",
+      "url": "https://jmp2.uk/plu-69dd5d7bfcb9bf5e3063cb16.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Moviesphere",
+      "url": "https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Moviesphere",
+      "url": "https://jmp2.uk/plu-6401d85a49839300087b116c.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Moviesphere",
+      "url": "https://jmp2.uk/plu-645e7828e1979c00087b75b4.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|France 24",
+      "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|France 24",
+      "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_900.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|France 24",
+      "url": "https://amg00106-france24-france24-samsunguk-qvpp8.amagi.tv/playlist/amg00106-france24-france24-samsunguk/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|France 24",
+      "url": "https://a-cdn.klowdtv.com/live2/france24_720p/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|France 24",
+      "url": "https://dash3.antik.sk/live/test_france24_eng/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|France 24",
+      "url": "https://mumbai-edge.smartplaytv.in/france24/index.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|euronews",
+      "url": "https://jmp2.uk/plu-5ca1da6c593a5d78f0e7edce.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|FIFA+",
+      "url": "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|FIFA+",
+      "url": "https://ba3e2e93.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c0VuZ2xpc2hfSExT/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|FIFA+",
+      "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|FIFA+",
+      "url": "https://5d95f7d7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWl0X0ZJRkFQbHVzSXRhbGlhbl9ITFM/playlist.m3u8",
+      "extra": false,
+      "source": "xN1ckuz/OpenIPTVItaly"
+    },
+    {
+      "region": "au",
+      "id": "Au|FIFA+",
+      "url": "https://jmp2.uk/plu-660c29b5aec9680008f5b4a4.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|FIFA+",
+      "url": "https://jmp2.uk/plu-63d91d2560bc8f0008a225e4.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Sky Racing #1",
+      "url": "https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Sky Racing #2",
+      "url": "https://636ffd31f0e12.streamlock.net/RacingStream2/RacingStream2/playlist.m3u8",
+      "extra": false,
+      "source": "bstillitano/free-iptv"
+    },
+    {
+      "region": "at",
+      "id": "ServusTV.at@SD",
+      "url": "https://freqsyndlin.servustv.com/771_playlist.m3u8",
+      "extra": false,
+      "source": "jnk22/kodinerds-iptv"
+    },
+    {
+      "region": "at",
+      "id": "RedBullTV.at@SD",
+      "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "at",
+      "id": "RedBullTV.at@SD",
+      "url": "https://d1hlbgn3fph0cz.cloudfront.net/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "at",
+      "id": "RedBullTV.at@SD",
+      "url": "https://freqsyndlin.redbull.com/644/vizio/hls/master/playlist.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "at",
+      "id": "RedBullTV.at@SD",
+      "url": "https://jmp2.uk/plu-5e7cb84a172a0f0007da69e4.m3u8",
+      "extra": false,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "at",
+      "id": "RedBullTV.at@SD",
+      "url": "https://jmp2.uk/rok-c5e8a74546771de365652cd053f73351.m3u8",
+      "extra": false,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "it",
+      "id": "ACISportTV.it@SD",
+      "url": "https://webstream.multistream.it/memfs/e2cb3629-c1a2-495b-b43a-9eb386f04ed8_output_0.m3u8",
+      "extra": false,
+      "source": "xN1ckuz/OpenIPTVItaly"
+    },
+    {
+      "region": "it",
+      "id": "DonnaTV.it@SD",
+      "url": "https://5f11919dca3bd.streamlock.net/donnatv/_definst_/donnatv/playlist.m3u8",
+      "extra": false,
+      "source": "maginetweb-arch/TVITALIA",
+      "feed": "s7-1",
+      "title": "Donna TV",
+      "tvg": "DonnaTV.it"
+    },
+    {
+      "region": "it",
+      "id": "AlmaTV.it",
+      "url": "https://5f11919dca3bd.streamlock.net/almatv/_definst_/almatv/playlist.m3u8",
+      "extra": false,
+      "source": "maginetweb-arch/TVITALIA",
+      "feed": "s7-1",
+      "title": "ALMA TV",
+      "tvg": "AlmaTv.it"
+    },
+    {
+      "region": "mo",
+      "id": "CanalMacau.mo@SD",
+      "url": "https://www.tdm.com.mo/zh-hant/live?Channel=2&type=tv",
+      "extra": false,
+      "source": "澳广视"
+    },
+    {
+      "region": "mo",
+      "id": "TDMEntertainment.mo@SD",
+      "url": "https://www.tdm.com.mo/zh-hant/live?Channel=7&type=tv",
+      "extra": false,
+      "source": "澳广视"
+    },
+    {
+      "region": "mo",
+      "id": "TDMInformation.mo@SD",
+      "url": "https://www.tdm.com.mo/zh-hant/live?Channel=5&type=tv",
+      "extra": false,
+      "source": "澳广视"
+    },
+    {
+      "region": "mo",
+      "id": "TDMSports.mo@SD",
+      "url": "https://www.tdm.com.mo/zh-hant/live?Channel=6&type=tv",
+      "extra": false,
+      "source": "澳广视"
+    },
+    {
+      "region": "mo",
+      "id": "TDMMacauSatellite.mo@SD",
+      "url": "https://www.tdm.com.mo/zh-hant/live?Channel=8&type=tv",
+      "extra": false,
+      "source": "澳广视"
+    },
+    {
+      "region": "mo",
+      "id": "TDMOuMun.mo@SD",
+      "url": "https://www.tdm.com.mo/zh-hant/live?Channel=1&type=tv",
+      "extra": false,
+      "source": "澳广视"
+    },
+    {
+      "region": "cn",
+      "id": "web:河南:洛阳新闻综合.cn",
+      "url": "https://live.lytv.com.cn/live/LYTV1.m3u8",
+      "extra": false,
+      "source": "akiralereal/iptv"
+    },
+    {
+      "region": "cn",
+      "id": "web:河南:洛阳科教.cn",
+      "url": "https://live.lytv.com.cn/live/LYTV2.m3u8",
+      "extra": false,
+      "source": "akiralereal/iptv"
+    },
+    {
+      "region": "de",
+      "id": "DWEnglish.de",
+      "url": "https://i.mjh.nz/.r/dw-news.m3u8",
+      "extra": true,
+      "source": "bstillitano/free-iptv"
+    },
+    {
+      "region": "au",
+      "id": "ABCNews.au@Sydney",
+      "url": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index_5.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "sg",
+      "id": "CNA.sg@SD",
+      "url": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_4.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "ABCNews.au@Sydney",
+      "url": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/abc83881886746b0802dc3e7ca2bc792/index.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "ReutersTV.us@SD",
+      "url": "https://d2kjqd7acfrwt3.cloudfront.net/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "cn",
+      "id": "web:吉林:四平新闻综合.cn",
+      "url": "https://stream2.jlntv.cn/sptv/sd/live.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "title": "四平新闻综合 [Geo-blocked]",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "广东卫视.cn",
+      "url": "https://h5cdn3.kylintv.tv/live/gdtvhd_iphone.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV"
+    },
+    {
+      "region": "cn",
+      "id": "local:余姚姚江文化.cn",
+      "url": "https://l.cztvcloud.com/channels/lantian/SXyuyao2/720p.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "余姚姚江文化",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "local:南国都市.cn",
+      "url": "https://tencentplaybusiness.gztv.com/live/nanguodushi.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "南国都市",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "JiaxingComprehensiveNewsChannel.cn@SD",
+      "url": "https://l.cztvcloud.com/channels/lantian/sxchannel06/1080p.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "嘉兴新闻综合",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "HuzhouNewsIntegratedChannel.cn@SD",
+      "url": "https://l.cztvcloud.com/channels/lantian/sxchannel05/1080p.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "湖州新闻综合",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "web:广东:广州新闻.cn",
+      "url": "https://tencentplaybusiness.gztv.com/live/xinwen.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "广州新闻",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "local:杭州综合.cn",
+      "url": "https://l.cztvcloud.com/channels/lantian/sxchannel01/1080p.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "杭州综合",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "web:山东:临沂公共.cn",
+      "url": "https://m3u8-channel.lytv.tv/nmip-media/channellive/channel113571/playlist.m3u8",
+      "extra": true,
+      "source": "wnhhh/iptv-list"
+    },
+    {
+      "region": "cn",
+      "id": "WenzhouNewsIntegratedChannel.cn@SD",
+      "url": "https://l.cztvcloud.com/channels/lantian/sxchannel03/1080p.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "温州新闻综合",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "local:浙江新闻.cn",
+      "url": "https://ali-m-l.cztv.com/channels/lantian/channel07/1080p.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "浙江新闻",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "web:浙江:绍兴新闻综合.cn",
+      "url": "https://l.cztvcloud.com/channels/lantian/sxchannel04/1080p.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "绍兴新闻综合",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "web:吉林:辽源新闻综合.cn",
+      "url": "https://stream2.jlntv.cn/liaoyuan1/sd/live.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "title": "辽源新闻综合 [Geo-blocked]",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "web:吉林:长春综合.cn",
+      "url": "https://stream2.jlntv.cn/jlcc/sd/live.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "title": "长春综合 [Geo-blocked]",
+      "tvg": ""
+    },
+    {
+      "region": "us",
+      "id": "AceTV.us@SD",
+      "url": "https://streams2.sofast.tv/WiseM3U8_30/sofast/cleanhls/master.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-24",
+      "title": "Ace TV (1080p)",
+      "tvg": ""
+    },
+    {
+      "region": "us",
+      "id": "LIVExLIVE.us@SD",
+      "url": "https://dai.google.com/linear/hls/event/xC8SDBfbTKCTCa20kFJQXQ/master.m3u8",
+      "extra": true,
+      "source": "RW1986/IPTV"
+    },
+    {
+      "region": "fr",
+      "id": "TraceLatina.fr@SD",
+      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracelatinaes-samsungspain/playlist.m3u8",
+      "extra": true,
+      "source": "Fraewin/iptv"
+    },
+    {
+      "region": "uk",
+      "id": "RealWild.uk@SD",
+      "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwild-tcl/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Baywatch.us@US",
+      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00145-fremantlemedian-baywatch-lgus/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "beINSPORTSXTRA.us@SD",
+      "url": "https://bein-esp-xumo.amagi.tv/playlistR1080p.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "AreWeThereYet.us@SD",
+      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00353-lionsgatestudio-arewethereyet-lgus/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "BounceXL.us@SD",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/8e6ed441-f0dd-47af-804b-fc6a9c186932/4.m3u8",
+      "extra": true,
+      "source": "Whitey2024/Custom_US_IPTV_No_Sportz"
+    },
+    {
+      "region": "us",
+      "id": "EstrellaNews.us@SD",
+      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00567-estrellamedia-estrellanews-lgus/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "IONTV.us@East",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/2cafedb5-9ec8-4103-a8d1-3c3a4aaf4ea3/1.m3u8",
+      "extra": true,
+      "source": "Whitey2024/Custom_US_IPTV_No_Sportz"
+    },
+    {
+      "region": "us",
+      "id": "BritBoxMysteries.us@SD",
+      "url": "https://linear-796.frequency.stream/dist/lg-us/796/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Buzzr.us@SD",
+      "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00145-fremantlemedian-buzzr-lgus/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Circle.us@SD",
+      "url": "https://circle-xumo.amagi.tv/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "title": "Circle (1080p)",
+      "tvg": "Circle.us@SD"
+    },
+    {
+      "region": "us",
+      "id": "Circle.us@SD",
+      "url": "https://vizioaaaa-circle-vizio-ydmfg.amagi.tv/playlist/vizioAAAA-circle-vizio/playlist.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "DoveChannel.us@SD",
+      "url": "https://linear-896.frequency.stream/dist/lg-us/896/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "PerryMason.us@SD",
+      "url": "https://jmp2.uk/plu-64eddc3485efec00085b0369.m3u8",
+      "extra": true,
+      "source": "CeresLabX/us-tv",
+      "feed": "s18-1",
+      "title": "Perry Mason",
+      "tvg": "PerryMason.us@SD"
+    },
+    {
+      "region": "us",
+      "id": "FunnyAF.us@SD",
+      "url": "https://jmp2.uk/plu-65a6a5e90c7ff50008cb9815.m3u8",
+      "extra": true,
+      "source": "CeresLabX/us-tv",
+      "feed": "s18-1",
+      "title": "Funny AF",
+      "tvg": "FunnyAF.us@SD"
+    },
+    {
+      "region": "us",
+      "id": "MissionImpossible.us@SD",
+      "url": "https://jmp2.uk/plu-62ab579258cb950007811aad.m3u8",
+      "extra": true,
+      "source": "CeresLabX/us-tv",
+      "feed": "s18-1",
+      "title": "Mission Impossible",
+      "tvg": "MissionImpossible.us@SD"
+    },
+    {
+      "region": "ca",
+      "id": "WildTV.ca@SD",
+      "url": "https://a-cdn.klowdtv.com/live3/wildtv_720p/playlist.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "PlutoTVCrimeDrama.us@SD",
+      "url": "https://jmp2.uk/plu-65a6a7a00c7ff50008cba07b.m3u8",
+      "extra": true,
+      "source": "CeresLabX/us-tv",
+      "feed": "s18-1",
+      "title": "Pluto TV Crime Drama",
+      "tvg": "PlutoTVCrimeDrama.us@SD"
+    },
+    {
+      "region": "us",
+      "id": "FITE247.us@SD",
+      "url": "https://a-cdn.klowdtv.com/live2/fite247_720p/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-26",
+      "title": "FITE 24/7 (720p)",
+      "tvg": "FITE247.us@SD"
+    },
+    {
+      "region": "us",
+      "id": "TeenMom.us@SD",
+      "url": "https://jmp2.uk/plu-62d550d81054990007db7798.m3u8",
+      "extra": true,
+      "source": "CeresLabX/us-tv",
+      "feed": "s18-1",
+      "title": "Teen Mom",
+      "tvg": "TeenMom.us@SD"
+    },
+    {
+      "region": "us",
+      "id": "TotallyTurtles.us@US",
+      "url": "https://jmp2.uk/plu-656ef4af4261ca00083c8f37.m3u8",
+      "extra": true,
+      "source": "CeresLabX/us-tv",
+      "feed": "s18-1",
+      "title": "Totally Turtles",
+      "tvg": "TotallyTurtles.us@US"
+    },
+    {
+      "region": "us",
+      "id": "HSN.us@East",
+      "url": "https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn1usott/master.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "IONPlus.us@East",
+      "url": "https://ad6cad3b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfSW9uUGx1c19ITFM/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "FreeSpeechTV.us@SD",
+      "url": "https://edge.fstv-live-linear-channel.top.comcast.net/Content/HLS_HLSv3/Live/channel(b168a609-19c1-2203-ae1d-6b9726f05e67)/index.m3u8",
+      "extra": true,
+      "source": "CeresLabX/us-tv",
+      "feed": "s18-1",
+      "title": "Free Speech TV (720p)",
+      "tvg": "FreeSpeechTV.us@SD"
+    },
+    {
+      "region": "us",
+      "id": "MaverickBlackCinema.us@SD",
+      "url": "https://wurlmaverickentertainment.global.transmit.live/hls/68df03f4399ba7e27674f1ed/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "MysteryScienceTheater3000.us@SD",
+      "url": "https://mst3k-vizio.amagi.tv/playlist.m3u8",
+      "extra": true,
+      "source": "gdydg/iptv",
+      "feed": "s48-1",
+      "title": "Mystery Science Theater 3000",
+      "tvg": "MysteryScienceTheater3000.us"
+    },
+    {
+      "region": "us",
+      "id": "PGATour.us@SD",
+      "url": "https://linear-1006.frequency.stream/dist/lg-us/1006/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "ScaresbyShudder.us@SD",
+      "url": "https://amc-scaresbyshudder-1-us.xumo.wurl.tv/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "title": "Scares by Shudder (1080p)",
+      "tvg": ""
+    },
+    {
+      "region": "us",
+      "id": "SmurfTV.us@SD",
+      "url": "https://d144py1prrd7ns.cloudfront.net/smrfe.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "SuperSimpleSongs.us@SD",
+      "url": "https://wurljansonmedia.global.transmit.live/hls/69023f1166b49dcc2386bae5/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "SwerveCombat.us@SD",
+      "url": "https://linear-253.frequency.stream/dist/lg-us/253/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "ThePriceIsRight.us@HD",
+      "url": "https://amg00145-amg00145c16-lg-us-5075.playouts.now.amagi.tv/playlist/amg00145-fremantlemediafast-thepriceisright-lgus/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "WomensSportsNetwork.us@SD",
+      "url": "https://womensnetwork-lg.amagi.tv/hls/amagi_hls_data_lgAAAAAAA-womensnetwork/CDN/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "YuGiOh.us@SD",
+      "url": "https://linear-901.frequency.stream/dist/lg-us/901/hls/master/playlist_lg.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "Buzzr.us@SD",
+      "url": "https://buzzrota-ono.amagi.tv/playlist720p.m3u8",
+      "extra": true,
+      "source": "Whitey2024/Custom_US_IPTV_No_Sportz"
+    },
+    {
+      "region": "uk",
+      "id": "RugbyPassTV.uk@SD",
+      "url": "https://97bf7b92.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9SdWdieVBhc3NUVl9ITFM/playlist.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "uk",
+      "id": "IraneFardaTV.uk@SD",
+      "url": "https://hls.iranfarda.live/hls/stream.m3u8",
+      "extra": true,
+      "source": "CeresLabX/us-tv"
+    },
+    {
+      "region": "uk",
+      "id": "TRTWorld.tr",
+      "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "uk",
+      "id": "BBCArabic.uk@SD",
+      "url": "https://vs-hls-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-15",
+      "title": "BBC Arabic (540p)",
+      "tvg": "BBCArabic.uk@SD"
+    },
+    {
+      "region": "uk",
+      "id": "BBCPersian.uk@SD",
+      "url": "https://vs-hls-pushb-ww.live.cf.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-15",
+      "title": "BBC Persian (540p)",
+      "tvg": "BBCPersian.uk@SD"
+    },
+    {
+      "region": "kr",
+      "id": "ArirangTV.kr@HD",
+      "url": "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/chunklist_b2256000_sleng.m3u8",
+      "extra": true,
+      "source": "PrinzMichiDE/iptv-kodi-german"
+    },
+    {
+      "region": "uk",
+      "id": "BBCArabic.uk@SD",
+      "url": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/mobile_wifi_main_hd_abr_v2.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-15",
+      "title": "BBC Arabic (720p)",
+      "tvg": "BBCArabic.uk@SD"
+    },
+    {
+      "region": "uk",
+      "id": "StrongmanChampionsLeague.uk@SD",
+      "url": "https://wurlrightsbooster.global.transmit.live/hls/6823bc03ec440b38950aff0b/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "fr",
+      "id": "Africa24.fr@SD",
+      "url": "https://edge12.vedge.infomaniak.com/livecast/ik:africa24/manifest.m3u8",
+      "extra": true,
+      "source": "hujingguang/ChinaIPTV"
+    },
+    {
+      "region": "uk",
+      "id": "BBCPersian.uk@SD",
+      "url": "https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/pc_hd_abr_v2.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-15",
+      "title": "BBC Persian (540p)",
+      "tvg": "BBCPersian.uk@SD"
+    },
+    {
+      "region": "fr",
+      "id": "AntenneReunion.fr@SD",
+      "url": "https://live-antenne-reunion.zeop.tv/live/c3eds/antreunihd/hls_fta/antreunihd.m3u8",
+      "extra": true,
+      "source": "Fraewin/iptv"
+    },
+    {
+      "region": "fr",
+      "id": "GenerationsTV.fr@SD",
+      "url": "https://edge11.vedge.infomaniak.com/livecast/ik:generation-tv/manifest.m3u8",
+      "extra": true,
+      "source": "Fraewin/iptv"
+    },
+    {
+      "region": "fr",
+      "id": "TV3V.fr@SD",
+      "url": "https://tv3v.live-kd.com/live/tv3v/livestream/playlist.m3u8",
+      "extra": true,
+      "source": "Fraewin/iptv"
+    },
+    {
+      "region": "fr",
+      "id": "AlpedHuezTV.fr@SD",
+      "url": "https://edge.vedge.infomaniak.com/livecast/ik:adhtv/chunklist.m3u8",
+      "extra": true,
+      "source": "hujingguang/ChinaIPTV"
+    },
+    {
+      "region": "fr",
+      "id": "GenerationsTV.fr@SD",
+      "url": "https://edge.vedge.infomaniak.com/livecast/ik:generation-tv/manifest.m3u8",
+      "extra": true,
+      "source": "hujingguang/ChinaIPTV"
+    },
+    {
+      "region": "de",
+      "id": "hrfernsehen.de@SD",
+      "url": "https://hrhls.akamaized.net/hls/live/2024525/hrhls/master.m3u8",
+      "extra": true,
+      "source": "Lautekk/IPTV"
+    },
+    {
+      "region": "de",
+      "id": "NRWision.de@SD",
+      "url": "https://fms.nrwision.de/live/livestreamHD.stream_1080p/chunklist.m3u8",
+      "extra": true,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "de",
+      "id": "NRWision.de@SD",
+      "url": "https://fms.nrwision.de/live/livestreamHD.stream_360p/chunklist.m3u8",
+      "extra": true,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "de",
+      "id": "NRWision.de@SD",
+      "url": "https://fms.nrwision.de/live/livestreamHD.stream_360p/playlist.m3u8",
+      "extra": true,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "de",
+      "id": "DW.de@Espanol",
+      "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
+      "extra": true,
+      "source": "PrinzMichiDE/iptv-kodi-german",
+      "feed": "s9-1",
+      "title": "DW Espanol",
+      "tvg": "DWEspanol.de"
+    },
+    {
+      "region": "de",
+      "id": "DW.de@Espanol",
+      "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/stream04/streamPlaylist.m3u8",
+      "extra": true,
+      "source": "Lautekk/IPTV"
+    },
+    {
+      "region": "ca",
+      "id": "AzStarTV.ca@SD",
+      "url": "https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "ca",
+      "id": "LoveNature.ca@SD",
+      "url": "https://bamus-lovenature-lg.amagi.tv/hls/amagi_hls_data_bamusaAAA-bamus-lovenature-lg/CDN/master.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "ca",
+      "id": "TamilVisionTV.ca@SD",
+      "url": "https://live.cmr24.fm/TVI/HD/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "ca",
+      "id": "StingrayTikTokRadio.ca@HD",
+      "url": "https://lotus.stingray.com/manifest/ose-185ads-montreal/samsungtvplus/master.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "C31Melbourne.au@SD",
+      "url": "https://d1k6kax80wecy5.cloudfront.net/RLnAKY/program_mid/stream.m3u8",
+      "extra": true,
+      "source": "reviselabs/austv",
+      "feed": "s30-1",
+      "title": "C31 Melbourne",
+      "tvg": ""
+    },
+    {
+      "region": "ca",
+      "id": "GustoTV.ca@SD",
+      "url": "https://a7b051df6d2841b39e1c194904d25699.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/Samsung-in_GustoTV-1/playlist.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "au",
+      "id": "Au|Hardcore Pawn",
+      "url": "https://amg00627-amg00627c8-rakuten-uk-4801.playouts.now.amagi.tv/playlist.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Bondi Vet",
+      "url": "https://wtfn-bondivet-1-au.samsung.wurl.tv/playlist.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "au",
+      "id": "Au|Bondi Vet",
+      "url": "https://wtfn-bondivet-1-nz.samsung.wurl.tv/playlist.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "ca",
+      "id": "StingraySoulStorm.ca@SD",
+      "url": "https://lotus.stingray.com/ads/ose-134ads-montreal/lgchannels/master.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "at",
+      "id": "W24.at@SD",
+      "url": "https://ms01.w24.at/W24/smil:liveevent.smil/chunklist_w1705775763_b2176000_slger.m3u8",
+      "extra": true,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "ca",
+      "id": "StingrayTodaysKPop.ca@SD",
+      "url": "https://lotus.stingray.com/ads/ose-317ads-montreal/lgchannels/master.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "it",
+      "id": "AuroraArte.it@SD",
+      "url": "https://59d7d6f47d7fc.streamlock.net/auroraarte/auroraarte/chunklist.m3u8",
+      "extra": true,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "it",
+      "id": "KissKissNapoliTV.it@SD",
+      "url": "https://59253971be783.streamlock.net/KKTVNapoli/livestream/playlist.m3u8",
+      "extra": true,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "it",
+      "id": "ItalianFishingTV.it@SD",
+      "url": "https://fms.premio.link/fishingtv/tracks-v2a1/mono.m3u8",
+      "extra": true,
+      "source": "xN1ckuz/OpenIPTVItaly"
+    },
+    {
+      "region": "it",
+      "id": "RDSSocialTV.it@SD",
+      "url": "https://stream.rdstv.radio/out/v1/ec85f72b87f04555aa41d616d5be41dc/index_7.m3u8",
+      "extra": true,
+      "source": "xkloveme/iptv-m3u"
+    },
+    {
+      "region": "it",
+      "id": "ReggioTV.it@SD",
+      "url": "https://cdn10.streamshow.it/cloud-reggiotv/reggiotv/chunklist.m3u8",
+      "extra": true,
+      "source": "hujingguang/ChinaIPTV"
+    },
+    {
+      "region": "it",
+      "id": "Sportitalia.it@SD",
+      "url": "https://amg01370-italiansportcom-sportitalia-rakuten-3hmdb.amagi.tv/ts-us-e2-n1/playlist/rakutenAA-sportitalia-rakuten/playlist.m3u8",
+      "extra": true,
+      "source": "maginetweb-arch/TVITALIA",
+      "feed": "s7-1",
+      "title": "Sportitalia",
+      "tvg": "Sportitalia.it"
+    },
+    {
+      "region": "it",
+      "id": "TeleRama.it@SD",
+      "url": "https://str03.fluid.stream/TeleRama/livestream/chunklist_w863351056.m3u8",
+      "extra": true,
+      "source": "xN1ckuz/OpenIPTVItaly"
+    },
+    {
+      "region": "cn",
+      "id": "web:吉林:松原新闻综合.cn",
+      "url": "https://stream2.jlntv.cn/sytv/sd/live.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "title": "松原新闻综合 [Geo-blocked]",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "CGTNDocumentary.cn@SD",
+      "url": "https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8",
+      "extra": true,
+      "source": "Meroser/IPTV"
+    },
+    {
+      "region": "sg",
+      "id": "CNA.sg@SD",
+      "url": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8",
+      "extra": true,
+      "source": "Meroser/IPTV"
+    },
+    {
+      "region": "us",
+      "id": "Naruto.us@Germany",
+      "url": "https://palatinmedia-naruto-rakuten.amagi.tv/playlist.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "cn",
+      "id": "web:广东:广州新闻.cn",
+      "url": "https://tencentplaygzrb01.gztv.com/live/xinwen.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "广州新闻",
+      "tvg": ""
+    },
+    {
+      "region": "cn",
+      "id": "web:福建:晋江电视台.cn",
+      "url": "https://live.ijjnews.com/jjtv/sd/live.m3u8",
+      "extra": true,
+      "source": "CCSH/IPTV",
+      "feed": "s93-1",
+      "title": "晋江电视台",
+      "tvg": ""
+    },
+    {
+      "region": "us",
+      "id": "BeverlyHills90210.us@SD",
+      "url": "https://jmp2.uk/plu-60afb576053df900076fa2f0.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "iCarly.us@SD",
+      "url": "https://jmp2.uk/plu-61c185049e0bde0007820039.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "MissionImpossible.us@SD",
+      "url": "https://jmp2.uk/plu-639b4f14be012600070fe1be.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "StarTrekTheNextGeneration.us@SD",
+      "url": "https://jmp2.uk/plu-6a42707f7dd69d931963b5d4.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "FamilyTies.us@SD",
+      "url": "https://jmp2.uk/plu-62e920403bd6940007fb68b8.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "HappyDays.us@SD",
+      "url": "https://jmp2.uk/plu-654a52254d6d8f00084eacfc.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "JerseyShore.us@SD",
+      "url": "https://jmp2.uk/plu-64424c1be94c380008d0a98c.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "Matlock.us@SD",
+      "url": "https://jmp2.uk/plu-66290c12801af8000850c1a9.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "Rawhide.us@SD",
+      "url": "https://jmp2.uk/plu-6964bb3640c8de392514a0c6.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "SmithsonianChannelSelects.us@SD",
+      "url": "https://jmp2.uk/plu-61fb9907b1b78d000717ed9f.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "Tosh0.us@SD",
+      "url": "https://jmp2.uk/plu-65e97856ec9fda0008cb453c.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "BlueBloods.us@SD",
+      "url": "https://jmp2.uk/plu-6a15f7770ed14e790bab6449.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "Ridiculousness.us@SD",
+      "url": "https://jmp2.uk/plu-5f8eb8a8b2619a000710605c.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "TeenMom.us@SD",
+      "url": "https://jmp2.uk/plu-62e7fc8c0d061100083946a9.m3u8",
+      "extra": true,
+      "source": "IPTV-org"
+    },
+    {
+      "region": "us",
+      "id": "StarTrekVoyager.us@SD",
+      "url": "https://jmp2.uk/plu-6a4b84a439c0e50c685e882c.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "FilmRiseClassicTV.us@SD",
+      "url": "https://jmp2.uk/rok-e2e10d08139b56aba73a448f5555b6fd.m3u8",
+      "extra": true,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "us",
+      "id": "JohnnyCarsonTV.us@SD",
+      "url": "https://jmp2.uk/rok-92b50144a69f5862a6d398c478fa6aa0.m3u8",
+      "extra": true,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "us",
+      "id": "TheCarolBurnettShow.us@SD",
+      "url": "https://jmp2.uk/rok-e3cd976116d5578ab9be32baa738ade2.m3u8",
+      "extra": true,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "us",
+      "id": "SuperSimpleSongs.us@SD",
+      "url": "https://jmp2.uk/rok-9aff620ece2457a3a7572886ecae0495.m3u8",
+      "extra": true,
+      "source": "Smore10/free-us-tv",
+      "feed": "s20-1",
+      "title": "Super Simple Songs",
+      "tvg": "9aff620ece2457a3a7572886ecae0495"
+    },
+    {
+      "region": "us",
+      "id": "Crunchyroll.us@SD",
+      "url": "https://jmp2.uk/rok-307b3b9ea321539b9688148fc97a8bfd.m3u8",
+      "extra": true,
+      "source": "DMcFee711/free-iptv-playlist"
+    },
+    {
+      "region": "us",
+      "id": "CineRomantico.us@SD",
+      "url": "https://jmp2.uk/rok-79eb3a43680e5a9f9689fee074502a3b.m3u8",
+      "extra": true,
+      "source": "iptvjs/m3u"
+    },
+    {
+      "region": "us",
+      "id": "StarTrekDeepSpaceNine.us@SD",
+      "url": "https://jmp2.uk/plu-6a426e053a96e5056db52261.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "ClassicTVComedy.us@SD",
+      "url": "https://jmp2.uk/plu-6a56ae15bd858f210ae007fe.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "HogansHeroes.us@SD",
+      "url": "https://jmp2.uk/plu-6a56adb02f9e0117d78f5b44.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "PlutoTVFantastic.us@SD",
+      "url": "https://jmp2.uk/plu-6abab1c8d33c7e25d227502e.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    },
+    {
+      "region": "us",
+      "id": "TVLandSitcoms.us@SD",
+      "url": "https://jmp2.uk/plu-6abab32a198ce62db3f7e54d.m3u8",
+      "extra": true,
+      "source": "BuddyChewChew/app-m3u-generator"
+    }
+  ]
+}

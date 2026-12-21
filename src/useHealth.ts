@@ -1,114 +1,163 @@
+import {storePreference} from './preferences'
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
-import {batch,check,lines,type Results} from './health'
+import {batchSize,type Results,type Result} from './health'
+import {fresh,gapMs,inspectRoute,inspectionPlan,pending,settleMs,week} from './weekly'
 import type {Source} from './playlist'
-import {get,read,save,stored} from './platform'
+import type {Item} from './global'
+import {checkHeaders,get,loadInspections,read,saveInspections,stored} from './platform'
 
 type Progress={id:string;done:number;total:number}
-export function useHealth(sources:Source[],ready:boolean,hours:number,updating:boolean,notify:(message:string)=>void){
-  const [enabled,setEnabled]=useState(()=>read('autoHealth',false))
+export function useHealth(sources:Source[],items:Item[],raw:Source[],ready:boolean,updating:boolean,notify:(message:string)=>void){
+  const [enabled,setEnabled]=useState(()=>read('weeklyHealth',true))
   const [results,setResults]=useState<Results>()
-  const [progress,setProgress]=useState<Progress>()
-  const running=useRef<{controller:AbortController;urls:string[];id:string}|null>(null)
-  const lastAuto=useRef(read('lastAutoHealth',0))
-  const live=useRef('')
-  const onPlayback=useCallback((url:string)=>{
-    live.current=url
-    if(!url)return
-    // A decoded stream is stronger evidence than a failed probe. Do not record untested URLs.
-    setResults(previous=>{
-      const check=previous?.get(url)
-      return check&&!check.ok?new Map(previous).set(url,{...check,ok:true}):previous
-    })
-  },[])
-  const feeds=useMemo(()=>new Map(sources.filter(source=>!source.disabled)
-    .map(source=>[source.id,lines(source)])),[sources])
-  const active=useMemo(()=>new Set([...feeds.values()].flat()),[feeds])
-  const stop=()=>running.current?.controller.abort()
-  function markCycle(){
-    lastAuto.current=Date.now()
-    localStorage.setItem('lastAutoHealth',String(lastAuto.current))
-  }
-  function cancel(){
-    if(progress?.id==='')markCycle()
+  const [manual,setManual]=useState<Progress>()
+  const [live,setLive]=useState({url:'',since:0})
+  const [awake,setAwake]=useState(!document.hidden&&navigator.onLine)
+  const [clock,setClock]=useState(Date.now)
+  const [error,setError]=useState(false)
+  const checking=useRef<AbortController|null>(null)
+  const last=useRef(0)
+  const plan=useMemo(()=>inspectionPlan(items),[items])
+  const feeds=useMemo(()=>{
+    const out=new Map<string,string[]>()
+    for(const s of sources){
+      if(s.disabled)continue
+      const links=new Set<string>()
+      for(const c of s.channels)for(const u of c.urls)if(plan.urls.has(u))links.add(u)
+      out.set(s.id,[...links])
+    }
+    const extra=new Map<string,Set<string>>()
+    for(const c of items){
+      const pack='pack/'+c.region
+      if(!out.has(pack))continue
+      for(const url of c.urls)if(c.origins?.[url]?.reviewed&&plan.urls.has(url)){
+        if(!extra.has(pack))extra.set(pack,new Set(out.get(pack)))
+        extra.get(pack)!.add(url)
+      }
+    }
+    for(const [id,urls] of extra)out.set(id,[...urls])
+    return out
+  },[sources,plan,items])
+  const stop=useCallback(()=>checking.current?.abort(),[])
+  const failed=useCallback(()=>{
+    setError(true)
+    setManual(undefined)
     stop()
-  }
-
+  },[stop])
+  const onPlayback=useCallback((url:string)=>{
+    if(!url){stop();setManual(undefined)}
+    setLive(old=>old.url===url?old:{url,since:Date.now()})
+  },[stop])
+  useEffect(()=>{storePreference('weeklyHealth',JSON.stringify(enabled))},[enabled])
   useEffect(()=>{
-    stored<Results>('lineHealth').then(saved=>setResults(saved instanceof Map?saved:new Map()))
-      .catch(()=>setResults(new Map()))
-    const pause=()=>{if(document.hidden)stop()}
-    document.addEventListener('visibilitychange',pause)
-    window.addEventListener('offline',stop)
-    window.addEventListener('pause',stop)
-    return ()=>{
-      stop()
-      document.removeEventListener('visibilitychange',pause)
-      window.removeEventListener('offline',stop)
-      window.removeEventListener('pause',stop)
+    let cancelled=false
+    Promise.all([loadInspections(),stored<Results>('lineHealth')]).then(async([checks,prior])=>{
+      if(cancelled)return
+      if(prior instanceof Map){
+        // Legacy probe errors did not distinguish an outage from an invalid URL.
+        for(const [url,r] of prior)if(!checks.has(url))checks.set(url,{...r,weekly:true,uncertain:!r.ok})
+        await saveInspections(checks,[],true)
+      }
+      if(!cancelled)setResults(checks)
+    }).catch(failed)
+    const pause=()=>{stop();setAwake(false);setManual(undefined)}
+    const resume=()=>{
+      if(document.hidden||!navigator.onLine)return pause()
+      setAwake(true);setClock(Date.now())
+      setLive(prev=>({...prev,since:Date.now()}))
     }
-  },[])
+    document.addEventListener('visibilitychange',resume)
+    for(const key of ['offline','pause','pagehide'])window.addEventListener(key,pause)
+    for(const key of ['online','resume','pageshow'])window.addEventListener(key,resume)
+    return ()=>{
+      cancelled=true;stop()
+      document.removeEventListener('visibilitychange',resume)
+      for(const key of ['offline','pause','pagehide'])window.removeEventListener(key,pause)
+      for(const key of ['online','resume','pageshow'])window.removeEventListener(key,resume)
+    }
+  },[failed,stop])
 
-  // Discard results for removed lines. No extra copy of a removed subscription URL is kept.
+  const loaded=!!results
   useEffect(()=>{
-    if(!results||!ready)return
-    const retained:Results=new Map()
-    for(const [url,result] of results)if(active.has(url))retained.set(url,result)
-    if(retained.size!==results.size){setResults(retained);return}
-    save(retained,'lineHealth').catch(()=>notify('未能保存线路检测结果'))
-  },[active,results,ready])
-  useEffect(()=>{
-    const current=running.current
-    if(current&&((current.id&&!feeds.has(current.id))||current.urls.some(url=>!active.has(url))))stop()
-  },[feeds,active])
+    if(!loaded||!ready)return
+    // Retain checkpoints of disabled feeds and editions paused in lite mode.
+    // Physically delete records for subscriptions removed by the viewer.
+    const keep=new Set(plan.urls)
+    for(const s of raw)for(const c of s.channels)for(const u of c.urls)keep.add(u)
+    const removed=[...results!.keys()].filter(url=>!keep.has(url))
+    if(!removed.length)return
+    setResults(old=>{
+      const copy=new Map(old)
+      for(const url of removed)copy.delete(url)
+      return copy
+    })
+    void saveInspections([],removed).catch(failed)
+  },[loaded,ready,raw,plan,failed])
 
-  async function run(id=''){
-    if(!results||!ready||running.current||document.hidden)return
-    if(!navigator.onLine){if(id)notify('请联网后再检测');return}
+  const record=useCallback((url:string,value:Result)=>{
+    setResults(old=>new Map(old).set(url,value))
+    void saveInspections([[url,value]]).catch(failed)
+  },[failed])
+  useEffect(()=>{
+    if(!results||!ready||!live.url||!plan.urls.has(live.url))return
+    const at=Date.now(),prior=results.get(live.url)
+    if(!prior||prior.ok)return
+    // Correct prior failures immediately. Do not create a viewing log of untested addresses.
+    record(live.url,{at,weekly:true,ok:true})
+  },[plan,live,results,ready,clock,record])
+
+  const queue=useMemo(()=>pending(plan.urls,results||new Map()),[plan,results,clock])
+  const done=plan.urls.size-queue.length
+  useEffect(()=>{
+    if(!results||!awake)return
+    let expires=Infinity
     const now=Date.now()
-    if(!id&&(!enabled||!hours||updating||
-      (lastAuto.current<=now&&now-lastAuto.current<hours*3600000)))return
-    const urls=batch(id?feeds.get(id)||[]:[...active],results,id?0:hours,now)
-    if(!urls.length)return
-    const controller=new AbortController()
-    running.current={controller,urls,id}
-    const update=(done:number)=>setProgress({id,done,total:urls.length})
-    update(0)
-    try{
-      const checked=await check(urls,(url,signal)=>get(url,false,signal),controller.signal,update)
-      const current=checked.get(live.current)
-      if(current&&!current.ok)checked.set(live.current,{...current,ok:true})
-      if(checked.size)setResults(previous=>new Map([...(previous||[]),...checked]))
-      if(!id&&!controller.signal.aborted)markCycle()
-    }finally{
-      running.current=null
-      setProgress(undefined)
+    for(const url of plan.urls){
+      const r=results.get(url)
+      if(r&&fresh(r,now))expires=Math.min(expires,r.at+week)
     }
+    if(!Number.isFinite(expires))return
+    const timer=window.setTimeout(()=>setClock(Date.now()),Math.max(50,expires-now+10))
+    return ()=>clearTimeout(timer)
+  },[plan,results,clock,awake])
+
+  function run(id:string){
+    if(!awake||!navigator.onLine){notify('请联网后再检测');return}
+    if(!ready||!results||manual||error)return
+    const count=pending(feeds.get(id)||[],results).length
+    if(!count){notify('这些线路在七天内已检测过');return}
+    stop()
+    setManual({id,total:Math.min(count,batchSize),done:0})
   }
+  function cancel(){stop();setManual(undefined)}
   useEffect(()=>{
-    localStorage.setItem('autoHealth',JSON.stringify(enabled))
-    if(!enabled||!hours){
-      if(running.current?.id==='')stop()
-      return
-    }
-    // Give due catalog updates a chance to finish first.
-    let pending=0
-    const tick=()=>{
-      clearTimeout(pending)
-      pending=window.setTimeout(()=>void run(),750)
-    }
-    tick()
-    const timer=window.setInterval(tick,60000)
-    window.addEventListener('resume',tick)
-    window.addEventListener('online',tick)
-    window.addEventListener('focus',tick)
-    document.addEventListener('visibilitychange',tick)
+    if(!ready||!results||!awake||error||updating||document.hidden||!navigator.onLine)return
+    if(!manual&&(!enabled||!live.url))return
+    const list=manual?pending(feeds.get(manual.id)||[],results):queue
+    const url=list.find(u=>u!==live.url)
+    if(!url){if(manual)setManual(undefined);return}
+    const controller=new AbortController()
+    checking.current=controller
+    const {signal}=controller
+    const now=Date.now()
+    const delay=live.url?Math.max(0,live.since+settleMs-now,last.current+gapMs-now):200
+    const timer=window.setTimeout(async()=>{
+      if(signal.aborted||document.hidden||!navigator.onLine)return
+      last.current=Date.now()
+      const result=await inspectRoute(url,plan.pages.has(url),signal,
+        (address,token)=>get(address,false,token),checkHeaders)
+      if(!result||signal.aborted||document.hidden||!navigator.onLine)return
+      last.current=Date.now()
+      record(url,manual?{...result,manual:true}:result)
+      if(manual)setManual(manual.done+1>=manual.total?undefined:{...manual,done:manual.done+1})
+    },delay)
     return ()=>{
-      clearTimeout(pending);clearInterval(timer)
-      window.removeEventListener('resume',tick)
-      window.removeEventListener('online',tick)
-      window.removeEventListener('focus',tick)
-      document.removeEventListener('visibilitychange',tick)
+      clearTimeout(timer);controller.abort()
+      if(checking.current===controller)checking.current=null
     }
-  },[enabled,hours,results,ready,feeds,updating])
-  return {enabled,setEnabled,feeds,results,run,progress,cancel,onPlayback}
+  },[enabled,manual,ready,results,awake,updating,error,queue,feeds,plan,live,record])
+  const total=plan.urls.size
+  const state=error?'无法保存，检测暂停':!loaded||!ready?'正在读取进度':!enabled?'已暂停':
+    done===total?'本周已完成':!awake?'等待联网':updating?'等待更新完成':!live.url?'等待播放':queue.length===1&&queue[0]===live.url?'等待换台':'低速检测'
+  return {enabled,setEnabled,feeds,results,onPlayback,run,progress:manual,cancel,state,done,total,error}
 }

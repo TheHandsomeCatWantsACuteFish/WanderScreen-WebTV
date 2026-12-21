@@ -15,7 +15,7 @@ const national=[
 ]
 const satellite:Record<string,string>={
   北京:'600002309',天津:'600152137',河北:'600002493',山西:'600190407',内蒙古:'600190401',
-  辽宁:'600002505',吉林:'600190405',黑龙江:'600002498',东方:'600002483',江苏:'600002521',
+  辽宁:'600002505',吉林:'610007058',黑龙江:'600002498',东方:'600002483',江苏:'600002521',
   浙江:'600002520',安徽:'600002532',东南:'600002484',江西:'600002503',山东:'600002513',
   河南:'600002525',湖北:'600002508',湖南:'600002475',广东:'600002485',广西:'600002509',
   海南:'600002506',重庆:'600002531',四川:'600002516',贵州:'600002490',云南:'600190402',
@@ -27,21 +27,51 @@ const standard:Record<string,string>={
   '10':'教育','11':'文化','13':'新闻','14':'少儿','15':'音乐','16':'体育'
 }
 const pages:Record<string,string>={'5+':'cctv5plus','9':'cctvjilu','14':'cctvchild'}
+// Seed verified station pages even before the WebViewTV directory has synced.
+// Never download player settings or javascript from a channel catalog.
+const provincePages:Record<string,string>={
+  山西:'https://apphhplushttps.sxrtv.com//television/live_wap_650.html',
+  内蒙古:'https://www.nmtv.cn/liveTv',
+  贵州:'https://www.gzstv.com/tv/ch01',
+  河北:'https://www.hebtv.com/19/19js/st/xdszb/index.shtml?index=0',
+  东方:'https://live.kankanews.com/huikan?id=1',
+  江苏:'https://live.jstv.com/',
+  浙江:'https://www.cztv.com/liveTV/101',
+  东南:'https://live.fjtv.net/setv/',
+  江西:'https://www.jxntv.cn/live/#/',
+  河南:'https://static.hntv.tv/kds/',
+  广东:'https://m.gdtv.cn/tvChannelDetail/43',
+  广西:'https://tv.gxtv.cn/channel/channelivePlay_e7a7ab7df9fe11e88bcfe41f13b60c62.html',
+  深圳:'https://www.sztv.com.cn/pindao/index.html?liveId=AxeFRth'
+}
+// A secondary page stays behind the working primary even on a fresh install.
+const otherPages:Record<string,string>={
+  吉林:'https://www.jlntv.cn/tv',山东:'https://v.iqilu.com/live/sdtv/',
+  安徽:'https://www.ahtv.cn/folder9000/folder20193?channelIndex=0'
+}
+export const satellitePage=(name:string)=>provincePages[name.replace(/卫视$/,'')]
+export function currentStationPage(url:string){
+  return url==='https://www.yangshipin.cn/tv/home?pid=600190405'
+    ?'https://www.yangshipin.cn/tv/home?pid='+satellite.吉林:url
+}
 export const official:Source={
   id:officialId,name:'央视与卫视官网',url:'',updated:0,channels:[
     ...national.map(([num,title],i)=>({id:'CCTV'+num+'.cn',country:'CN',name:'CCTV-'+num+' '+title,code:num,
-      pages:['https://www.yangshipin.cn/tv/home?pid='+cctvPid[i]],
+      pages:['https://www.yangshipin.cn/tv/home?pid='+cctvPid[i],...(num==='6'?['https://www.1905.com/cctv6/live/']:[])],
       group:'央视',groups:['央视',standard[num]||'综合'],urls:[],
       website:'https://tv.cctv.com/live/'+(pages[num]||'cctv'+num)+'/'})),
     ...Object.entries(satellite).map(([area,pid])=>({id:area+'卫视.cn',country:'CN',name:area+'卫视',
-      group:'卫视',groups:['卫视','综合'],urls:[],website:'https://www.yangshipin.cn/tv/home?pid='+pid}))
+      group:'卫视',groups:['卫视','综合'],urls:[],website:'https://www.yangshipin.cn/tv/home?pid='+pid,
+      ...(provincePages[area]?{pages:[provincePages[area],...(area==='河南'?['https://www.hndyjyfw.gov.cn/livePlay.html?u=1']:[])]}:otherPages[area]?{pages:[otherPages[area]]}:{})}))
   ]
 }
 
 const localized:Record<string,string>={
+ CCTV5Plus:'CCTV-5+ 体育赛事',CGTNSpanish:'CGTN-Español',CGTNFrench:'CGTN-Français',
+ CGTNArabic:'CGTN-العربية',CGTNRussian:'CGTN-Русский',
  AnhuiTV:'安徽卫视',HebeiTV:'河北卫视',GuangdongSatelliteTV:'广东卫视',GuizhouTV:'贵州卫视',
  YunnanSatelliteTV:'云南卫视',ShenzhenSatelliteTV:'深圳卫视',XinjiangTV1:'新疆卫视',
- XizangTVChinese:'西藏卫视',NeiMonggolTV:'内蒙古卫视',CCTV6:'CCTV-6 电影',CCTV9:'CCTV-9 纪录',
+ XizangTVChinese:'西藏卫视',NeiMonggolTV:'内蒙古蒙古语卫视',CCTV6:'CCTV-6 电影',CCTV9:'CCTV-9 纪录',
  CCTV4America:'CCTV-4 中文国际（美洲）',CCTV4Europe:'CCTV-4 中文国际（欧洲）',
  DragonTVInternational:'东方卫视国际版',AnshunComprehensiveNewsChannel:'安顺新闻综合',
  JilinCityChannel:'吉林都市',JilinLifestyleChannel:'吉林生活',JilinMovieChannel:'吉林影视',
@@ -49,8 +79,14 @@ const localized:Record<string,string>={
  JiangxiCityChannel:'江西都市',JiangxiMovieChannel:'江西影视',JiangxiPublicAgricultureChannel:'江西公共农业',
  NanchangNewsGeneralistChannel:'南昌新闻综合',HunanEconomyChannel:'湖南经视',BaichengTV:'白城电视台'
 }
+const stationNames:Record<string,string>={
+  乌兰察布新闻:'乌兰察布新闻综合',内蒙农牧:'内蒙古农牧',内蒙少儿:'内蒙古少儿',内蒙文体:'内蒙古文体娱乐',
+  内蒙经济:'内蒙古经济生活',内蒙新闻:'内蒙古新闻综合',蒙语卫视:'内蒙古蒙古语卫视',蒙语文化:'内蒙古蒙语文化',
+  呼市新闻综合:'呼和浩特新闻综合',巴彦淖尔新闻:'巴彦淖尔新闻综合',鄂尔多斯新闻:'鄂尔多斯新闻综合'
+}
 const keyOf=(ch:Channel)=>ch.id.split('.cn')[0]
 export function localName(ch:Channel){
+  if(Object.prototype.hasOwnProperty.call(stationNames,ch.name)&&ch.urls.some(u=>u.startsWith('https://livestream-bt.nmtv.cn/')))return stationNames[ch.name]
   const id=keyOf(ch)
   return Object.prototype.hasOwnProperty.call(localized,id)?localized[id]:ch.name
 }
@@ -123,4 +159,19 @@ export function includeChina(list:Source[],snapshot:Record<string,Channel[]>){
     if(!result.some(s=>s.id===feed.id)) result.push({...feed,updated:0,disabled,channels:snapshot[feed.id]||[]})
   }
   return result
+}
+
+export const mainlandTypes=['中央台','省级卫视','地方卫视'] as const
+export type MainlandType=typeof mainlandTypes[number]
+// Use the broadcaster, not the programme genre. City stations such as Shenzhen
+// stay with other local channels, and names like 浙江国际 are not 浙江卫视.
+const provinceNames=Object.keys(satellite).filter(name=>name!=='深圳')
+export function mainlandType(ch:Pick<Channel,'name'|'id'>):MainlandType{
+  const name=ch.name.normalize('NFKC').replace(/[\s·_-]/g,'').replace(/衞|衛/g,'卫').replace(/視/g,'视')
+  if(/^(?:CCTV|CGTN|CETV|央视|中央电视台|中央广播电视总台|中国教育电视台|中国国际电视台)/i.test(name)
+    ||/^(?:CCTV|CGTN|CETV)[^.]*\.cn(?:@|$)/i.test(ch.id))return '中央台'
+  if(provinceNames.some(p=>name.includes(p+'卫视'))||
+    /^(?:上海东方|福建东南|上海|福建|海南旅游|旅游|西藏藏语|内蒙古蒙古语|安多|农林|大湾区|广东大湾区|海峡|康巴|黑龙江龙视)卫视/.test(name))
+    return '省级卫视'
+  return '地方卫视'
 }

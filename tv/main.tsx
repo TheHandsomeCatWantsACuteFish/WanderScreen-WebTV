@@ -1,20 +1,25 @@
+import {origin,hostname} from '../src/provenance'
+import {clearLines,preferredLine} from '../src/routeMemory'
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {flushSync} from 'react-dom'
 import {createRoot} from 'react-dom/client'
 import {Check,ChevronDown,ChevronRight,Globe2,Heart,History,House,Grid3X3,Pause,Play,Radio,Search,Settings,Signal,SlidersHorizontal} from 'lucide-react'
-import {useLibrary,useLocal,useCatalog} from '../src/library'
+import {useLibrary,useLocal} from '../src/library'
+import {allUnavailable} from '../src/weekly'
+import {mainlandTypes} from '../src/mainland'
 import {chinaRegions,countryOptions,labelNation,labelRegion,type Item} from '../src/global'
 import {mobile,update} from '../src/platform'
 import {webUrl} from '../src/playlist'
 import {mirrorRoot} from '../src/delivery'
 import {durationName,durations,sizes,sizing,useViewer} from '../src/viewer'
-import {searchMatch,recentCheck,searchTerms,pageLabel} from '../src/tuning'
+import {lineLabel} from '../src/tuning'
+import {searchChannels,nextChannel} from '../src/browse'
 import {clamp,keys,step,windowStart,type Field} from './remote'
 import {usePlayer} from './player'
 import {settings,choice,type Panel,type SettingsPage} from './settings'
 import './style.css'
 
-type Page=SettingsPage|'fit'|'sleep'|'clearHistory'|'country'|'region'|'genre'|'quick'|'lines'
+type Page=SettingsPage|'fit'|'sleep'|'clearHistory'|'country'|'region'|'tier'|'genre'|'quick'|'lines'
 type Focus='head'|'filter'|'list'|'actions'
 const tabs=['电视直播','我的收藏','最近观看','选号','搜索','设置']
 const icons=[House,Heart,History,Grid3X3,Search,Settings]
@@ -33,12 +38,13 @@ function App(){
     hideMessage.current=window.setTimeout(()=>setMessage(''),2300)
   }
   const lib=useLibrary(notify)
-  const {all,map}=useCatalog(lib.list)
+  const {all,map}=lib.catalog
   const [faves,setFaves]=useLocal<string[]>('favorites',[])
   const [history,setHistory]=useLocal<string[]>('history',[])
   const [recent,setRecent]=useState<string[]>([])
   const [record,setRecord]=useLocal('record',true)
   const [autoplay,setAutoplay]=useLocal('tvAutoplay',false)
+  const [skipRed,setSkipRed]=useLocal('skipRed',false)
   const [reverse,setReverse]=useLocal('tvReverse',false)
   const favSet=useMemo(()=>new Set(faves),[faves])
   const saved=(item:Item)=>item.aliases.some(k=>favSet.has(k))
@@ -66,6 +72,7 @@ function App(){
   const [cursor,setCursor]=useState(0)
   const [country,setCountry]=useState('')
   const [region,setRegion]=useState('')
+  const [tier,setTier]=useState('')
   const [genre,setGenre]=useState('')
   const [query,setQuery]=useState('')
   const [drawer,setDrawer]=useState(false)
@@ -85,11 +92,9 @@ function App(){
     if(!tab)return all
     return Array.from(new Set((tab===1?faves:recent).map(uid=>map.get(uid)).filter((i):i is Item=>!!i)))
   },[all,map,tab,recent,faves])
-  const searched=useMemo(()=>{
-    const terms=searchTerms(query)
-    return terms.length?base.filter(c=>searchMatch(c.indexText,c.number,terms)):base
-  },[base,query])
-  const located=useMemo(()=>country?searched.filter(c=>c.nation===country&&(!region||c.region===region)):searched,[searched,country,region])
+  const searched=useMemo(()=>searchChannels(base,query),[base,query])
+  const regional=useMemo(()=>country?searched.filter(c=>c.nation===country&&(!region||c.region===region)):searched,[searched,country,region])
+  const located=useMemo(()=>tier?regional.filter(c=>c.mainlandType===tier):regional,[regional,tier])
   const choices=useMemo(()=>genre?located.filter(c=>c.categories.includes(genre)):located,[located,genre])
   const index=clamp(cursor,choices.length)
   const focus=choices[index]
@@ -108,6 +113,7 @@ function App(){
   const filters:{name:string;key:Page}[]=[{name:country?labelNation(country):'全部国家',key:'country'}]
   if(country==='cn')filters.push({name:region?labelRegion(region):'全部地区',key:'region'})
   filters.push({name:genre||'全部类别',key:'genre'})
+  if(country==='cn'&&region==='cn')filters.push({name:tier||'大陆分组',key:'tier'})
   const filterAt=clamp(filter,filters.length)
   const narrowed=!!(query||country||genre)
   const onAir=full&&!drawer
@@ -117,6 +123,7 @@ function App(){
   const paused=current?.status==='paused'
   const failed=current?.status==='failed'
   const waiting=current?.status==='loading'
+  const canAdvance=waiting&&current.at+1<current.plan.length
   const lineText=line?'线路 '+(line.index+1)+' / '+active!.urls.length:''
   const status=failed?(current.interrupted?'连接中断，等待网络恢复':'暂时无法播放'):paused?'已暂停':waiting?(current.at?'正在切换线路':'正在连接'):'直播中'
   const controlText=failed?'重试':paused?'继续播放':'暂停'
@@ -129,7 +136,7 @@ function App(){
     hudTimer.current=window.setTimeout(()=>setHud(false),3600)
   }
   function clear(){
-    setCountry('');setRegion('');setGenre('');setQuery('');setFilter(0);setCursor(0)
+    setCountry('');setRegion('');setTier('');setGenre('');setQuery('');setFilter(0);setCursor(0)
   }
   function home(){
     setFull(false);setDrawer(false);setStack([]);setArea('list')
@@ -195,18 +202,14 @@ function App(){
     const base=zapping||playing
     let n=base?choices.indexOf(base):-1
     if(n<0)n=index-delta
-    for(let i=0;i<choices.length;i++){
-      n=pos(n+delta,choices.length)
-      const item=choices[n]
-      if(!item.urls.length)continue
-      setCursor(n)
-      if(!repeat)return watch(item)
-      clearTimeout(tuneTimer.current)
-      setZapping(item)
-      tuneTimer.current=window.setTimeout(()=>watch(item),220)
-      return
-    }
-    notify('此列表仅有官网入口，请按确定选择')
+    n=nextChannel(choices,n,delta,skipRed,lib.health.results)
+    if(n<0)return notify('请从列表中手动选台')
+    const item=choices[n]
+    setCursor(n)
+    if(!repeat)return watch(item)
+    clearTimeout(tuneTimer.current)
+    setZapping(item)
+    tuneTimer.current=window.setTimeout(()=>watch(item),220)
   }
   function byNumber(value:string){
     clearTimeout(digitTimer.current);setDigits('')
@@ -232,35 +235,39 @@ function App(){
     if(key==='sleep')return {title:'定时停止',note:'切换频道后继续计时。到时只停止应用内直播，不关闭电视。',entries:durations.map(m=>
       choice(durationName(m),()=>{viewer.sleep(m);pop();notify(m?'已设置 '+durationName(m)+'后停止':'定时已关闭')},'',viewer.minutes===m))}
     if(key==='clearHistory')return {title:'清空观看记录',entries:[choice('取消',pop),
-      choice('确认清空',()=>{setHistory([]);setRecent([]);pop();notify('已清空观看记录')})]}
+      choice('确认清空',()=>{clearLines();setHistory([]);setRecent([]);pop();notify('已清空观看记录')})]}
     const screenControls=[
       choice('画面比例',()=>open('fit'),sizing[viewer.fit]),
       choice('定时停止',()=>open('sleep'),viewer.minutes?'剩余 '+durationName(viewer.minutes):'关闭')
     ]
-    if(key==='country'||key==='region'||key==='genre'){
+    if(key==='country'||key==='region'||key==='genre'||key==='tier'){
       const pick=(value:string)=>{
-        if(key==='country'){setCountry(value);setRegion('')}
-        if(key==='region')setRegion(value)
+        if(key==='country'){setCountry(value);setRegion('');setTier('')}
+        if(key==='region'){setRegion(value);setTier('')}
+        if(key==='tier')setTier(value)
         if(key==='genre')setGenre(value)
         setCursor(0);setArea('list');pop()
       }
       const options=key==='country'?countryOptions(searched):
+        key==='tier'?mainlandTypes.map(value=>({name:value,value,count:regional.filter(c=>c.mainlandType===value).length})):
         key==='region'?chinaRegions.map(value=>({name:labelRegion(value),value,count:searched.filter(c=>c.region===value).length})):
         (()=>{
           const counts=new Map<string,number>()
           for(const c of located)for(const g of c.categories)counts.set(g,(counts.get(g)||0)+1)
           return Array.from(counts,([name,count])=>({name,value:name,count})).sort((a,b)=>b.count-a.count)
         })()
-      const selected=key==='country'?country:key==='region'?region:genre
-      const title=key==='country'?'国家':key==='region'?'中国地区':'类别'
+      const selected=key==='country'?country:key==='region'?region:key==='tier'?tier:genre
+      const title=key==='country'?'国家':key==='region'?'中国地区':key==='tier'?'大陆分组':'类别'
       return {title,entries:[choice(key==='region'?'全部地区':'全部'+title,()=>pick(''),'',!selected),
         ...options.map(o=>choice(o.name,()=>pick(o.value),o.count+' 台',selected===o.value))]}
     }
-    if(key==='lines'&&active)return {title:'选择线路',entries:active.urls.map((url,i)=>{
-      const ok=recentCheck(url,lib.health.results)
-      return choice('线路 '+(i+1),()=>{player.tune(active,i);setStack([]);reveal()},
-        active.pages?.includes(url)?'内嵌 · '+pageLabel(url):ok===undefined?'未检测':ok?'检测通过':'近期异常',line?.index===i)
+    if(key==='lines'&&active){
+      const last=record?preferredLine(active):undefined
+      return {title:'选择线路',entries:active.urls.map((url,i)=>{
+      return choice('线路 '+(i+1)+(url===last?' · 上次播放':''),()=>{player.tune(active,i);setStack([]);reveal()},
+        lineLabel(url,!!active.pages?.includes(url),lib.health.results),line?.index===i)
     }),note:'播放失败时自动尝试其他线路。'}
+    }
     if(key==='quick'&&featured){
       const item=featured
       return {title:item.name,entries:[
@@ -276,15 +283,18 @@ function App(){
         ...(active?[choice('停止播放',stopViewing)]:[])
       ]}
     }
-    const result=settings(key as SettingsPage,lib,feedId,autoplay,setAutoplay,reverse,setReverse,open,pop,edit,notify)
+    const result=settings(key as SettingsPage,lib,feedId,record&&autoplay,value=>{if(value&&!record)notify('请先开启记录最近观看');else setAutoplay(value)},reverse,setReverse,open,pop,edit,notify)
     if(key==='settings')result.entries.push(...screenControls,
-      choice('记录最近观看',()=>setRecord(!record),record?'已开启':'已关闭'),
-      choice('清空观看记录',()=>open('clearHistory'),history.length+' 条'))
+      choice('记录最近观看',()=>{if(record){clearLines();setAutoplay(false)}setRecord(!record)},record?'已开启':'已关闭'),
+      choice('清空观看记录',()=>open('clearHistory'),history.length+' 条'),
+      choice('换台时跳过标红频道',()=>setSkipRed(!skipRed),skipRed?'已开启':'已关闭'))
     return result
-  },[viewer.fit,viewer.minutes,history,record,page?.key,active,playing,featured,prev,feedId,favSet,controlText,line,lib.list,lib.busy,lib.health.progress,
-     lib.health.enabled,lib.health.results,lib.delivery,lib.interval,lib.lite,autoplay,reverse,located,searched,country,region,genre])
+  },[viewer.fit,viewer.minutes,history,record,page?.key,active,playing,featured,prev,feedId,favSet,controlText,isLive,line,lib.list,lib.busy,lib.health.progress,
+     lib.health.enabled,lib.health.state,lib.health.done,lib.health.total,lib.health.results,lib.delivery,lib.interval,lib.lite,autoplay,reverse,skipRed,located,regional,searched,country,region,tier,genre])
   const options=panel?.entries||[]
   const pointer=clamp(page?.at===-1?options.findIndex(o=>o.selected):page?.at||0,options.length)
+  const focusedUrl=page?.key==='lines'&&active?.urls[pointer]
+  const details=focusedUrl&&active?origin(active,focusedUrl):undefined
   const top=windowStart(pointer,options.length,7)
   function handle(key:string,repeat=0){
     if(!lib.ready){if(key==='back')mobile?.transport('exit');return}
@@ -348,6 +358,8 @@ function App(){
     if(key==='next'||key==='prev')return jump(key==='next'?1:-1,repeat)
     if(onAir){
       if(key==='up'||key==='down')jump((key==='up'?-1:1)*(reverse?-1:1),repeat)
+      else if(key==='right'&&canAdvance){player.nextLine();reveal()}
+      else if(key==='ok'&&failed&&playing)watch(playing)
       else if(key==='right')open('quick')
       else if(key==='ok'||key==='left'||key==='pageDown'||key==='pageUp'){
         setDrawer(true);setArea('list')
@@ -393,6 +405,7 @@ function App(){
       }else if(delta)setCursor(clamp(index+delta,choices.length))
       else if(key==='ok'){
         if(focus)watch(focus)
+        else if(narrowed&&tab)clear()
         else if(narrowed||tab)chooseTab(0)
         else open('feeds')
       }
@@ -408,7 +421,7 @@ function App(){
   useEffect(()=>{
     if(!lib.ready||initialised.current)return
     initialised.current=true
-    const item=map.get(history[0])
+    const item=record?history.map(id=>map.get(id)).find(c=>c?.urls.length):undefined
     if(item){locate(item);if(autoplay&&item.urls.length)watch(item)}
   },[lib.ready])
   useEffect(()=>{
@@ -453,30 +466,30 @@ function App(){
         <strong>{query?'搜索 · '+query:tab?tabs[tab]:narrowed?'筛选结果':'全部频道'}</strong>
         <small>{choices.length?index+1:0} / {choices.length}</small>
       </div>
-      <div className="filters">{filters.map(({name,key},i)=>
+      <div className={filters.length===4?'filters mainland':'filters'}>{filters.map(({name,key},i)=>
         <span key={key} className={'filter'+marked('filter',i)}><b>{name}</b><ChevronDown/></span>
       )}</div>
       <div className="channels">
         {!choices.length&&<div className={'empty'+marked('list')}>
           {narrowed?'没有匹配的频道':tab===1?'暂无收藏，长按确定即可收藏':tab===2?'还没有观看记录':'暂时没有频道'}
-          <small>确定 · {narrowed||tab?'返回全部频道':'管理电视源'}</small>
+          <small>确定 · {narrowed&&tab?'清除筛选':narrowed||tab?'返回全部频道':'管理电视源'}</small>
         </div>}
         {choices.slice(start,start+rows).map((c,i)=>
           <div className={'channel'+marked('list',start+i)+(c===playing?' active':'')} key={c.uid}>
             <span className="number">{fmt(c.number)}</span>
-            <b>{c.name}</b>
+            <b className={allUnavailable(c,lib.health.results)?'unavailable':undefined}>{c.name}</b>
             {saved(c)&&<Heart className="loved"/>}
-            {c.pages?.includes(c.urls[0])&&<em>内嵌</em>}
+            {c.urls.length>1?<em>{c.urls.length} 线</em>:c.pages?.includes(c.urls[0])&&<em>内嵌</em>}
             {c===playing?<Signal/>:<small>{c.country}</small>}
           </div>)}
       </div>
     </div>
   }
   function hints(){
-    return <footer><span><kbd>↑ ↓</kbd>{vertical}</span><span><kbd>确定</kbd>{onAir?'频道列表':focus&&!focus.urls.length&&area==='list'?'打开官网':hint}</span>
+    return <footer><span><kbd>↑ ↓</kbd>{vertical}</span><span><kbd>确定</kbd>{onAir?(failed?'重试播放':'频道列表'):focus&&!focus.urls.length&&area==='list'?'打开官网':hint}</span>
       {(area==='list'||onAir||area==='actions')&&<span><kbd>长按确定</kbd>收藏</span>}
       {!onAir&&area==='list'&&<span><kbd>←</kbd>播放操作</span>}
-      <span><kbd>{onAir||area==='list'?'→':'← →'}</kbd>{onAir?'播放菜单':area==='list'?'筛选':'移动'}</span>
+      <span><kbd>{onAir||area==='list'?'→':'← →'}</kbd>{onAir?(canAdvance?'换一条':'播放菜单'):area==='list'?'筛选':'移动'}</span>
       <span><kbd>返回</kbd>{drawer?'收起列表':full?'回到首页':area!=='list'?'回到列表':narrowed?'清除筛选':tab?'全部频道':'退出'}</span>
     </footer>
   }
@@ -486,7 +499,7 @@ function App(){
       {current&&!isLive&&<div className={'state '+(failed?'failed':'')}>
         {paused?<Pause fill="currentColor"/>:waiting?<i/>:<Radio/>}
         <span>{status}</span>
-        {full&&<small>{failed?'按右键重试或选择线路，按上下键换台':paused?'按右键打开播放菜单':lineText}</small>}
+        {full&&<small>{failed?(current.issue||'播放失败')+' · 确定重试，右键选线路':paused?'按右键打开播放菜单':lineText+(canAdvance?' · 按右键换一条':'')}</small>}
       </div>}
     </div>
     {!lib.ready?<div className="splash"><img src="./logo.png"/>此时天涯</div>:
@@ -495,7 +508,7 @@ function App(){
       <section>
         <div className="detail"><div className="video-gap"/>
           {featured&&<>
-            <div className="title"><strong>{featured.name}</strong>{isLive&&<em>直播</em>}</div>
+            <div className="title"><strong className={allUnavailable(featured,lib.health.results)?'unavailable':undefined}>{featured.name}</strong>{isLive&&<em>直播</em>}</div>
             <div className="byline">{[fmt(featured.number),featured.country,featured.group,current?lineText:featured.urls.length?featured.urls.length+' 条线路':'官方网页',current?.quality?current.quality+'p':''].filter(Boolean).join('   ·   ')}</div>
             <div className="actions">
               <span className={marked('actions',0)}>{!featured.urls.length?<Globe2/>:<Play fill="currentColor"/>}
@@ -530,7 +543,7 @@ function App(){
         <div key={top+i} className={'option'+(pointer===top+i?' focus':'')}>
           <b>{o.label}</b><small>{o.detail}</small>{o.selected?<Check/>:<ChevronRight/>}
         </div>)}</div>
-      {panel.note&&<div className="note">{panel.note}</div>}
+      {panel.note&&<div className="note">{details&&focusedUrl?<>{details.source} · {details.mode}<br/>{hostname(focusedUrl)}</>:panel.note}</div>}
       <div className="drawer-hint">↑ ↓ 选择　　确定 确认　　返回 上一级</div>
     </aside></div>}
     {digits&&pad===undefined&&<div className="digits">{digits}</div>}

@@ -1,6 +1,6 @@
 import {webUrl, type Source} from './playlist'
 
-export type Result={ok:boolean;at:number}
+export type Result={ok:boolean;at:number;weekly?:boolean;manual?:boolean;uncertain?:boolean}
 export type Results=Map<string,Result>
 type FetchManifest=(url:string,signal:AbortSignal)=>Promise<{text:string;base:string}>
 export const batchSize=48
@@ -17,10 +17,11 @@ export function lines(source:Source){
 
 // Probe only manifests. Never fetch a video segment, key or tracking URL from a media playlist.
 export async function probe(url:string,read:FetchManifest,signal:AbortSignal){
-  for(let depth=0;depth<2&&!signal.aborted;depth++){
-    const {text,base}=await read(url,signal)
+  if(signal.aborted)return false
+  const variants=new Set<string>()
+  function inspect(text:string,base:string,master:boolean){
     const rows=text.trim().split(/\r\n?|\n/).map(line=>line.trim()).filter(Boolean)
-    if(rows[0]!=='#EXTM3U')return false
+    if(rows[0]!=='#EXTM3U'||rows.some(row=>/^#EXT-X-(?:ENDLIST$|PLAYLIST-TYPE:\s*VOD$)/i.test(row)))return false
     const media=rows.some(row=>/^#EXT-X-TARGETDURATION:\s*[1-9]\d*$/.test(row))
     let pending=''
     for(const row of rows){
@@ -28,14 +29,25 @@ export async function probe(url:string,read:FetchManifest,signal:AbortSignal){
       else if(/^#EXTINF:\s*\d+(?:\.\d*)?,/.test(row))pending='segment'
       else if(!row.startsWith('#')&&pending){
         const resolved=webUrl(row,base)
-        if(!resolved)return false
-        if(pending==='segment')return media
-        if(url===resolved || (base.startsWith('https:') && !resolved.startsWith('https:')))return false
-        url=resolved
-        break
+        const valid=resolved&&(!base.startsWith('https:')||resolved.startsWith('https:'))
+        if(pending==='segment')return !!valid&&media
+        if(master&&valid&&resolved!==url&&resolved!==base)variants.add(resolved)
+        if(variants.size===2)break
+        pending=''
       }
     }
-    if(pending!=='variant'||url===base)return false
+    return false
+  }
+  const root=await read(url,signal)
+  if(signal.aborted)return false
+  if(inspect(root.text,root.base,true))return true
+  // A retired bitrate should not invalidate a working stream. No nested masters.
+  for(const address of variants){
+    if(signal.aborted)return false
+    try{
+      const child=await read(address,signal)
+      if(!signal.aborted&&inspect(child.text,child.base,false))return true
+    }catch{/* The next distinct variant may still be live. */}
   }
   return false
 }

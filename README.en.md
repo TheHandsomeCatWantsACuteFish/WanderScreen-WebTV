@@ -7,7 +7,8 @@
 <p align="center"><a href="README.md">简体中文</a> · English</p>
 
 <p align="center">
-  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/latest"><strong>Download the latest release</strong></a> ·
+  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11"><strong>Download Android TV</strong></a> ·
+  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/v0.8.7"><strong>Download mobile and Windows</strong></a> ·
   <a href="docs/guide.md">User guide</a> ·
   <a href="docs/tv.md">TV remote</a> ·
   <a href="docs/mirror.md">Playlist mirrors</a> ·
@@ -16,6 +17,12 @@
 
 **WanderScreen** is a free, open-source live TV player for Android phones and tablets, Windows and Android TV. No account is required. The app stores subscriptions, favorites, viewing history and program guides on your device. It inserts no ads. Broadcasters may include advertising.
 
+## Android TV 0.3.11
+
+[Download the TV APK](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/download/tv-v0.3.11/WanderScreen-TV-0.3.11.apk) · [Release notes and checksum](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11) · [TV guide](docs/tv.md)
+
+If the app stays on the logo, press Menu on the remote during startup. The app also tries to open compatibility mode automatically if the home screen has not loaded after about 10 seconds. This mode uses bundled direct streams. Your favorites and subscriptions remain in the full interface. This update also fixes playback after backgrounding, rapid pause and resume commands, and unwanted stream changes after pressing Play again.
+
 ## Playback recheck in six countries
 
 **We confirmed playback for 28 more channels.** Twenty-seven channels that originally had one stream received a working backup. RTHK TV 31 in Hong Kong, China played again on its existing streams.
@@ -23,7 +30,7 @@
 - We followed up on 539 unresolved channels from the [previous review](docs/verification-0.8.8.md) in China (including Hong Kong, Macao and Taiwan), the UK, the US, Australia, Canada and New Zealand. Of these, 484 originally had just one stream.
 - We verified 24 US community channels plus Tonghua News in mainland China, Sooriyan TV in Canada and Channel 200 in New Zealand. Each new stream was tested separately on Windows. Existing streams were retained. Within the selected countries, 511 channels remain unconfirmed, including 457 from the single-stream group.
 - Across all rounds, 174 of the original 992 channels have played at least once. Playback remains unconfirmed for 818. Location, network and broadcast hours affect availability.
-- The changes are in the main branch for Android and Windows 0.8.9 and Android TV 0.3.9. The download table below lists published builds.
+- These streams are included in the Android and Windows 0.8.9 source and the Android TV 0.3.11 release. See the download table for published builds.
 
 [Playback evidence and sources](docs/verification-0.8.9.md) · [539-channel CSV](docs/recheck-0.8.9.csv) · [Bundled channel counts](docs/coverage.md) · [Earlier 992-channel CSV](docs/recheck-0.8.8.csv)
 
@@ -42,11 +49,11 @@
 | --- | --- | --- |
 | Android 8.0+ phone or tablet | 0.8.7 | Tap to play. Swipe up or down in full screen to change channels. Lock the screen to prevent accidental taps. |
 | Windows 10 / 11 x64 | 0.8.7 | ↑ ↓ change channel, ← → adjust volume, R switches streams, L returns to the previous channel, Ctrl + F searches. |
-| Android TV 8.0+ | 0.3.7 | Use the D-pad to browse. Press OK for full screen, hold OK to favorite. Press Right while connecting to switch streams or during playback to open the menu. |
+| Android TV 8.0+ | [0.3.11](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11) | Use the D-pad to browse. Press OK for full screen, hold OK to favorite. Press Right while connecting to switch streams or during playback to open the menu. |
 
 Open **Assets** in [GitHub Releases](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases). Choose the file ending in `-Android.apk` for phones and tablets, the APK starting with `WanderScreen-TV-` for TV, or `-Windows-x64.zip` for Windows. Extract the entire ZIP before launching `此时天涯-webTV.exe`. APKs use a preview certificate. The Windows portable build is unsigned.
 
-Android requires a recent system WebView. The TV app needs a compatible Android TV launcher. You can install both Android apps on one device. Each keeps its own data. The interface and linked guides are primarily in Chinese.
+The mobile app and full TV interface use the system WebView. TV compatibility mode plays bundled direct streams without WebView. The TV app needs a compatible Android TV launcher. You can install both Android apps on one device. Each keeps its own data. The interface and linked guides are primarily in Chinese.
 
 ## Browse and play
 

@@ -43,7 +43,7 @@ export function origin(item:Station,url:string):Origin{
   return item.origins?.[url]||{source:item.pages?.includes(url)?'电视台网页':'内置直连',mode:'随版本更新'}
 }
 function valid(seed:string,url:string){
-  if(url.length>512||!/^https:\/\/[a-z\d.-]+\/[^?#\\|\s]+\.m3u8$/i.test(url))return false
+  if(typeof url!=='string'||url.length>512||!/^https:\/\/[a-z\d.-]+\/[^?#\\|\s]+\.m3u8$/i.test(url))return false
   if(/\/(?:proxy|private|vod|replay|catchup|relay)\/|%2f|%5c|\.\./i.test(url))return false
   return !!hostname(seed)&&hostname(url)===hostname(seed)
 }

@@ -17,6 +17,8 @@ type Session={
   recorded:boolean
   interrupted?:boolean
   retried?:boolean
+  restartOnPlay?:boolean
+  pausePending?:boolean
   issue?:string
 }
 
@@ -56,7 +58,7 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
       return
     }
     const request=++sequence.current
-    show({...s,at,request,interrupted:false,quality:0,status:'loading'})
+    show({...s,at,request,interrupted:false,restartOnPlay:false,pausePending:false,quality:0,status:'loading'})
     const url=s.plan[at].url
     const web=s.item.pages?.includes(url)
     watchdog(request,web)
@@ -70,22 +72,32 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
     const plan=playOrder(item.urls,health.results,first,preferredLine(item))
     attempt({item,plan,at:0,request:0,quality:0,recorded:false,status:'loading'},0)
   }
+  function pause(s:Session,pausePending=false){
+    clearTimeout(timeout.current)
+    health.onPlayback('')
+    show({...s,status:'paused',pausePending})
+  }
   function signal(id:number,kind:string,data:number){
     let s=active.current
     if(!s||s.request!==id||s.status==='failed')return
     if(kind==='quality')return show({...s,quality:data})
+    // Pause and play may arrive in the same frame. Ignore the acknowledgement
+    // for the old command when the viewer has already asked to resume.
+    if(kind==='paused'&&s.pausePending)return show({...s,pausePending:false})
+    if(s.status==='paused'){
+      // A delayed frame or network error must never undo a deliberate pause.
+      if(kind==='playing')mobile?.transport('pause')
+      if(['network','ended','error','unavailable'].includes(kind))show({...s,restartOnPlay:true})
+      return
+    }
     if(kind==='playing'){
       clearTimeout(timeout.current)
       if(!s.recorded)record(s.item)
       rememberLine(s.plan[s.at].url)
       health.onPlayback(s.plan[s.at].url)
-      return show({...s,status:'playing',recorded:true})
+      return show({...s,status:'playing',recorded:true,pausePending:false})
     }
-    if(kind==='paused'){
-      health.onPlayback('')
-      clearTimeout(timeout.current)
-      return show({...s,status:'paused'})
-    }
+    if(kind==='paused')return pause(s)
     if(kind==='loading'){
       if(s.status!=='loading'){
         health.onPlayback('')
@@ -95,14 +107,14 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
       return
     }
     if(!['network','timeout','ended','error','unavailable'].includes(kind))return
-    if(s.status!=='paused'&&navigator.onLine&&!document.hidden){
+    if(navigator.onLine&&!document.hidden){
       const issue=playbackIssue(kind,data)
       rememberFailure(s.plan[s.at].url,issue)
       s={...s,issue}
     }
     if(kind==='timeout')kind='network'
-    if(s.status==='paused'||!navigator.onLine||document.hidden){
-      attempt({...s,interrupted:s.status!=='paused'&&!document.hidden},s.plan.length)
+    if(!navigator.onLine||document.hidden){
+      attempt({...s,interrupted:!document.hidden},s.plan.length)
     }else if(kind==='network'&&s.at+1===s.plan.length&&!s.retried){
       attempt({...s,retried:true},s.at)
     }else attempt({...s,interrupted:kind==='network'},s.at+1)
@@ -118,8 +130,12 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
       if(cmd!=='pause')tune(s.item)
       else show({...s,interrupted:false})
     }else if(cmd==='pause'||(cmd==='toggle'&&s.status!=='paused')){
+      if(s.status==='paused')return
+      pause(s,true)
       mobile?.transport('pause')
     }else if(s.status==='paused'){
+      if(s.restartOnPlay)return attempt({...s,retried:false},s.at)
+      show({...s,status:'loading'})
       watchdog(s.request,!!s.item.pages?.includes(s.plan[s.at].url))
       mobile?.transport('play')
     }
@@ -139,9 +155,14 @@ export function usePlayer(health:Library['health'],record:(item:Item)=>void){
     return ()=>window.removeEventListener('resize',resize)
   },[full])
   useEffect(()=>{
-    function pause(){clearTimeout(timeout.current)}
-    window.addEventListener('pause',pause)
-    return ()=>{pause();window.removeEventListener('pause',pause)}
+    // On Android the player is paused natively. A web page with no video yet
+    // cannot send a pause acknowledgement, so transition locally as well.
+    function suspend(){
+      const s=active.current
+      if(s&&(s.status==='loading'||s.status==='playing'))pause(s,true)
+    }
+    window.addEventListener('pause',suspend)
+    return ()=>{clearTimeout(timeout.current);window.removeEventListener('pause',suspend)}
   },[])
   return {frame,full,setFull,current,control,tune,stop,nextLine}
 }

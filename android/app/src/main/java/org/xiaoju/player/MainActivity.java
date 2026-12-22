@@ -70,7 +70,12 @@ public class MainActivity extends Activity {
         viewport.addView(film,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));
         viewport.setVisibility(View.INVISIBLE);
         root.addView(viewport);
-        browser = new WebView(this);
+        try {
+            browser = new WebView(this);
+        } catch (RuntimeException | LinkageError unavailable) {
+            if (onBrowserUnavailable()) return;
+            throw unavailable;
+        }
         browser.setBackgroundColor(Color.TRANSPARENT);
         root.addView(browser);
         setContentView(root);
@@ -142,6 +147,23 @@ public class MainActivity extends Activity {
                 signal(network||code==408||code>=500&&code<=599?"network":"error",code);
             }
         });
+        try{
+            loadBrowser();
+        }catch(RuntimeException | LinkageError unavailable){
+            // Some TV providers fail only when settings or the first page are accessed.
+            if(!onBrowserUnavailable())throw unavailable;
+            dropBrowser();
+        }
+    }
+
+    private void dropBrowser(){
+        if(browser==null)return;
+        WebView previous=browser;
+        browser=null;
+        root.removeView(previous);
+        previous.destroy();
+    }
+    private void loadBrowser(){
         WebSettings web = browser.getSettings();
         web.setJavaScriptEnabled(true);
         web.setDomStorageEnabled(true);
@@ -179,10 +201,11 @@ public class MainActivity extends Activity {
     }
 
     private void signal(String state,int data) {
-        if(request!=0) js("window.mobileState?.("+request+",'"+state+"',"+data+")");
+        if(request!=0) js("window.mobileState && window.mobileState("+request+",'"+state+"',"+data+")");
     }
     protected Class<? extends StationActivity> stationClass(){return StationActivity.class;}
     protected void configureBrowser(WebView localView) {}
+    protected boolean onBrowserUnavailable(){return false;}
     protected final void js(String code){ if(browser!=null) browser.evaluateJavascript(code,null); }
 
     private boolean valid(String s) {
@@ -199,6 +222,11 @@ public class MainActivity extends Activity {
             Collections.singletonMap("Cache-Control","no-store"),new ByteArrayInputStream(bytes));
     }
     private class LocalClient extends WebViewClient {
+        @Override public boolean onRenderProcessGone(WebView view,RenderProcessGoneDetail detail){
+            if(!onBrowserUnavailable())return false;
+            dropBrowser();
+            return true;
+        }
         @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r) {return true;}
         @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest r){
             Uri url = r.getUrl();
@@ -397,7 +425,8 @@ public class MainActivity extends Activity {
         }
     }
     @Override public void onBackPressed(){
-        browser.evaluateJavascript("window.mobileBack?.() || false",handled->{
+        if(browser==null){finish();return;}
+        browser.evaluateJavascript("window.mobileBack && window.mobileBack() || false",handled->{
             if(!"true".equals(handled)) finish();
         });
     }
@@ -408,7 +437,7 @@ public class MainActivity extends Activity {
         root.removeCallbacks(progressCheck);
         closeStation();
         if(player!=null) player.release();
-        if(browser!=null) {root.removeView(browser);browser.destroy();browser=null;}
+        dropBrowser();
         super.onDestroy();
     }
 }

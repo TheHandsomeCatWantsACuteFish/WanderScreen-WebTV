@@ -9,7 +9,8 @@
 <p align="center">在手机、电脑和电视上，看看此刻的远方。</p>
 
 <p align="center">
-  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/latest"><strong>下载最新版</strong></a> ·
+  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11"><strong>电视版下载</strong></a> ·
+  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/v0.8.7"><strong>手机与 Windows 下载</strong></a> ·
   <a href="docs/guide.md">使用指南</a> ·
   <a href="docs/tv.md">电视遥控器</a> ·
   <a href="docs/mirror.md">国内网络更新</a> ·
@@ -19,6 +20,12 @@
 
 **此时天涯**是一款公益直播播放器，支持 Android 手机和平板、Windows 及 Android TV。无需注册，应用不插播广告。订阅、收藏、观看记录和节目单保存在设备本地。直播节目本身可能包含广告。
 
+## Android TV 0.3.11
+
+[下载电视版 APK](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/download/tv-v0.3.11/WanderScreen-TV-0.3.11.apk) · [更新说明与校验文件](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11) · [电视操作指南](docs/tv.md)
+
+启动时若一直停在图标页，可按遥控器菜单键进入兼容模式。首页约 10 秒仍未就绪时，应用会尝试自动切换。兼容模式使用内置直连频道，收藏和订阅会保留在完整版中。本版还修复了连接时切到后台、快速暂停与继续、重复按播放键误换线路等问题。
+
 ## 重点地区复查
 
 **本轮首次确认 28 个频道可以播放。** 其中 27 个原单线路频道获得了实播通过的新备用源，另外 1 个是中国香港 RTHK 31 的原线路恢复。
@@ -26,7 +33,7 @@
 - 从[上轮记录](docs/verification-0.8.8.md)中选出仍未确认的 539 个频道，覆盖中国（含中国香港、中国澳门、中国台湾）、英国、美国、澳大利亚、加拿大和新西兰。其中 484 个最初只有一条线路。
 - 本轮新增美国地方台 24 条、中国大陆通化新闻 1 条、加拿大 Sooriyan TV 1 条、新西兰 Channel 200 1 条。均使用 Windows 播放器逐条实播，保留旧线路。当前范围内仍有 511 台未确认，其中 457 台原先只有一条线路。
 - 最初的 992 台中，历轮累计有 174 台至少一次通过，818 台尚未确认。不同网络、地区和播出时段的结果会有差异。
-- 改动已纳入主分支 0.8.9 和电视版 0.3.9 源码。已发布安装包的版本见下方下载表。
+- 这些线路已纳入手机和 Windows 版 0.8.9 源码，也已随电视版 0.3.11 发布。各平台安装包见下方下载表。
 
 [本轮实播记录](docs/verification-0.8.9.md) · [539 台逐台结果 CSV](docs/recheck-0.8.9.csv) · [随包频道统计](docs/coverage.md) · [原始 992 台对照表](docs/recheck-0.8.8.csv)
 
@@ -59,11 +66,11 @@
 | --- | --- | --- |
 | Android 8.0+ 手机和平板 | 0.8.7 | 点频道播放，全屏上下滑动换台，可锁定防误触 |
 | Windows 10 / 11 x64 | 0.8.7 | ↑ ↓ 换台，← → 调音量，R 换线路，L 回上一台，Ctrl + F 搜索 |
-| Android TV 8.0+ | 0.3.7 | 方向键选台，确定全屏，长按确定收藏，连接时右键换线路，播放时右键打开菜单 |
+| Android TV 8.0+ | [0.3.11](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11) | 方向键选台，确定全屏，长按确定收藏，连接时右键换线路，播放时右键打开菜单 |
 
 从 [GitHub Releases](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases) 的 Assets 下载对应版本。手机和平板请选择文件名以 `-Android.apk` 结尾的安装包，电视请选择 `WanderScreen-TV-` 开头的 APK，Windows 请选择 `-Windows-x64.zip`，完整解压后运行。当前 APK 使用预览证书签名，Windows 便携包未签名。
 
-Android 设备需要较新的系统 WebView。电视版需要兼容 Android TV 的启动器，可与手机版分别安装。两端数据独立。
+手机版和电视完整版使用系统 WebView。电视兼容模式无需 WebView，仅支持内置直连频道。电视版需要兼容 Android TV 的启动器，可与手机版分别安装。两端数据独立。
 
 - **选台**　首页「全部」列出所有已启用来源，可组合选择国家、地区和类别。选择「中国」后，可进一步筛选中国大陆、中国香港、中国澳门和中国台湾。搜索支持频道名和 `#004` 这样的精确台号。
 - **节目和线路**　支持 M3U、M3U8、TXT 和 XMLTV 节目单。优先使用近期成功的线路，播放失败时尝试备选线路。首选网页播放器的频道标有「内嵌」。[示例清单](docs/example.m3u)使用测试视频。

@@ -6,6 +6,8 @@
     <application android:allowBackup="false" android:usesCleartextTraffic="true"
         android:label="@string/tv_name" android:icon="@mipmap/ic_launcher" android:banner="@drawable/tv_banner"
         android:enableOnBackInvokedCallback="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <activity android:name=".DirectActivity" android:exported="false"
+            android:screenOrientation="landscape" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|screenLayout"/>
         <activity android:name=".TvStationActivity" android:exported="false"
             android:screenOrientation="landscape" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|screenLayout"/>
         <activity android:name=".TvActivity" android:exported="true" android:screenOrientation="landscape"

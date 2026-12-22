@@ -2,6 +2,7 @@ package org.xiaoju.player.tv;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
@@ -16,13 +17,35 @@ import org.xiaoju.player.MainActivity;
 
 public final class TvActivity extends MainActivity {
     private final Handler handler=new Handler(Looper.getMainLooper());
+    private boolean ready,foreground,unavailable;
+    private final Runnable deadline=this::openDirect;
+
+    // This timer runs outside the renderer. A script parse error (or a WebView
+    // that skips scripts entirely) cannot prevent the remote from working.
+    private void openDirect(){
+        if(!foreground||isFinishing()||isDestroyed())return;
+        handler.removeCallbacks(deadline);
+        startActivity(new Intent(this,DirectActivity.class));
+        finish();
+    }
+    @Override protected boolean onBrowserUnavailable(){
+        unavailable=true;
+        if(foreground)handler.post(deadline);
+        return true;
+    }
+    @Override protected void onResume(){
+        super.onResume();
+        foreground=true;
+        if(unavailable)openDirect();
+        else if(!ready)handler.postDelayed(deadline,10000);
+    }
     private boolean pending,consumed;
     private long lastRepeat;
     private final Runnable hold=()->{
         if(pending&&!consumed){consumed=true;send("hold",0);}
     };
     private void send(String key,int count){
-        js("window.remoteKey?.("+JSONObject.quote(key)+","+count+")");
+        js("window.remoteKey && window.remoteKey("+JSONObject.quote(key)+","+count+")");
     }
     @Override protected Class<TvStationActivity> stationClass(){return TvStationActivity.class;}
     @Override protected void configureBrowser(WebView view){
@@ -40,7 +63,12 @@ public final class TvActivity extends MainActivity {
         else reset();
     }
     private void reset(){handler.removeCallbacks(hold);pending=false;}
-    @Override protected void onPause(){reset();super.onPause();}
+    @Override protected void onPause(){
+        foreground=false;
+        handler.removeCallbacks(deadline);
+        reset();
+        super.onPause();
+    }
 
     static String action(int code){
         if(code>=KeyEvent.KEYCODE_0 && code<=KeyEvent.KEYCODE_9)return ""+(code-KeyEvent.KEYCODE_0);
@@ -73,6 +101,13 @@ public final class TvActivity extends MainActivity {
         if(key==null)return super.dispatchKeyEvent(event);
         int repeat=event.getRepeatCount();
         boolean down=event.getAction()==KeyEvent.ACTION_DOWN;
+        if(!ready){
+            if(down && repeat==0){
+                if("back".equals(key))finish();
+                if("menu".equals(key))openDirect();
+            }
+            return true;
+        }
         if("ok".equals(key)){
             if(down&&repeat==0){reset();pending=true;consumed=false;handler.postDelayed(hold,580);}
             else if(!down){
@@ -95,6 +130,19 @@ public final class TvActivity extends MainActivity {
     }
 
     private final class Keyboard {
+        @JavascriptInterface public void ready(){
+            runOnUiThread(()->{
+                if(unavailable||isFinishing()||isDestroyed())return;
+                ready=true;
+                handler.removeCallbacks(deadline);
+            });
+        }
+        @JavascriptInterface public void openDirect(){
+            runOnUiThread(()->{
+                if(foreground)TvActivity.this.openDirect();
+                else unavailable=true;
+            });
+        }
         @JavascriptInterface public void edit(String field,String initial){
             if(!"search".equals(field)&&!"feed".equals(field)&&!"mirror".equals(field))return;
             runOnUiThread(()->{
@@ -106,7 +154,7 @@ public final class TvActivity extends MainActivity {
                 AlertDialog dialog=new AlertDialog.Builder(TvActivity.this)
                     .setTitle("search".equals(field)?"搜索频道":"feed".equals(field)?"添加电视源网址":"镜像目录（留空恢复默认）")
                     .setView(input).setNegativeButton("取消",null)
-                    .setPositiveButton("确定",(d,which)->js("window.remoteText?.("+JSONObject.quote(field)+","+
+                    .setPositiveButton("确定",(d,which)->js("window.remoteText && window.remoteText("+JSONObject.quote(field)+","+
                         JSONObject.quote(input.getText().toString())+")")).create();
                 dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
                 input.setOnEditorActionListener((v,id,e)->{

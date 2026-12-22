@@ -148,7 +148,19 @@ export async function fileText(file:File) {
 }
 
 export function read<T>(key:string,init:T):T{
-  try {return JSON.parse(preference(key)??'null')??init}catch{return init}
+  try{
+    const value=JSON.parse(preference(key)??'null')
+    if(value==null||typeof value!==typeof init)return init
+    if(Array.isArray(init)){
+      if(!Array.isArray(value))return init
+      if(key==='favorites'||key==='history')return value.filter(id=>typeof id==='string'&&id.length) as T
+    }
+    if(key==='delivery'){
+      if(!['auto','cdn','origin'].includes(value.mode)||typeof value.mirror!=='string')return init
+    }
+    if(typeof value==='number'&&!Number.isFinite(value))return init
+    return value
+  }catch{return init}
 }
 
 const db=new Promise<IDBDatabase>((resolve,reject)=>{
@@ -200,7 +212,15 @@ export async function loadInspections():Promise<Results>{
   const store=database.transaction('catalog','readonly').objectStore('catalog')
   return new Promise((resolve,reject)=>{
     const request=store.getAll(IDBKeyRange.bound(inspectionPrefix,inspectionPrefix+'\uffff'))
-    request.onsuccess=()=>resolve(new Map(request.result))
+    request.onsuccess=()=>{
+      const results:Results=new Map()
+      for(const entry of request.result){
+        if(!Array.isArray(entry)||typeof entry[0]!=='string'||!Number.isFinite(entry[1]?.at)
+          ||typeof entry[1]?.ok!=='boolean')continue
+        results.set(entry[0],entry[1])
+      }
+      resolve(results)
+    }
     request.onerror=()=>reject(request.error)
   })
 }

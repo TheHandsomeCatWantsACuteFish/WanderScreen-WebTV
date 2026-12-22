@@ -10,6 +10,7 @@ async function test(){
     '/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>p&&existsSync(p))
   const browser=await chromium.launch({executablePath,headless:true})
   try{
+    await require('./tv-startup.cjs')(browser)
     const page=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:2})
     const errors=[]
     page.on('pageerror',e=>errors.push(String(e)))
@@ -42,6 +43,33 @@ async function test(){
     const selected=()=>read('.focus')
     const number=async()=>Number(await read('.channel.focus .number'))
     assert.equal(await number(),1)
+    // No native pause acknowledgement is guaranteed during startup. A late
+    // video frame or decoder error must not start a stream behind a menu.
+    await key('ok')
+    await page.evaluate(()=>{dispatchEvent(new Event('pause'));dispatchEvent(new Event('resume'))})
+    assert.match(await read('.state'),/已暂停/)
+    await state('playing')
+    await state('loading')
+    assert.match(await read('.state'),/已暂停/)
+    await state('error')
+    assert.equal((await log()).start.length,1)
+    await key('play')
+    assert.equal((await log()).start.length,2)
+    await state('playing')
+    await key('menu','pause')
+    assert.match(await read('.state'),/已暂停/)
+    await key('play')
+    assert.match(await read('.state'),/正在连接/)
+    await state('paused')
+    assert.match(await read('.state'),/正在连接/)
+    await state('playing')
+    assert.equal(await page.locator('.state').count(),0)
+    assert.deepEqual((await log()).transport.at(-1),['play'])
+    await key('stop')
+    assert.deepEqual((await log()).transport.at(-1),['stop'])
+    assert.equal(await page.locator('.home').count(),1)
+    assert.equal(await page.locator('aside').count(),0)
+    await page.evaluate(()=>{log.start.length=0})
     for(const width of [960,1280,1920]){
       await page.setViewportSize({width,height:width*9/16})
       assert.ok(await page.evaluate(()=>{

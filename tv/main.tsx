@@ -1,3 +1,10 @@
+// Run before importing the catalogue. Older embedded browsers lack these built-ins.
+import 'core-js/modules/es.object.from-entries'
+import 'core-js/modules/es.array.flat-map'
+import 'core-js/modules/es.string.replace-all'
+import 'core-js/modules/es.string.trim-start'
+import 'core-js/modules/es.promise.finally'
+import 'abortcontroller-polyfill/dist/polyfill-patch-fetch'
 import {origin,hostname} from '../src/provenance'
 import {clearLines,preferredLine} from '../src/routeMemory'
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
@@ -37,7 +44,7 @@ function App(){
     clearTimeout(hideMessage.current)
     hideMessage.current=window.setTimeout(()=>setMessage(''),2300)
   }
-  const lib=useLibrary(notify)
+  const lib=useLibrary(notify,3000)
   const {all,map}=lib.catalog
   const [faves,setFaves]=useLocal<string[]>('favorites',[])
   const [history,setHistory]=useLocal<string[]>('history',[])
@@ -287,7 +294,8 @@ function App(){
     if(key==='settings')result.entries.push(...screenControls,
       choice('记录最近观看',()=>{if(record){clearLines();setAutoplay(false)}setRecord(!record)},record?'已开启':'已关闭'),
       choice('清空观看记录',()=>open('clearHistory'),history.length+' 条'),
-      choice('换台时跳过标红频道',()=>setSkipRed(!skipRed),skipRed?'已开启':'已关闭'))
+      choice('换台时跳过标红频道',()=>setSkipRed(!skipRed),skipRed?'已开启':'已关闭'),
+      ...(window.LivingRoom?.openDirect?[choice('进入兼容模式',()=>window.LivingRoom?.openDirect?.(),'仅内置直连频道')]:[]))
     return result
   },[viewer.fit,viewer.minutes,history,record,page?.key,active,playing,featured,prev,feedId,favSet,controlText,isLive,line,lib.list,lib.busy,lib.health.progress,
      lib.health.enabled,lib.health.state,lib.health.done,lib.health.total,lib.health.results,lib.delivery,lib.interval,lib.lite,autoplay,reverse,skipRed,located,regional,searched,country,region,tier,genre])
@@ -298,6 +306,14 @@ function App(){
   const top=windowStart(pointer,options.length,7)
   function handle(key:string,repeat=0){
     if(!lib.ready){if(key==='back')mobile?.transport('exit');return}
+    // Physical media keys must still work when a menu or the number pad covers the video.
+    if(key==='stop'){stopViewing();return}
+    if(active&&['toggle','play','pause'].includes(key)){
+      cancelZap()
+      if(pad===undefined){clearTimeout(digitTimer.current);setDigits('')}
+      player.control(key);reveal()
+      return
+    }
     if(pad!==undefined){
       if(key==='back'||key==='menu'){setDigits('');setPad(undefined)}
       else if(key==='up'||key==='down')setPad(pos(pad+(key==='down'?3:-3),12))
@@ -348,11 +364,9 @@ function App(){
       else if(area==='list')star(focus)
       return
     }
-    if(key==='stop'){stopViewing();return}
     if(key==='last')return last()
     if(['toggle','play','pause'].includes(key)){
-      if(active){player.control(key);reveal()}
-      else if(focus&&key!=='pause')watch(focus)
+      if(focus&&key!=='pause')watch(focus)
       return
     }
     if(key==='next'||key==='prev')return jump(key==='next'?1:-1,repeat)
@@ -421,6 +435,7 @@ function App(){
   useEffect(()=>{
     if(!lib.ready||initialised.current)return
     initialised.current=true
+    window.LivingRoom?.ready?.()
     const item=record?history.map(id=>map.get(id)).find(c=>c?.urls.length):undefined
     if(item){locate(item);if(autoplay&&item.urls.length)watch(item)}
   },[lib.ready])
@@ -502,7 +517,7 @@ function App(){
         {full&&<small>{failed?(current.issue||'播放失败')+' · 确定重试，右键选线路':paused?'按右键打开播放菜单':lineText+(canAdvance?' · 按右键换一条':'')}</small>}
       </div>}
     </div>
-    {!lib.ready?<div className="splash"><img src="./logo.png"/>此时天涯</div>:
+    {!lib.ready?<div className="splash"><img src="./logo.png"/><div>此时天涯<small>按菜单键进入兼容模式</small></div></div>:
      !full?<div className="home">
       {header()}
       <section>
@@ -551,4 +566,10 @@ function App(){
   </main>
 }
 
-createRoot(document.getElementById('root')!).render(<App/>)
+createRoot(document.getElementById('root')!,{
+  // A fatal render error can also occur after the native startup timer has stopped.
+  onUncaughtError(error){
+    console.error(error)
+    window.LivingRoom?.openDirect?.()
+  }
+}).render(<App/>)

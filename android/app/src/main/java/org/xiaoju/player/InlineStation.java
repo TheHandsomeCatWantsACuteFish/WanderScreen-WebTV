@@ -20,6 +20,7 @@ final class InlineStation {
     private final Set<String> domains=new HashSet<>();
     private final String script;
     private boolean closed,paused;
+    private int controls;
     private String last="",fit="contain";
     private float volume=1;
     private static String asset(Activity a,String file)throws IOException {
@@ -102,8 +103,13 @@ final class InlineStation {
         if(!allowed(view.getUrl())){view.postDelayed(poll,500);return;}
         String setup="Object.assign(window.__wanderVideo=window.__wanderVideo||{},{paused:"+paused+
             ",fit:'"+fit+"',volume:"+volume+"});\n";
+        int sampledControls=controls;
         view.evaluateJavascript(setup+script,result->{
             if(closed)return;
+            if(sampledControls!=controls){
+                view.postDelayed(poll,100);
+                return;
+            }
             String state=switch(result==null?"":result){
                 case "\"playing\"" -> "playing";
                 case "\"paused\"" -> "paused";
@@ -111,7 +117,7 @@ final class InlineStation {
                 case "\"unavailable\"" -> "unavailable";
                 default -> "loading";
             };
-            if(!state.equals(last)){
+            if(!paused&&!state.equals(last)){
                 if(state.equals("playing"))view.setAlpha(1f);
                 last=state;
                 listener.status(state);
@@ -120,10 +126,15 @@ final class InlineStation {
         });
     }
     void control(boolean pause){
-        if(closed)return;
+        if(closed||paused==pause)return;
         paused=pause;
+        controls++;
+        // A rapid pause/resume can fit between polls, and an unloaded page
+        // cannot acknowledge a pause. Always sample the new state on resume.
+        last=pause?"paused":"";
+        if(pause)listener.status(last);
         view.evaluateJavascript("(window.__wanderVideo=window.__wanderVideo||{}).paused="+pause+
-            ";window.__wanderVideo.element?."+ (pause?"pause":"play")+"()",null);
+            ";window.__wanderVideo.element && window.__wanderVideo.element."+ (pause?"pause":"play")+"()",null);
     }
     void style(float volume,String fit){
         this.volume=volume;

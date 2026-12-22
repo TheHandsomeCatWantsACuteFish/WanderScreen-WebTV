@@ -3,7 +3,7 @@ declare global {
   interface Window{
     remoteKey?:(action:string,repeat?:number)=>void
     remoteText?:(field:Field,text:string)=>void
-    LivingRoom?:{edit(field:Field,initial:string):void}
+    LivingRoom?:{edit(field:Field,initial:string):void;ready?():void;openDirect?():void}
   }
 }
 

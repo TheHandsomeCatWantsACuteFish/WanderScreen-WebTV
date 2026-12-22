@@ -109,6 +109,21 @@
       "region": "us",
       "url": "https://raw.githubusercontent.com/WildContagion/TV/main/us/fast.txt",
       "name": "WildContagion/TV"
+    },
+    "ws-us": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/main/public/verified/us.m3u",
+      "name": "Cablecast · 台方直播"
+    },
+    "ws-ca": {
+      "region": "ca",
+      "url": "https://raw.githubusercontent.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/main/public/verified/ca.m3u",
+      "name": "Sooriyan TV"
+    },
+    "ws-nz": {
+      "region": "nz",
+      "url": "https://raw.githubusercontent.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/main/public/verified/nz.m3u",
+      "name": "Channel 200"
     }
   },
   "offline": [
@@ -2329,6 +2344,276 @@
       "url": "https://jmp2.uk/plex-5e20b730f2f8d5003d739db7-60089d90f682a3002c348299.m3u8",
       "extra": false,
       "source": "iptvjs/m3u"
+    },
+    {
+      "id": "TonghuaTV.cn@SD",
+      "region": "cn",
+      "url": "https://stream2.jlntv.cn/tonghua1/sd/live.m3u8",
+      "extra": false,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "tvg": "",
+      "title": "通化新闻 [Geo-blocked]"
+    },
+    {
+      "id": "AccessSacramentoChannel17.us@SD",
+      "region": "us",
+      "url": "https://reflect-access-sacramento.cablecast.tv/live-8/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "AccessSacramentoChannel17.us@SD",
+      "title": "Access Sacramento Channel 17"
+    },
+    {
+      "id": "CityofFairfieldChannel26.us@SD",
+      "region": "us",
+      "url": "https://reflect-fairfield-ca.cablecast.tv/live-8/live/stream-2/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "CityofFairfieldChannel26.us@SD",
+      "title": "City of Fairfield Channel 26"
+    },
+    {
+      "id": "CityofLovelandTV.us@SD",
+      "region": "us",
+      "url": "https://reflect-cityofloveland-co.cablecast.tv/live-3/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "CityofLovelandTV.us@SD",
+      "title": "City of Loveland TV"
+    },
+    {
+      "id": "CommunityTVChannel189.us@SD",
+      "region": "us",
+      "url": "https://reflect-tacm.cablecast.tv/live-3/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "CommunityTVChannel189.us@SD",
+      "title": "CommunityTV Channel 189"
+    },
+    {
+      "id": "CreaTVChannel15.us@SD",
+      "region": "us",
+      "url": "https://reflect-creatv.cablecast.tv/live-13/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "CreaTVChannel15.us@SD",
+      "title": "CreaTV Channel 15"
+    },
+    {
+      "id": "CreaTVChannel27.us@SD",
+      "region": "us",
+      "url": "https://reflect-creatv.cablecast.tv/live-19/live/stream-4/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "CreaTVChannel27.us@SD",
+      "title": "CreaTV Channel 27"
+    },
+    {
+      "id": "CreaTVChannel28.us@SD",
+      "region": "us",
+      "url": "https://reflect-creatv.cablecast.tv/live-14/live/stream-2/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "CreaTVChannel28.us@SD",
+      "title": "CreaTV Channel 28"
+    },
+    {
+      "id": "CreaTVChannel30.us@SD",
+      "region": "us",
+      "url": "https://reflect-creatv.cablecast.tv/live-16/live/stream-3/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "CreaTVChannel30.us@SD",
+      "title": "CreaTV Channel 30"
+    },
+    {
+      "id": "G10TV.us@SD",
+      "region": "us",
+      "url": "https://reflect-jacksonville.cablecast.tv/live-8/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "G10TV.us@SD",
+      "title": "G10TV"
+    },
+    {
+      "id": "GCOtv.us@SD",
+      "region": "us",
+      "url": "https://reflect-golden-co.cablecast.tv/live-3/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "GCOtv.us@SD",
+      "title": "GCO.tv"
+    },
+    {
+      "id": "HKTV.us@SD",
+      "region": "us",
+      "url": "https://reflect-hktv.cablecast.tv/live-3/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "HKTV.us@SD",
+      "title": "HKTV"
+    },
+    {
+      "id": "KBRI8.us@SD",
+      "region": "us",
+      "url": "https://brightonco.cablecast.tv/live-4/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "KBRI8.us@SD",
+      "title": "KBRI-8"
+    },
+    {
+      "id": "KCAT.us@SD",
+      "region": "us",
+      "url": "https://reflect-kcat-live.cablecast.tv/live-2/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "KCAT.us@SD",
+      "title": "KCAT"
+    },
+    {
+      "id": "LakeFrontTV.us@SD",
+      "region": "us",
+      "url": "https://reflect-lakefront-leesburgflorida.cablecast.tv/live-6/live/stream-5/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "LakeFrontTV.us@SD",
+      "title": "LakeFront TV"
+    },
+    {
+      "id": "MonroeCommunityMediaEducationChannel.us@SD",
+      "region": "us",
+      "url": "https://reflect-monroe-public-access.cablecast.tv/live-4/live/stream-2/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "MonroeCommunityMediaEducationChannel.us@SD",
+      "title": "Monroe Community Media Education Channel"
+    },
+    {
+      "id": "MonroeCommunityMediaPublicAccessChannel.us@SD",
+      "region": "us",
+      "url": "https://reflect-monroe-public-access.cablecast.tv/live-3/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "MonroeCommunityMediaPublicAccessChannel.us@SD",
+      "title": "Monroe Community Media Public Access Channel"
+    },
+    {
+      "id": "MSTV.us@SD",
+      "region": "us",
+      "url": "https://reflect-mcsb-vod.cablecast.tv/live-16/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "MSTV.us@SD",
+      "title": "MSTV"
+    },
+    {
+      "id": "NCMEducationalKidsChannel.us@SD",
+      "region": "us",
+      "url": "https://reflect-npa.cablecast.tv/live-9/live/stream-4/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "NCMEducationalKidsChannel.us@SD",
+      "title": "NCM Educational & Kids Channel"
+    },
+    {
+      "id": "NCMGovernmentPoliticsChannel.us@SD",
+      "region": "us",
+      "url": "https://reflect-npa.cablecast.tv/live-8/live/stream-3/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "NCMGovernmentPoliticsChannel.us@SD",
+      "title": "NCM Government & Politics Channel"
+    },
+    {
+      "id": "NCMMainChannel.us@SD",
+      "region": "us",
+      "url": "https://reflect-npa.cablecast.tv/live-6/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "NCMMainChannel.us@SD",
+      "title": "NCM Main Channel"
+    },
+    {
+      "id": "SFCommons29.us@SD",
+      "region": "us",
+      "url": "https://reflect-bayarea.cablecast.tv/live-5/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "SFCommons29.us@SD",
+      "title": "SF Commons 29"
+    },
+    {
+      "id": "SFCommons76.us@SD",
+      "region": "us",
+      "url": "https://reflect-bayarea.cablecast.tv/live-6/live/stream-2/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "SFCommons76.us@SD",
+      "title": "SF Commons 76"
+    },
+    {
+      "id": "TBCN.us@SD",
+      "region": "us",
+      "url": "https://reflect-tampa-bay-community.cablecast.tv/live-19/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "TBCN.us@SD",
+      "title": "TBCN"
+    },
+    {
+      "id": "Thornton8.us@SD",
+      "region": "us",
+      "url": "https://reflect-thornton.cablecast.tv/live-4/live/stream-1/live.m3u8",
+      "extra": false,
+      "source": "Cablecast · 台方直播",
+      "feed": "ws-us",
+      "tvg": "Thornton8.us@SD",
+      "title": "Thornton 8"
+    },
+    {
+      "id": "SooriyanTV.ca@SD",
+      "region": "ca",
+      "url": "https://183.giatvcdn.com/giatv/giatv-Infinittyott/Infinittyott/playlist.m3u8",
+      "extra": false,
+      "source": "Sooriyan TV",
+      "feed": "ws-ca",
+      "tvg": "SooriyanTV.ca@SD",
+      "title": "Sooriyan TV"
+    },
+    {
+      "id": "Channel200.nz@SD",
+      "region": "nz",
+      "url": "https://d122edw1u33zd7.cloudfront.net/out/v1/3fc2254c865a457c8d7fbbce227a2aae/index.m3u8",
+      "extra": false,
+      "source": "Channel 200",
+      "feed": "ws-nz",
+      "tvg": "Channel200.nz@SD",
+      "title": "Channel 200"
     }
   ]
 }

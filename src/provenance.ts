@@ -53,6 +53,13 @@ function valid(seed:string,url:string){
 export function matchUpdates(key:string,text:string,at=Date.now()){
   const result:NonNullable<Source['lineUpdates']>={}
   const wanted=byFeed.get(key)||[]
+  // Several community channels share a CDN host. A published address already
+  // assigned to a different station must never rotate into this station.
+  const knownOwners=new Map<string,Set<string>>()
+  for(const r of wanted){
+    if(!knownOwners.has(r.url))knownOwners.set(r.url,new Set())
+    knownOwners.get(r.url)!.add(r.id)
+  }
   const matches=new Map<string,Set<string>>()
   const owners=new Map<string,string>()
   let tag=''
@@ -72,7 +79,8 @@ export function matchUpdates(key:string,text:string,at=Date.now()){
   }
   for(const row of wanted){
     const name=JSON.stringify([row.title,row.tvg])
-    const urls=[...(matches.get(name)||[])].filter(u=>valid(row.url,u)&&owners.get(u)===name)
+    const urls=[...(matches.get(name)||[])].filter(u=>valid(row.url,u)&&owners.get(u)===name&&
+      (!knownOwners.has(u)||knownOwners.get(u)!.has(row.id)))
     if(urls.includes(row.url))result[row.url]={url:row.url,at}
     else if(urls.length===1&&wanted.filter(r=>r.title===row.title&&r.tvg===row.tvg&&hostname(r.url)===hostname(row.url)).length===1){
       result[row.url]={url:urls[0],at}

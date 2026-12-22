@@ -1,0 +1,4 @@
+#EXTM3U
+# Source: https://ch200.co.nz/watch-live/
+#EXTINF:-1 tvg-id="Channel200.nz@SD",Channel 200
+https://d122edw1u33zd7.cloudfront.net/out/v1/3fc2254c865a457c8d7fbbce227a2aae/index.m3u8

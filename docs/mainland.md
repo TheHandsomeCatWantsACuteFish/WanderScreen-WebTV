@@ -243,7 +243,7 @@
 | CGTN-Español | 其他 | 4 |
 | Jiangsu Public & News Channel | 其他 | 1 |
 | Qinghai TV | 其他 | 1 |
-| Tonghua TV (1080p) | 其他 | 1 |
+| Tonghua TV (1080p) | 其他 | 2 |
 | Xinjiang TV 3 | 其他 | 1 |
 | CCTV-4 中文国际（美洲） | 其他 | 3 |
 | 麻城综合 | 综合 | 1 |

@@ -16,15 +16,16 @@
 
 **WanderScreen** is a free, open-source live TV player for Android phones and tablets, Windows and Android TV. No account is required. The app stores subscriptions, favorites, viewing history and program guides on your device. It inserts no ads. Broadcasters may include advertising.
 
-## Follow-up on 992 channels
+## Playback recheck in six countries
 
-**This round confirmed playback for 136 channels on Windows. The remaining 856 were unconfirmed.** Of the 15 first-time successes, 13 originally had just one stream. Eight played through new backups and seven through their original addresses. Ten of the [previous 131](docs/verification-0.8.5.md) could not be confirmed again. Across both rounds, 146 of the original 992 channels have played at least once. Availability changes with time, location and network.
+**We confirmed playback for 28 more channels.** Twenty-seven channels that originally had one stream received a working backup. RTHK TV 31 in Hong Kong, China played again on its existing streams.
 
-- We revisited all 1,106 distinct original addresses and compared 590 playlists from 117 sources. We added 16 backup entries to 14 channels. Eleven were among the original 905 single-stream channels. Six received their first backup.
-- Each added stream was played separately in the Windows app. We checked the picture and channel edition. The two English Euronews entries share two streams, so the 16 additions represent 14 distinct URLs.
-- The changes are in the main branch for Android and Windows 0.8.8 and Android TV 0.3.8. The download table below lists published builds.
+- We followed up on 539 unresolved channels from the [previous review](docs/verification-0.8.8.md) in China (including Hong Kong, Macao and Taiwan), the UK, the US, Australia, Canada and New Zealand. Of these, 484 originally had just one stream.
+- We verified 24 US community channels plus Tonghua News in mainland China, Sooriyan TV in Canada and Channel 200 in New Zealand. Each new stream was tested separately on Windows. Existing streams were retained. Within the selected countries, 511 channels remain unconfirmed, including 457 from the single-stream group.
+- Across all rounds, 174 of the original 992 channels have played at least once. Playback remains unconfirmed for 818. Location, network and broadcast hours affect availability.
+- The changes are in the main branch for Android and Windows 0.8.9 and Android TV 0.3.9. The download table below lists published builds.
 
-[Verification and sources](docs/verification-0.8.8.md) · [Channel-by-channel CSV](docs/recheck-0.8.8.csv) · [Bundled channel counts](docs/coverage.md)
+[Playback evidence and sources](docs/verification-0.8.9.md) · [539-channel CSV](docs/recheck-0.8.9.csv) · [Bundled channel counts](docs/coverage.md) · [Earlier 992-channel CSV](docs/recheck-0.8.8.csv)
 
 ![Android TV home and channel list](docs/tv-home.png)
 
@@ -59,7 +60,7 @@ Android requires a recent system WebView. The TV app needs a compatible Android 
 
 The app checks remote playlists every six hours by default. If it was closed, it catches up when reopened. Failed updates preserve the last usable data. Where direct GitHub access is unavailable, choose **不直连 GitHub** and then **全部更新**. The mirror handles supported public lists. Your subscriptions, guides and playback URLs are kept out of mirror requests.
 
-Of the 16 new backup entries, six can refresh from a fixed playlist when the title, channel ID and host still match. The other ten ship with app updates. The bundled Lite catalog contains 3,777 channels and 5,560 candidate streams or embedded pages. Catalog counts measure listings, not successful plays.
+All 27 new backup streams support playlist updates. Tonghua News uses IPTV-org. The project maintains the other 26 in separate regional lists. The app checks the title, channel identifier and host before accepting a replacement. The bundled Lite catalog contains 3,777 channels and 5,587 streams or embedded pages. A catalog entry alone does not establish that a channel will play.
 
 While you watch, an optional low-rate check reads manifests or response headers without downloading video segments. It skips mainland Chinese channels, checks each address at most once in seven days and resumes after a restart. A channel turns red only when all its streams fail the check. A reachable manifest alone cannot confirm playback.
 
@@ -81,7 +82,7 @@ npm.cmd start
 
 | Target | Command | Output |
 | --- | --- | --- |
-| Windows portable | `npm.cmd run windows` | `release/WanderScreen-WebTV-0.8.8-Windows-x64.zip` |
+| Windows portable | `npm.cmd run windows` | `release/WanderScreen-WebTV-0.8.9-Windows-x64.zip` |
 | Android debug | `npm.cmd run android` | `android/app/build/outputs/apk/debug/app-debug.apk` |
 | Android TV debug | `npm.cmd run android:tv` | `android/tv/build/outputs/apk/debug/tv-debug.apk` |
 
@@ -99,6 +100,6 @@ Run `npm.cmd run test:player` and `npm.cmd run test:tv` with Edge or Chrome. Set
 
 The project's original code uses the [MIT License](LICENSE). Commercial use, modification and closed-source redistribution are permitted with the copyright and license notice included in copies or substantial portions of the software.
 
-Dependencies, lists, channel logos and programs belong to their respective owners. Sources include [IPTV-org](https://github.com/iptv-org/iptv), [Free-TV](https://github.com/Free-TV/IPTV), [WebViewTV](https://github.com/qq994865664/WebViewTV), [WildContagion](https://github.com/WildContagion/TV), [onairtv](https://github.com/gcardinale/onairtv-playlist), [MarqueraPrime](https://github.com/MarqueraPrime/iptv-org) and [iptvjs](https://github.com/iptvjs/m3u). See [third-party notices](public/NOTICE.txt).
+Dependencies, lists, channel logos and programs belong to their respective owners. Sources include [IPTV-org](https://github.com/iptv-org/iptv), [Free-TV](https://github.com/Free-TV/IPTV), [WebViewTV](https://github.com/qq994865664/WebViewTV), [WildContagion](https://github.com/WildContagion/TV), [onairtv](https://github.com/gcardinale/onairtv-playlist), [MarqueraPrime](https://github.com/MarqueraPrime/iptv-org) and [iptvjs](https://github.com/iptvjs/m3u). This follow-up also uses public streams from [Cablecast community stations](https://github.com/trms/cablecast-public-site), [Sooriyan TV](https://www.sooriyantv.ca/) and [Channel 200](https://ch200.co.nz/watch-live/). See [third-party notices](public/NOTICE.txt).
 
 WanderScreen does not host or rebroadcast TV signals. Use only sources you are authorized to access and respect providers' regional and usage restrictions. Report broken links or removal requests via Issues with the channel name and public source.

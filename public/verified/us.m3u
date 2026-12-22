@@ -1,0 +1,73 @@
+#EXTM3U
+# Source: https://reflect-access-sacramento.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="AccessSacramentoChannel17.us@SD",Access Sacramento Channel 17
+https://reflect-access-sacramento.cablecast.tv/live-8/live/stream-1/live.m3u8
+# Source: https://reflect-fairfield-ca.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="CityofFairfieldChannel26.us@SD",City of Fairfield Channel 26
+https://reflect-fairfield-ca.cablecast.tv/live-8/live/stream-2/live.m3u8
+# Source: https://reflect-cityofloveland-co.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="CityofLovelandTV.us@SD",City of Loveland TV
+https://reflect-cityofloveland-co.cablecast.tv/live-3/live/stream-1/live.m3u8
+# Source: https://reflect-tacm.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="CommunityTVChannel189.us@SD",CommunityTV Channel 189
+https://reflect-tacm.cablecast.tv/live-3/live/stream-1/live.m3u8
+# Source: https://reflect-creatv.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="CreaTVChannel15.us@SD",CreaTV Channel 15
+https://reflect-creatv.cablecast.tv/live-13/live/stream-1/live.m3u8
+# Source: https://reflect-creatv.cablecast.tv/cablecastapi/live?channel_id=4&use_cdn=true
+#EXTINF:-1 tvg-id="CreaTVChannel27.us@SD",CreaTV Channel 27
+https://reflect-creatv.cablecast.tv/live-19/live/stream-4/live.m3u8
+# Source: https://reflect-creatv.cablecast.tv/cablecastapi/live?channel_id=5&use_cdn=true
+#EXTINF:-1 tvg-id="CreaTVChannel28.us@SD",CreaTV Channel 28
+https://reflect-creatv.cablecast.tv/live-14/live/stream-2/live.m3u8
+# Source: https://reflect-creatv.cablecast.tv/cablecastapi/live?channel_id=6&use_cdn=true
+#EXTINF:-1 tvg-id="CreaTVChannel30.us@SD",CreaTV Channel 30
+https://reflect-creatv.cablecast.tv/live-16/live/stream-3/live.m3u8
+# Source: https://reflect-jacksonville.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="G10TV.us@SD",G10TV
+https://reflect-jacksonville.cablecast.tv/live-8/live/stream-1/live.m3u8
+# Source: https://reflect-golden-co.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="GCOtv.us@SD",GCO.tv
+https://reflect-golden-co.cablecast.tv/live-3/live/stream-1/live.m3u8
+# Source: https://reflect-hktv.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="HKTV.us@SD",HKTV
+https://reflect-hktv.cablecast.tv/live-3/live/stream-1/live.m3u8
+# Source: https://brightonco.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="KBRI8.us@SD",KBRI-8
+https://brightonco.cablecast.tv/live-4/live/stream-1/live.m3u8
+# Source: https://reflect-kcat-live.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="KCAT.us@SD",KCAT
+https://reflect-kcat-live.cablecast.tv/live-2/live/stream-1/live.m3u8
+# Source: https://reflect-lakefront-leesburgflorida.cablecast.tv/cablecastapi/live?channel_id=6&use_cdn=true
+#EXTINF:-1 tvg-id="LakeFrontTV.us@SD",LakeFront TV
+https://reflect-lakefront-leesburgflorida.cablecast.tv/live-6/live/stream-5/live.m3u8
+# Source: https://reflect-monroe-public-access.cablecast.tv/cablecastapi/live?channel_id=2&use_cdn=true
+#EXTINF:-1 tvg-id="MonroeCommunityMediaEducationChannel.us@SD",Monroe Community Media Education Channel
+https://reflect-monroe-public-access.cablecast.tv/live-4/live/stream-2/live.m3u8
+# Source: https://reflect-monroe-public-access.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="MonroeCommunityMediaPublicAccessChannel.us@SD",Monroe Community Media Public Access Channel
+https://reflect-monroe-public-access.cablecast.tv/live-3/live/stream-1/live.m3u8
+# Source: https://reflect-mcsb-vod.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="MSTV.us@SD",MSTV
+https://reflect-mcsb-vod.cablecast.tv/live-16/live/stream-1/live.m3u8
+# Source: https://reflect-npa.cablecast.tv/cablecastapi/live?channel_id=2&use_cdn=true
+#EXTINF:-1 tvg-id="NCMEducationalKidsChannel.us@SD",NCM Educational & Kids Channel
+https://reflect-npa.cablecast.tv/live-9/live/stream-4/live.m3u8
+# Source: https://reflect-npa.cablecast.tv/cablecastapi/live?channel_id=3&use_cdn=true
+#EXTINF:-1 tvg-id="NCMGovernmentPoliticsChannel.us@SD",NCM Government & Politics Channel
+https://reflect-npa.cablecast.tv/live-8/live/stream-3/live.m3u8
+# Source: https://reflect-npa.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="NCMMainChannel.us@SD",NCM Main Channel
+https://reflect-npa.cablecast.tv/live-6/live/stream-1/live.m3u8
+# Source: https://reflect-bayarea.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="SFCommons29.us@SD",SF Commons 29
+https://reflect-bayarea.cablecast.tv/live-5/live/stream-1/live.m3u8
+# Source: https://reflect-bayarea.cablecast.tv/cablecastapi/live?channel_id=2&use_cdn=true
+#EXTINF:-1 tvg-id="SFCommons76.us@SD",SF Commons 76
+https://reflect-bayarea.cablecast.tv/live-6/live/stream-2/live.m3u8
+# Source: https://reflect-tampa-bay-community.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="TBCN.us@SD",TBCN
+https://reflect-tampa-bay-community.cablecast.tv/live-19/live/stream-1/live.m3u8
+# Source: https://reflect-thornton.cablecast.tv/cablecastapi/live?channel_id=1&use_cdn=true
+#EXTINF:-1 tvg-id="Thornton8.us@SD",Thornton 8
+https://reflect-thornton.cablecast.tv/live-4/live/stream-1/live.m3u8

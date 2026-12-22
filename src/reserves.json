@@ -1048,5 +1048,275 @@
     "lines": [
       "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadetravelenglish24i-ono/playlist.m3u8"
     ]
+  },
+  {
+    "region": "cn",
+    "id": "TonghuaTV.cn@SD",
+    "previous": [
+      "https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/43ea5771aa44421591f9dfd2b71f1b9b/index.m3u8"
+    ],
+    "lines": [
+      "https://stream2.jlntv.cn/tonghua1/sd/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "AccessSacramentoChannel17.us@SD",
+    "previous": [
+      "https://reflect-access-sacramento.cablecast.tv/live-7/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-access-sacramento.cablecast.tv/live-8/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CityofFairfieldChannel26.us@SD",
+    "previous": [
+      "https://reflect-fairfield-ca.cablecast.tv/live-8/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-fairfield-ca.cablecast.tv/live-8/live/stream-2/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CityofLovelandTV.us@SD",
+    "previous": [
+      "https://reflect-cityofloveland-co.cablecast.tv/live-3/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-cityofloveland-co.cablecast.tv/live-3/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CommunityTVChannel189.us@SD",
+    "previous": [
+      "https://reflect-tacm.cablecast.tv/live-3/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-tacm.cablecast.tv/live-3/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CreaTVChannel15.us@SD",
+    "previous": [
+      "https://reflect-creatv.cablecast.tv/live-13/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-creatv.cablecast.tv/live-13/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CreaTVChannel27.us@SD",
+    "previous": [
+      "https://reflect-creatv.cablecast.tv/live-19/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-creatv.cablecast.tv/live-19/live/stream-4/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CreaTVChannel28.us@SD",
+    "previous": [
+      "https://reflect-creatv.cablecast.tv/live-14/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-creatv.cablecast.tv/live-14/live/stream-2/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "CreaTVChannel30.us@SD",
+    "previous": [
+      "https://reflect-creatv.cablecast.tv/live-16/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-creatv.cablecast.tv/live-16/live/stream-3/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "G10TV.us@SD",
+    "previous": [
+      "https://reflect-jacksonville.cablecast.tv/live-8/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-jacksonville.cablecast.tv/live-8/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "GCOtv.us@SD",
+    "previous": [
+      "https://reflect-golden-co.cablecast.tv/live-3/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-golden-co.cablecast.tv/live-3/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "HKTV.us@SD",
+    "previous": [
+      "https://reflect-hktv.cablecast.tv/live-3/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-hktv.cablecast.tv/live-3/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "KBRI8.us@SD",
+    "previous": [
+      "https://brightonco.cablecast.tv/live-4/live/live.m3u8"
+    ],
+    "lines": [
+      "https://brightonco.cablecast.tv/live-4/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "KCAT.us@SD",
+    "previous": [
+      "https://reflect-kcat-live.cablecast.tv/live-2/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-kcat-live.cablecast.tv/live-2/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "LakeFrontTV.us@SD",
+    "previous": [
+      "https://reflect-lakefront-leesburgflorida.cablecast.tv/live-6/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-lakefront-leesburgflorida.cablecast.tv/live-6/live/stream-5/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "MonroeCommunityMediaEducationChannel.us@SD",
+    "previous": [
+      "https://reflect-monroe-public-access.cablecast.tv/live-4/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-monroe-public-access.cablecast.tv/live-4/live/stream-2/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "MonroeCommunityMediaPublicAccessChannel.us@SD",
+    "previous": [
+      "https://reflect-monroe-public-access.cablecast.tv/live-3/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-monroe-public-access.cablecast.tv/live-3/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "MSTV.us@SD",
+    "previous": [
+      "https://reflect-mcsb-vod.cablecast.tv/live-16/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-mcsb-vod.cablecast.tv/live-16/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "NCMEducationalKidsChannel.us@SD",
+    "previous": [
+      "https://reflect-npa.cablecast.tv/live-9/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-npa.cablecast.tv/live-9/live/stream-4/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "NCMGovernmentPoliticsChannel.us@SD",
+    "previous": [
+      "https://reflect-npa.cablecast.tv/live-8/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-npa.cablecast.tv/live-8/live/stream-3/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "NCMMainChannel.us@SD",
+    "previous": [
+      "https://reflect-npa.cablecast.tv/live-6/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-npa.cablecast.tv/live-6/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "SFCommons29.us@SD",
+    "previous": [
+      "https://reflect-bayarea.cablecast.tv/live-5/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-bayarea.cablecast.tv/live-5/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "SFCommons76.us@SD",
+    "previous": [
+      "https://reflect-bayarea.cablecast.tv/live-6/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-bayarea.cablecast.tv/live-6/live/stream-2/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "TBCN.us@SD",
+    "previous": [
+      "https://reflect-tampa-bay-community.cablecast.tv/live-16/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-tampa-bay-community.cablecast.tv/live-19/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "us",
+    "id": "Thornton8.us@SD",
+    "previous": [
+      "https://reflect-thornton.cablecast.tv/live-4/live/live.m3u8"
+    ],
+    "lines": [
+      "https://reflect-thornton.cablecast.tv/live-4/live/stream-1/live.m3u8"
+    ]
+  },
+  {
+    "region": "ca",
+    "id": "SooriyanTV.ca@SD",
+    "previous": [
+      "https://live20.bozztv.com/giatv/giatv-Infinittyott/Infinittyott/playlist.m3u8"
+    ],
+    "lines": [
+      "https://183.giatvcdn.com/giatv/giatv-Infinittyott/Infinittyott/playlist.m3u8"
+    ]
+  },
+  {
+    "region": "nz",
+    "id": "Channel200.nz@SD",
+    "previous": [
+      "https://d1jlnqid3sfc6m.cloudfront.net/out/v1/3fc2254c865a457c8d7fbbce227a2aae/index.m3u8"
+    ],
+    "lines": [
+      "https://d122edw1u33zd7.cloudfront.net/out/v1/3fc2254c865a457c8d7fbbce227a2aae/index.m3u8"
+    ]
   }
 ]

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import catalog from '../src/line-catalog.json'
@@ -68,4 +69,34 @@ test('地区自动更新带入备用地址，保留旧地址，下一轮失败�
   assert.deepEqual(indexChannels([{...source,id:'mine'}]).all[0].urls,channel.urls)
   assert.deepEqual(channel.urls,['https://example.org/main.m3u8'])
   await assert.rejects(refreshEdition(source,pack,config,download,()=>false),/模式已切换/)
+})
+
+test('仓库维护的地区清单与内置记录逐条匹配，每个频道都保留来源',()=>{
+  for(const region of ['us','ca','nz']){
+    const key='ws-'+region
+    const entry=feedList.find(f=>f.key===key)!
+    const file='public/verified/'+region+'.m3u'
+    assert.equal(entry.region,region)
+    assert.equal(entry.url,'https://raw.githubusercontent.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/main/'+file)
+    const text=readFileSync(file,'utf8')
+    const reviewed=catalog.rows.filter(r=>r.feed===key)
+    assert.ok(reviewed.length>0)
+    assert.equal(text.split('# Source: https://').length-1,reviewed.length)
+    assert.equal(text.split('#EXTINF:').length-1,reviewed.length)
+    assert.deepEqual(matchUpdates(key,text,89),Object.fromEntries(reviewed.map(r=>[r.url,{url:r.url,at:89}])))
+  }
+})
+
+test('同一服务商下的社区频道不互换已登记的地址，允许同台地址更新',()=>{
+  const key='ws-us'
+  const group=catalog.rows.filter(r=>r.feed===key&&r.url.startsWith('https://reflect-creatv.cablecast.tv/'))
+  assert.ok(group.length>=2)
+  const [a,b]=group
+  function row(r:typeof a,u:string){
+    return '#EXTINF:-1 tvg-id="'+r.tvg+'",'+r.title+'\n'+u+'\n'
+  }
+  assert.deepEqual(matchUpdates(key,row(a,b.url)),{})
+  assert.deepEqual(matchUpdates(key,row(a,b.url)+row(b,a.url)),{})
+  const updated=new URL('/live/updated.m3u8',a.url).href
+  assert.deepEqual(matchUpdates(key,row(a,updated),89),{[a.url]:{url:updated,at:89}})
 })

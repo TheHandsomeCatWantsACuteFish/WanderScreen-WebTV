@@ -433,3 +433,12 @@ https://github.com/zero-context/tv
 https://github.com/MarqueraPrime/iptv-org
 https://github.com/WildContagion/TV
 https://github.com/gcardinale/onairtv-playlist
+
+0.8.9 台方公开直播和社区电视 / Broadcaster and community TV sources
+https://github.com/iptv-org/iptv/blob/master/streams/cn.m3u
+https://www.sooriyantv.ca/
+https://ch200.co.nz/watch-live/
+https://www.cablecast.tv/
+https://github.com/trms/cablecast-public-site
+美国各台的公开播放器见 public/verified/us.m3u。
+Public player links for individual US stations are listed in public/verified/us.m3u.

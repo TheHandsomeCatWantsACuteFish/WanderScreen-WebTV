@@ -19,15 +19,16 @@
 
 **此时天涯**是一款公益直播播放器，支持 Android 手机和平板、Windows 及 Android TV。无需注册，应用不插播广告。订阅、收藏、观看记录和节目单保存在设备本地。直播节目本身可能包含广告。
 
-## 992 个频道的复查结果
+## 重点地区复查
 
-**本轮在 Windows 上确认 136 台可播，另有 856 台未确认。** 对照 [0.8.5 记录](docs/verification-0.8.5.md)，首次通过的 15 台中，8 台通过新备用源播出，7 台的原地址恢复。15 台中有 13 台原先只有一条线路。此前通过的 131 台有 10 台这次未能确认，两轮累计有 146 台至少一次实播通过。
+**本轮首次确认 28 个频道可以播放。** 其中 27 个原单线路频道获得了实播通过的新备用源，另外 1 个是中国香港 RTHK 31 的原线路恢复。
 
-- 本轮检查了原来的 1,106 个不同地址，交叉比对 117 个来源的 590 份清单。给 14 台增加了 16 条备用线路，其中 11 台属于最初 905 个单线路频道，6 台首次获得备选。日本与澳大利亚目录下的英语版 Euronews 共用两条线路，16 条新增记录对应 14 个不同地址。
-- 新增线路均在 Windows 播放器单独试播，核对了画面和节目版本。地区、运营商和节目时段会影响结果。累计通过数不代表当前可播放数。
-- 以上改动已纳入主分支 0.8.8 和电视版 0.3.8 源码。已发布的安装包见下方下载表。
+- 从[上轮记录](docs/verification-0.8.8.md)中选出仍未确认的 539 个频道，覆盖中国（含中国香港、中国澳门、中国台湾）、英国、美国、澳大利亚、加拿大和新西兰。其中 484 个最初只有一条线路。
+- 本轮新增美国地方台 24 条、中国大陆通化新闻 1 条、加拿大 Sooriyan TV 1 条、新西兰 Channel 200 1 条。均使用 Windows 播放器逐条实播，保留旧线路。当前范围内仍有 511 台未确认，其中 457 台原先只有一条线路。
+- 最初的 992 台中，历轮累计有 174 台至少一次通过，818 台尚未确认。不同网络、地区和播出时段的结果会有差异。
+- 改动已纳入主分支 0.8.9 和电视版 0.3.9 源码。已发布安装包的版本见下方下载表。
 
-[本轮结果及来源](docs/verification-0.8.8.md) · [逐台结果 CSV](docs/recheck-0.8.8.csv) · [随包频道统计](docs/coverage.md)
+[本轮实播记录](docs/verification-0.8.9.md) · [539 台逐台结果 CSV](docs/recheck-0.8.9.csv) · [随包频道统计](docs/coverage.md) · [原始 992 台对照表](docs/recheck-0.8.8.csv)
 
 ![Android TV 首页与频道列表](docs/tv-home.png)
 
@@ -50,7 +51,7 @@
 
 央视主频道保留央视网和央视频入口，CCTV-8 与部分省级卫视优先尝试实测可播的直连线路。选台后在当前画面播放，失败时尝试其他候选线路。电视上按右键打开播放菜单，再选「选择线路」。安卓内嵌官网允许原站保存第一方 Cookie 以建立播放会话，第三方 Cookie 保持禁用。需要登录、存在地区限制或当前时段停播时，页面可能无法播放。
 
-[手机设置](docs/android-lite-08.png) · [电视设置](docs/tv-lite-03.png) · [各国频道及多线路统计](docs/coverage.md) · [本轮播放验证记录](docs/verification-0.8.8.md)
+[手机设置](docs/android-lite-08.png) · [电视设置](docs/tv-lite-03.png) · [各国频道及多线路统计](docs/coverage.md) · [本轮播放验证记录](docs/verification-0.8.9.md)
 
 ## 从这里开始
 
@@ -66,7 +67,7 @@ Android 设备需要较新的系统 WebView。电视版需要兼容 Android TV �
 
 - **选台**　首页「全部」列出所有已启用来源，可组合选择国家、地区和类别。选择「中国」后，可进一步筛选中国大陆、中国香港、中国澳门和中国台湾。搜索支持频道名和 `#004` 这样的精确台号。
 - **节目和线路**　支持 M3U、M3U8、TXT 和 XMLTV 节目单。优先使用近期成功的线路，播放失败时尝试备选线路。首选网页播放器的频道标有「内嵌」。[示例清单](docs/example.m3u)使用测试视频。
-- **更新**　默认每 6 小时检查网络清单。应用退出后不常驻，下次打开补检。更新失败保留上次有效内容。无法直连 GitHub 时，可选择「不直连 GitHub」并点「全部更新」。个人订阅、节目单和播放地址不会转给清单镜像。新增的 16 条线路中，6 条会自动核对固定上游清单，另外 10 条随应用版本更新。
+- **更新**　默认每 6 小时检查网络清单。应用退出后不常驻，下次打开补检。更新失败保留上次有效内容。无法直连 GitHub 时，可选择「不直连 GitHub」并点「全部更新」。个人订阅、节目单和播放地址不会转给清单镜像。本轮新增的 27 条线路均可随固定清单更新。通化新闻跟随 IPTV-org，其他 26 条由项目分地区维护。应用只接受同名、同频道标识且主机名一致的替代地址。
 - **检测**　可在设置中关闭自动检测。检测读取 HLS 清单或其他地址的响应头，必要时尝试第二个码率，不下载视频分片。清单可达并不保证视频可播放。
 
 [全球频道目录](docs/world.md) · [更多播放操作和源格式](docs/guide.md) · [国内网络和镜像配置](docs/mirror.md)
@@ -87,7 +88,7 @@ npm.cmd start
 
 | 目标 | 在项目根目录执行 | 本机生成的文件 |
 | --- | --- | --- |
-| Windows 便携包 | `npm.cmd run windows` | `release/WanderScreen-WebTV-0.8.8-Windows-x64.zip` |
+| Windows 便携包 | `npm.cmd run windows` | `release/WanderScreen-WebTV-0.8.9-Windows-x64.zip` |
 | 手机调试包 | `npm.cmd run android` | `android/app/build/outputs/apk/debug/app-debug.apk` |
 | 电视调试包 | `npm.cmd run android:tv` | `android/tv/build/outputs/apk/debug/tv-debug.apk` |
 
@@ -109,6 +110,6 @@ Windows 便携包请完整解压后运行 `此时天涯-webTV.exe`。Android 构
 
 本项目原创代码采用 [MIT 许可证](LICENSE)。允许商业使用、修改和闭源再分发，复制或分发软件或其实质部分时须保留版权和许可声明。
 
-第三方依赖、频道清单、台标和节目内容的权利归各自权利人。清单来源包括 [IPTV-org](https://github.com/iptv-org/iptv)、[Free-TV](https://github.com/Free-TV/IPTV)、[ralph2009/live](https://github.com/ralph2009/live)、[vbskycn/iptv](https://github.com/vbskycn/iptv) 和 [Guovin/iptv-api](https://github.com/Guovin/iptv-api)。另有 [Nexonic](https://github.com/nexonic-technologies/nexonic-iptv)、[澳新频道](https://github.com/zero-context/tv)、[Carl-Vince](https://github.com/Carl-Vince/iptv)、[wnhhh](https://github.com/wnhhh/iptv-list) 和 [WebViewTV 网页目录](https://github.com/qq994865664/WebViewTV)。本轮增补还参考了 [WildContagion](https://github.com/WildContagion/TV)、[onairtv](https://github.com/gcardinale/onairtv-playlist)、[MarqueraPrime](https://github.com/MarqueraPrime/iptv-org) 和 [iptvjs](https://github.com/iptvjs/m3u)。详见[第三方声明](public/NOTICE.txt)。
+第三方依赖、频道清单、台标和节目内容的权利归各自权利人。清单来源包括 [IPTV-org](https://github.com/iptv-org/iptv)、[Free-TV](https://github.com/Free-TV/IPTV)、[ralph2009/live](https://github.com/ralph2009/live)、[vbskycn/iptv](https://github.com/vbskycn/iptv) 和 [Guovin/iptv-api](https://github.com/Guovin/iptv-api)。另有 [Nexonic](https://github.com/nexonic-technologies/nexonic-iptv)、[澳新频道](https://github.com/zero-context/tv)、[Carl-Vince](https://github.com/Carl-Vince/iptv)、[wnhhh](https://github.com/wnhhh/iptv-list) 和 [WebViewTV 网页目录](https://github.com/qq994865664/WebViewTV)。以往增补还参考了 [WildContagion](https://github.com/WildContagion/TV)、[onairtv](https://github.com/gcardinale/onairtv-playlist)、[MarqueraPrime](https://github.com/MarqueraPrime/iptv-org) 和 [iptvjs](https://github.com/iptvjs/m3u)。本轮采用了 [Cablecast 社区电视](https://github.com/trms/cablecast-public-site)、[Sooriyan TV](https://www.sooriyantv.ca/) 和 [Channel 200](https://ch200.co.nz/watch-live/) 公布的直播地址。详见[第三方声明](public/NOTICE.txt)。
 
 本项目不托管或转播电视信号。请只使用有权访问的来源，遵守节目方的地区和使用限制。若发现频道链接失效或需移除，可通过 Issues 提供频道名称和公开来源。

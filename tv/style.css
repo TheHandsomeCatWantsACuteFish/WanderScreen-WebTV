@@ -18,7 +18,7 @@ header{height:2.5rem;gap:0.4375rem}
 .nav.n3{margin-left:auto}
 time{font-size:1.1875rem;letter-spacing:0.05rem;margin-left:0.75rem;font-variant-numeric:tabular-nums}
 section{display:grid;grid-template-columns:28.875rem 24rem;grid-gap:1.75rem;gap:1.75rem;margin-top:1.3125rem}
-.frame{position:absolute;top:5.125rem;left:2.6875rem;width:28.875rem;height:16.25rem;overflow:hidden;border-radius:0.9375rem;box-shadow:0 0 0 180vw var(--base)}
+.frame{position:absolute;top:5.125rem;left:2.6875rem;width:28.875rem;height:16.25rem;overflow:hidden;border-radius:0.9375rem;box-shadow:0 0 0 100vw var(--base)}
 .video-gap{height:16.25rem}
 .poster,.state,.splash,.shade{position:absolute;top:0;right:0;bottom:0;left:0}
 .splash{justify-content:center;background:var(--base);font-size:1.75rem}
@@ -95,8 +95,18 @@ aside .catalog-name{font-size:1.375rem}
 .filters.mainland{gap:.3rem}
 .filters.mainland .filter{padding:0 .2rem;font-size:.85rem;gap:.15rem}
 .filters.mainland .filter:first-child{flex:.68}
+.filters .filter.organize{flex:0 0 2.5rem}
 .title strong.unavailable,.channel b.unavailable{color:#ff767c}
 .channel.focus b.unavailable{color:#9a1424}
+/* The preview needs a transparent cutout for native video only when tuned. */
+main.idle{background:var(--base)}
+main.idle .frame{box-shadow:none}
+.low-effects .poster,.low-effects .poster:not(.scene0){background:#1b3242}
+.low-effects .drawer,.low-effects aside{background:var(--base);box-shadow:none}
+.low-effects .focus,.low-effects .actions span.focus:first-child,.low-effects .nav.focus,.low-effects .toast,.low-effects .digits{box-shadow:none}
+.low-effects .hud{background:#0c1522ee}
+.ok-down main .focus,.ok-down main .actions span.focus:first-child,.ok-down main .nav.focus{background:#ffca54;outline:.125rem solid white}
+.ok-down main.watching::after{content:"确定";position:absolute;right:2.75rem;top:1.4rem;border-radius:.5rem;padding:.3rem .8rem;background:var(--gold);color:var(--ink)}
 /* WebViews predating flex gap also need explicit spacing around labels. */
 @supports not (inset:0){
   .brand img,.nav svg,.actions svg,footer kbd,.channel .number{margin-right:.45rem}

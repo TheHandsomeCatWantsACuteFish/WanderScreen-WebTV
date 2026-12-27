@@ -30,6 +30,10 @@ public final class DirectActivity extends Activity {
     private final Runnable timeout=this::nextLine;
     private JSONArray channels,lines;
     private int index,line;
+    private int preview=-1;
+    private String held="";
+    private long lastRepeat;
+    private final Runnable tune=this::confirmPreview;
     private LinearLayout home;
     private ListView list;
     private TextView message,count;
@@ -156,9 +160,36 @@ public final class DirectActivity extends Activity {
         }
     }
     private void describe(String state){
+        if(preview>=0)return;
         ui.removeCallbacks(hideMessage);
         message.setText(channels.optJSONObject(index).optString("name")+"　"+state);
         message.setVisibility(View.VISIBLE);
+    }
+    private void cancelPreview(){
+        ui.removeCallbacks(tune);
+        held="";
+        if(preview<0)return;
+        preview=-1;
+        if(failed)describe("暂时无法播放　确定重试　返回选台");
+        else if(paused)describe("已暂停　确定继续");
+        else if(player!=null&&!player.isPlaying())describe("正在连接　线路 "+(line+1)+" / "+lines.length());
+        else message.setVisibility(View.GONE);
+    }
+    private void confirmPreview(){
+        int target=preview;
+        cancelPreview();
+        if(player!=null&&target>=0&&(target!=index||failed))watch(target);
+    }
+    private void previewChannel(String key,int step){
+        ui.removeCallbacks(tune);
+        ui.removeCallbacks(hideMessage);
+        held=key;
+        preview=Math.floorMod((preview<0?index:preview)+step,channels.length());
+        message.setText(String.format(Locale.ROOT,"%03d  %s　松手换台　确定播放　返回取消",
+                preview+1,channels.optJSONObject(preview).optString("name")));
+        message.setVisibility(View.VISIBLE);
+        // Replace this safety timeout on key-up, even on slow-repeat remotes.
+        ui.postDelayed(tune,1200);
     }
     private void cancelTimers(){
         ui.removeCallbacks(timeout);
@@ -179,7 +210,7 @@ public final class DirectActivity extends Activity {
         lastAdvance=android.os.SystemClock.elapsedRealtime();
         ui.postDelayed(progress,2500);
         describe("线路 "+(line+1)+" / "+lines.length()+"　上下换台　右键换线路　返回选台");
-        ui.postDelayed(hideMessage,3000);
+        if(preview<0)ui.postDelayed(hideMessage,3000);
     }
     private void pause(){
         paused=true;
@@ -244,6 +275,7 @@ public final class DirectActivity extends Activity {
         player.play();
     }
     private void closePlayer(){
+        cancelPreview();
         if(player==null)return;
         cancelTimers();
         screen.setKeepScreenOn(false);
@@ -258,14 +290,37 @@ public final class DirectActivity extends Activity {
         list.setSelectionFromTop(index,size(147));
     }
     @Override protected void onPause(){closePlayer();super.onPause();}
-    @Override public void onBackPressed(){if(player!=null)closePlayer();else finish();}
+    @Override public void onWindowFocusChanged(boolean focused){
+        super.onWindowFocusChanged(focused);
+        if(!focused)cancelPreview();
+    }
+    @Override public void onBackPressed(){
+        if(preview>=0)cancelPreview();
+        else if(player!=null)closePlayer();
+        else finish();
+    }
     @Override public boolean dispatchKeyEvent(KeyEvent event){
         String key=TvActivity.action(event.getKeyCode());
         if(key==null||player==null&&("up".equals(key)||"down".equals(key)))return super.dispatchKeyEvent(event);
-        if(event.getAction()!=KeyEvent.ACTION_DOWN)return true;
-        if(event.getRepeatCount()>0&&!key.matches("up|down|pageUp|pageDown"))return true;
+        if(event.getAction()!=KeyEvent.ACTION_DOWN){
+            if(held.equals(key)){
+                if(event.isCanceled())cancelPreview();
+                else{
+                    held="";
+                    ui.removeCallbacks(tune);
+                    ui.postDelayed(tune,200);
+                }
+            }
+            return true;
+        }
+        if(event.getRepeatCount()>0){
+            if(!TvActivity.channelKey(key)&&!"pageUp".equals(key)&&!"pageDown".equals(key))return true;
+            if(TvActivity.staleRepeat(event,lastRepeat))return true;
+        }
+        lastRepeat=event.getEventTime();
         if("back".equals(key)){onBackPressed();return true;}
         if("menu".equals(key)){
+            cancelPreview();
             startActivity(new Intent(this,TvActivity.class));
             finish();
             return true;
@@ -279,6 +334,10 @@ public final class DirectActivity extends Activity {
             case "pageDown" -> 8;
             default -> 0;
         };
+        if(preview>=0&&step==0){
+            if("ok".equals(key)){confirmPreview();return true;}
+            cancelPreview();
+        }
         if(player==null){
             int at=Math.max(0,list.getSelectedItemPosition());
             if("ok".equals(key)||"play".equals(key))watch(at);
@@ -288,7 +347,7 @@ public final class DirectActivity extends Activity {
                 if(step!=0)list.setSelection(Math.max(0,Math.min(n-1,at+step)));
             }
         }else if(step!=0){
-            if(event.getRepeatCount()==0)watch(Math.floorMod(index+step,n));
+            previewChannel(key,step);
         }else if("stop".equals(key))closePlayer();
         else if("right".equals(key)&&!failed&&!paused){
             if(line+1<lines.length())nextLine();

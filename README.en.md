@@ -7,8 +7,8 @@
 <p align="center"><a href="README.md">简体中文</a> · English</p>
 
 <p align="center">
-  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11"><strong>Download Android TV</strong></a> ·
-  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/v0.8.7"><strong>Download mobile and Windows</strong></a> ·
+  <a href="https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/v0.8.17"><strong>Download the latest release</strong></a> ·
+  <a href="docs/development.md">Developer guide</a> ·
   <a href="docs/guide.md">User guide</a> ·
   <a href="docs/tv.md">TV remote</a> ·
   <a href="docs/mirror.md">Playlist mirrors</a> ·
@@ -17,22 +17,27 @@
 
 **WanderScreen** is a free, open-source live TV player for Android phones and tablets, Windows and Android TV. No account is required. The app stores subscriptions, favorites, viewing history and program guides on your device. It inserts no ads. Broadcasters may include advertising.
 
-## Android TV 0.3.11
+## Download and install
 
-[Download the TV APK](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/download/tv-v0.3.11/WanderScreen-TV-0.3.11.apk) · [Release notes and checksum](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11) · [TV guide](docs/tv.md)
+| Device | Download | Getting started |
+| --- | --- | --- |
+| Android 8.0+ phone or tablet | [0.8.17 APK](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/download/v0.8.17/WanderScreen-WebTV-0.8.17-Android.apk) | Tap a channel to play. Swipe vertically in full screen to switch channels. |
+| Windows 10 / 11 x64 | [0.8.17 portable ZIP](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/download/v0.8.17/WanderScreen-WebTV-0.8.17-Windows-x64.zip) | Extract the entire ZIP and run `此时天涯-webTV.exe`. Use ↑ ↓ to change channels, ← → for volume, R to switch streams and L to return to the previous channel. |
+| Android TV 8.0+ or TV box | [0.3.20 TV APK](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/download/v0.8.17/WanderScreen-TV-0.3.20.apk) | Use the D-pad to browse. Press OK for full screen, hold OK to favorite, or press Right during playback for the menu. |
 
-If the app stays on the logo, press Menu on the remote during startup. The app also tries to open compatibility mode automatically if the home screen has not loaded after about 10 seconds. This mode uses bundled direct streams. Your favorites and subscriptions remain in the full interface. This update also fixes playback after backgrounding, rapid pause and resume commands, and unwanted stream changes after pressing Play again.
+[Release notes and files](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/v0.8.17) · [SHA-256 checksums](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/download/v0.8.17/WanderScreen-0.8.17-TV-0.3.20-SHA256.txt) · [Previous releases](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases)
 
-## Playback recheck in six countries
+Both APKs use the project’s preview certificate. To upgrade in place, choose the same platform and signing certificate. The two Android apps store data separately. The Windows portable build is unsigned. The interface and guides are primarily in Chinese.
 
-**We confirmed playback for 28 more channels.** Twenty-seven channels that originally had one stream received a working backup. RTHK TV 31 in Hong Kong, China played again on its existing streams.
+The mobile app and full TV interface use the system WebView. If the TV stays on the logo, press Menu to open compatibility mode. The app also tries to switch automatically after about 10 seconds. Compatibility mode uses bundled direct streams. The full interface keeps your subscriptions and favorites. [TV startup help](docs/tv.md#打开应用后只看到图标)
 
-- We followed up on 539 unresolved channels from the [previous review](docs/verification-0.8.8.md) in China (including Hong Kong, Macao and Taiwan), the UK, the US, Australia, Canada and New Zealand. Of these, 484 originally had just one stream.
-- We verified 24 US community channels plus Tonghua News in mainland China, Sooriyan TV in Canada and Channel 200 in New Zealand. Each new stream was tested separately on Windows. Existing streams were retained. Within the selected countries, 511 channels remain unconfirmed, including 457 from the single-stream group.
-- Across all rounds, 174 of the original 992 channels have played at least once. Playback remains unconfirmed for 818. Location, network and broadcast hours affect availability.
-- These streams are included in the Android and Windows 0.8.9 source and the Android TV 0.3.11 release. See the download table for published builds.
+## What’s new
 
-[Playback evidence and sources](docs/verification-0.8.9.md) · [539-channel CSV](docs/recheck-0.8.9.csv) · [Bundled channel counts](docs/coverage.md) · [Earlier 992-channel CSV](docs/recheck-0.8.8.csv)
+- **Find a source.** Search by name or hostname and filter for personal sources, updates to retry, or disabled sources. Tap the magnifying glass in the source manager, press `Ctrl+F` on Windows, or press Right in the TV source list. Filters leave the scope of bulk updates unchanged. [Screenshots](docs/guide.md#查找电视源)
+- **Edit a subscription.** Rename it or change its URL in place. Phones and Windows can also replace an imported file. If validation fails, the app keeps the old playlist. Favorites and history carry over when channel identifiers stay the same.
+- **Get started sooner.** On phones and Windows, you can type a subscription while local data loads and save it once ready. The source list loads 32 cards at a time and searches all entries. TV navigation handles rapid taps and long presses more smoothly.
+- **Choose countries.** In Settings, select countries for manual playlist updates or stream checks. All three apps remember your selection. TV disables automatic updates and background checks by default.
+- **Keep watching.** A refresh keeps the current stream running. If it fails, the player tries the latest addresses. You can pin a favorite to the top of your list or remove a single history entry.
 
 ![Android TV home and channel list](docs/tv-home.png)
 
@@ -42,18 +47,6 @@ If the app stays on the logo, press Menu on the remote during startup. The app a
     <td><img src="docs/windows-tools-07.png" alt="Windows channel and picture controls"></td>
   </tr>
 </table>
-
-## Download and controls
-
-| Platform | Published version | Controls |
-| --- | --- | --- |
-| Android 8.0+ phone or tablet | 0.8.7 | Tap to play. Swipe up or down in full screen to change channels. Lock the screen to prevent accidental taps. |
-| Windows 10 / 11 x64 | 0.8.7 | ↑ ↓ change channel, ← → adjust volume, R switches streams, L returns to the previous channel, Ctrl + F searches. |
-| Android TV 8.0+ | [0.3.11](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases/tag/tv-v0.3.11) | Use the D-pad to browse. Press OK for full screen, hold OK to favorite. Press Right while connecting to switch streams or during playback to open the menu. |
-
-Open **Assets** in [GitHub Releases](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/releases). Choose the file ending in `-Android.apk` for phones and tablets, the APK starting with `WanderScreen-TV-` for TV, or `-Windows-x64.zip` for Windows. Extract the entire ZIP before launching `此时天涯-webTV.exe`. APKs use a preview certificate. The Windows portable build is unsigned.
-
-The mobile app and full TV interface use the system WebView. TV compatibility mode plays bundled direct streams without WebView. The TV app needs a compatible Android TV launcher. You can install both Android apps on one device. Each keeps its own data. The interface and linked guides are primarily in Chinese.
 
 ## Browse and play
 
@@ -65,9 +58,19 @@ The mobile app and full TV interface use the system WebView. TV compatibility mo
 
 ## Updates and checks
 
-The app checks remote playlists every six hours by default. If it was closed, it catches up when reopened. Failed updates preserve the last usable data. Where direct GitHub access is unavailable, choose **不直连 GitHub** and then **全部更新**. The mirror handles supported public lists. Your subscriptions, guides and playback URLs are kept out of mirror requests.
+Android phones and Windows check remote playlists every six hours by default and catch up when reopened. Starting with TV 0.3.12, automatic updates and background checks are off by default. TV users can select countries for manual updates. Failed updates preserve the last usable data. Where direct GitHub access is unavailable, choose **不直连 GitHub** and then **全部更新**. Your subscriptions, guides and playback URLs are kept out of mirror requests.
 
-All 27 new backup streams support playlist updates. Tonghua News uses IPTV-org. The project maintains the other 26 in separate regional lists. The app checks the title, channel identifier and host before accepting a replacement. The bundled Lite catalog contains 3,777 channels and 5,587 streams or embedded pages. A catalog entry alone does not establish that a channel will play.
+The player retries your manually selected stream when the network reconnects. After a partial update you can retry just the missing playlists. Phones and Windows keep your place in the channel list during a refresh.
+
+## Channel coverage
+
+The [bundled Lite catalog](docs/coverage.md) contains **3,837 channels**, including 898 with multiple candidates, and 5,693 streams or embedded pages. Availability varies by network, region, time and broadcast rights. Counts may change after updates.
+
+The [0.8.9 review](docs/verification-0.8.9.md) revisited 539 of the [original 992 channels](docs/recheck-0.8.8.csv) and confirmed playback for 28 more. Of these, 27 originally had one stream and received a working backup. The [per-channel results](docs/recheck-0.8.9.csv) describe that test period.
+
+Android and Windows 0.8.11 and TV 0.3.14 added [65 streams checked by decoding and inspecting video frames](docs/verification-0.8.11.md). These cover 33 new channels and 32 existing ones. Another 44 existing streams now have online updates. Backup playlists can update when the primary lists are offline.
+
+The [previous Guovin IPTV-API update](docs/verification-0.8.10.md) switched to GitHub Pages. Guovin publishes on demand. Public CDN mirrors for this provider only carry the older Git archive.
 
 While you watch, an optional low-rate check reads manifests or response headers without downloading video segments. It skips mainland Chinese channels, checks each address at most once in seven days and resumes after a restart. A channel turns red only when all its streams fail the check. A reachable manifest alone cannot confirm playback.
 
@@ -89,7 +92,7 @@ npm.cmd start
 
 | Target | Command | Output |
 | --- | --- | --- |
-| Windows portable | `npm.cmd run windows` | `release/WanderScreen-WebTV-0.8.9-Windows-x64.zip` |
+| Windows portable | `npm.cmd run windows` | `release/WanderScreen-WebTV-0.8.17-Windows-x64.zip` |
 | Android debug | `npm.cmd run android` | `android/app/build/outputs/apk/debug/app-debug.apk` |
 | Android TV debug | `npm.cmd run android:tv` | `android/tv/build/outputs/apk/debug/tv-debug.apk` |
 
@@ -97,9 +100,11 @@ Android builds use JDK 17, Android SDK Platform 35 and Build Tools 34.0.0 and 35
 
 ## Development
 
+The [developer guide (Chinese)](docs/development.md) covers the shared playback queue, update state, build steps and device checks. Run `npm.cmd run test:collections` to check favorites, history, reconnects and scroll position. Run `npm.cmd run test:rotation` to test playlist changes during playback and selective retries across restarts using local fixtures.
+
 `src/` contains React components and shared channel logic. Windows uses Electron and hls.js in `desktop/`. Android uses Java and Media3 in `android/app/`. The TV interface and native remote controls live in `tv/` and `android/tv/`.
 
-Run `npm.cmd run test:player` and `npm.cmd run test:tv` with Edge or Chrome. Set `TV_CHROME` to override the browser path. Other checks include `test:sync`, `test:health`, `test:weekly` and `test:delivery`. When [reporting an issue](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/issues), include your platform, version, reproduction steps and symptoms. Remove subscription URLs, tokens, device identifiers and personal information first.
+See the [developer guide](docs/development.md) for regression tests and package checks. Run `npm.cmd run test:source-browser` to check source filters, startup and storage failures. Run `npm.cmd run test:player` and `npm.cmd run test:tv` with Edge or Chrome. Set `TV_CHROME` to override the browser path. Other checks include `test:sync`, `test:health`, `test:weekly` and `test:delivery`. When [reporting an issue](https://github.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/issues), include your platform, version, reproduction steps and symptoms. Remove subscription URLs, tokens, device identifiers and personal information first.
 
 [Research](docs/research.md) · [Branding](branding/README.md) · [Artwork](docs/art.md)
 

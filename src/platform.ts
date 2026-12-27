@@ -1,8 +1,8 @@
 import {preference} from './preferences'
 import type {Results,Result} from './health'
 import { decode, parse, accept, webUrl, type Source } from './playlist'
-import {defaultDelivery,delivered,refreshEdition,type Delivery} from './delivery'
-import {parseChina,isChinaFeed} from './mainland'
+import {batchDownload,defaultDelivery,delivered,refreshEdition,type Delivery} from './delivery'
+import {refreshChina,isChinaFeed} from './mainland'
 import { curated } from './catalog'
 import { compatible, freeURL, newsURL, refreshWorld, regionPrefix, worldId } from './world'
 import {editions,parseBroadcasts,webFeed} from './regional'
@@ -32,13 +32,14 @@ declare global {
 
 export const mobile=window.Xiaoju
 const fileLimit=4*1024*1024
-export async function get(url:string,guide=false,probe?:AbortSignal,timeoutMs=20000) {
+export async function get(url:string,guide=false,probe?:AbortSignal,timeoutMs=20000,cancel?:AbortSignal) {
   const limit=probe?128*1024:fileLimit
   const oversized=probe?'检测清单超过 128 KB':'清单超过 4 MB'
   const controller=new AbortController()
   const abort=()=>controller.abort()
-  if(probe?.aborted)abort()
-  probe?.addEventListener('abort',abort,{once:true})
+  const signal=probe||cancel
+  if(signal?.aborted)throw Error('请求已停止')
+  signal?.addEventListener('abort',abort,{once:true})
   const timer=setTimeout(abort,probe?6000:timeoutMs)
   try {
     const r=await fetch(mobile?'/playlist?'+(probe?'probe=1&':'')+'url='+encodeURIComponent(url):url,{
@@ -94,7 +95,7 @@ export async function get(url:string,guide=false,probe?:AbortSignal,timeoutMs=20
   }catch(err){
     if (err instanceof TypeError || (err instanceof DOMException && err.name==='AbortError')) throw Error('连接失败或超时')
     throw err
-  }finally{clearTimeout(timer);probe?.removeEventListener('abort',abort)}
+  }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
 }
 
 const downloads=new Map<string,ReturnType<typeof get>>()
@@ -102,7 +103,16 @@ function playlist(url:string,timeoutMs:number){
   if(!downloads.has(url))downloads.set(url,get(url,false,undefined,timeoutMs).finally(()=>downloads.delete(url)))
   return downloads.get(url)!
 }
-export async function update(source:Source,lite=read('lite',true),active=()=>true){
+// Keep cancellation local to one update. A cancelled batch must never abort
+// a separate subscription import or leave its rejected promise in the next batch.
+export function editionBatch(signal:AbortSignal){
+  const requests=new Map<string,ReturnType<typeof get>>()
+  return batchDownload((url,timeout)=>{
+    if(!requests.has(url))requests.set(url,get(url,false,undefined,timeout,signal).finally(()=>requests.delete(url)))
+    return requests.get(url)!
+  })
+}
+export async function update(source:Source,lite=read('lite',true),active=()=>true,download=playlist,retryOnly=false){
   const config=read<Delivery>('delivery',defaultDelivery)
   const country=source.url.match(/^https?:\/\/iptv-org\.github\.io\/iptv\/(?:countries|raw)\/([a-z]{2})\.m3u/i)?.[1]
   if(lite&&((country&&!inScope(country.toLowerCase()))||[freeURL,newsURL,'https://iptv-org.github.io/iptv/index.m3u'].includes(source.url)
@@ -110,11 +120,11 @@ export async function update(source:Source,lite=read('lite',true),active=()=>tru
     throw Error('当前为精简模式，请切换到完整频道库后再订阅')
   }
   const pack=editions.find(e=>e.id===source.id)
-  if(pack)return refreshEdition(source,pack,config,playlist,active)
+  if(pack)return refreshEdition(source,pack,config,download,active,retryOnly)
   if(lite&&(source.id===worldId||source.id===indexId||source.id===freeId||
     source.id.startsWith(regionPrefix+'languages/')))throw Error('完整模式下可更新该源')
   if(source.id===worldId){
-    const [news,free]=await Promise.all([newsURL,freeURL].map(url=>delivered(source,url,config,playlist,(text,base)=>{
+    const [news,free]=await Promise.all([newsURL,freeURL].map(url=>delivered(source,url,config,download,(text,base)=>{
       const items=parse(text,base)
       const required=url===newsURL?['NBCNewsNOW.us@SD','ABCNewsLive.us@SD']:['BBCNews.uk','NHKWorldJapan.jp']
       if(!items.some(c=>required.includes(c.id)))throw Error('国际清单不完整')
@@ -122,21 +132,25 @@ export async function update(source:Source,lite=read('lite',true),active=()=>tru
     })))
     return {...accept(source,refreshWorld(news.data,free.data,source.channels)),via:[...new Set([news.host,free.host])].join('、')}
   }
-  const result=await delivered(source,source.url,config,playlist,(text,base)=>{
+  const result=await delivered(source,source.url,config,download,(text,base)=>{
     if(source.id===webFeed.id){
       const channels=parseBroadcasts(text)
       if(channels.length<100)throw Error('网页频道清单不完整')
       return accept(source,channels)
     }
     if(source.id===indexId||source.id===freeId)return accept(source,parseGlobal(text,source.url))
-    if(isChinaFeed(source.id))return accept(source,parseChina(text))
+    if(isChinaFeed(source.id))return refreshChina(source,text)
     const items=parse(text,base,source.name).filter(ch=>scopedChannel(ch,source.id,lite))
     if(source.id.startsWith(regionPrefix)){
       const channels=compatible(items)
       if(!channels.length)throw Error('这份清单暂时没有兼容的 HTTPS 视频源')
       return accept(source,channels)
     }
-    if(items[0]?.id==='direct')items[0].urls=[source.url]
+    // Some ordinary M3U lists assign tvg-id="direct" to a real station.
+    // Only the HLS wrapper created by parse() points at the response URL.
+    if(items.length===1&&items[0].id==='direct'&&items[0].urls.length===1&&items[0].urls[0]===base){
+      items[0].urls=[source.url]
+    }
     return accept(source,source.id==='public'?curated(items):items)
   })
   return {...result.data,via:result.host}

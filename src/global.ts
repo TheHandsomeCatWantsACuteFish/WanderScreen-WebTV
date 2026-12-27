@@ -19,6 +19,7 @@ export const globalFeeds=[
   {id:freeId,name:'全球频道 · Free-TV',url:freeURL}
 ]
 export const builtIn=(id:string)=>isPack(id)||id===webFeed.id||id==='public'||id===worldId||id===indexId||id===freeId||id===officialId||isChinaFeed(id)
+export const personalSource=(id:string)=>!builtIn(id)&&!id.startsWith(regionPrefix)
 export const chinaRegions=['cn','hk','mo','tw']
 const livePages=new Map([
   ['cbsnews247.us','https://www.cbsnews.com/live/'],
@@ -152,10 +153,11 @@ export function indexChannels(list:Source[]){
       const domestic=shared&&code==='cn'
       const categoryList=[...new Set([...(ch.groups||ch.group.split(';')).map(genre),...(domestic?extraCategories(ch):[])])]
       const group=categoryList[0]||'其他'
-      const key=code+'|'+channelKey(ch.id)
-      const title=titleKey(ch.name)
+      // Personal playlists preserve their own channel identity, even on a title or URL match.
+      const key=shared?code+'|'+channelKey(ch.id):''
+      const title=shared?titleKey(ch.name):''
       const named=title.length>=3&&!(ch.id.includes('@')&&!/@(?:sd|hd|fhd|uhd|4k|8k|[0-9]{3,4}p)$/i.test(ch.id))?code+'|'+title:''
-      const route=code+'|'+ch.urls[0]
+      const route=shared?code+'|'+ch.urls[0]:''
       const prior=shared&&(ids.get(key)||(ch.urls.length?routes.get(route):undefined)||(domestic?mainland.get(domesticKey(ch)):undefined)||(named?titles.get(named):undefined))
       if(prior){
         if(!prior.aliases.includes(uid))prior.aliases.push(uid)
@@ -190,8 +192,9 @@ export function indexChannels(list:Source[]){
   }
   for(const item of all){
     if(item.region==='cn')item.mainlandType=mainlandType(item)
-    const stationId=channelKey(item.id)
-    if(item.sources.some(builtIn)){
+    const hasBuiltIn=item.sources.some(builtIn)
+    if(hasBuiltIn){
+      const stationId=channelKey(item.id)
       // A shipped preference only reorders an existing pair. An upstream change to
       // either URL invalidates it. Manual selection and local playback data still win.
       const preferred=preferredRoutes.get(item.urls[0])
@@ -222,7 +225,7 @@ export function indexChannels(list:Source[]){
       const stationPage=item.sources.includes(officialId)&&item.region==='cn'&&item.name.endsWith('卫视')
         ?satellitePage(item.name):undefined
       const urls=[...(stationPage?[stationPage]:[]),...(item.website?[item.website]:[]),...(item.pages||[])]
-      item.pages=[...new Set(item.sources.some(builtIn)?urls.map(currentStationPage):urls)]
+      item.pages=[...new Set(hasBuiltIn?urls.map(currentStationPage):urls)]
       if(item.sources.includes(webFeed.id)&&item.region==='cn'){
         item.pages=item.pages.map(u=>stationChoice(u,item.name))
       }
@@ -235,11 +238,16 @@ export function indexChannels(list:Source[]){
       }else item.urls=[...item.urls,...pages]
     }
     if(item.region==='cn')item.urls=mainlandRoutes(item,item.sources.includes(officialId),item.sources.includes(webFeed.id))
-    if(item.sources.some(builtIn)){
+    if(hasBuiltIn){
       addReserves(item)
       addReviewed(item,packs.get(item.region))
     }
     // A bookmark from the old global lists must resolve in country-only mode too.
+    if(item.region==='cn'&&item.name==='泸县新闻综合'&&item.sources.includes('cn-api')){
+      const old=JSON.stringify(['cn-live','local:泸县新闻综合.cn'])
+      if(!map.has(old)){map.set(old,item);item.aliases.push(old)}
+    }
+    if(!item.sources.some(isPack))continue
     for(const alias of [...item.aliases]){
       const [source,id]=JSON.parse(alias)
       if(!isPack(source))continue

@@ -2,11 +2,25 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {indexChannels} from '../src/global'
 import {official,includeChina} from '../src/mainland'
+import {guovinVerified} from '../src/guovin'
+import {offlineChannels} from '../src/provenance'
 import {abcLiveId,abcLow,abcMaster,globalNews,includeWorld,refreshWorld} from '../src/world'
 import {validPage,parseBroadcasts} from '../src/regional'
-import {lastFailure,lineLabel,playbackIssue,playOrder,rememberFailure,rememberLine} from '../src/tuning'
+import {lastFailure,lineLabel,playbackIssue,playOrder,reconcilePlan,rememberFailure,rememberLine} from '../src/tuning'
 import preferences from '../src/preferred-routes.json'
 import {probe} from '../src/health'
+
+test('播放时清单连续换址，保留已试线路，只把新清单中未试过的地址排入后续尝试',()=>{
+  const [a,b,c,d,e]='abcde'.split('').map(x=>'https://rotation.test/'+x+'.m3u8')
+  const original=playOrder([a,b,c],undefined,1)
+  assert.equal(reconcilePlan(original,1,[a,b,c]),original)
+  const next=reconcilePlan(original,1,[d,b,e],undefined,e)
+  assert.deepEqual(next.map(r=>r.url),[b,a,e,d])
+  assert.equal(next[1],original[1])
+  assert.equal(next[2].index,2)
+  assert.deepEqual(reconcilePlan(next,2,[a,c,e,b]).map(r=>r.url),[b,a,e,c])
+  assert.equal(reconcilePlan(next,2,[]).length,3)
+})
 
 test('旧缓存和更新后的 ABC News Live 都优先使用常规直播，保留原收藏和独立的事件、澳洲频道',()=>{
   const [abc,bbc]=globalNews.channels
@@ -20,7 +34,7 @@ test('旧缓存和更新后的 ABC News Live 都优先使用常规直播，保�
   const au={...previous,id:'ABCNews.au',country:'au',urls:['https://example.org/au.m3u8']}
   const {all,map}=indexChannels([...updated,{...old,id:'pack/us',channels:[previous,event]},{...old,id:'pack/au',channels:[au]}])
   assert.equal(all.filter(c=>c.name.includes('ABC')).length,3)
-  assert.deepEqual(all.slice(3).map(c=>c.id),['CineRomantico.us@SD'])
+  assert.deepEqual(all.slice(3).map(c=>c.id),[...offlineChannels('us'),...offlineChannels('au')].map(c=>c.id))
   assert.equal(map.get(JSON.stringify(['pack/us','ABCNews.us']))?.id,abcLiveId)
   assert.deepEqual(all[0].urls,abc.urls)
   assert.deepEqual(playOrder(all[0].urls).map(r=>r.url).slice(0,2),[abcMaster,abcLow])
@@ -41,6 +55,7 @@ test('卫视离线保留本省官网，升级历史频道号，第三方订阅�
   for(const item of others){
     assert.ok(item.pages?.every(validPage))
     assert.ok(item.urls.every(url=>item.pages?.includes(url)||new URL(url).hostname==='shangyan-livod-cdn.cmsrict.com'||
+      (guovinVerified.get(url)===item.name&&item.origins?.[url]?.source==='Guovin/iptv-api')||
       (item.name==='广东卫视'&&url==='https://h5cdn3.kylintv.tv/live/gdtvhd_iphone.m3u8'&&item.origins?.[url]?.source==='CCSH/IPTV')))
     assert.equal(item.urls.length,new Set(item.urls).size)
   }

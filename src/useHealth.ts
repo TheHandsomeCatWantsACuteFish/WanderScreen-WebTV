@@ -4,14 +4,17 @@ import {batchSize,type Results,type Result} from './health'
 import {fresh,gapMs,inspectRoute,inspectionPlan,pending,settleMs,week} from './weekly'
 import type {Source} from './playlist'
 import type {Item} from './global'
+import type {Maintenance} from './maintenance'
 import {checkHeaders,get,loadInspections,read,saveInspections,stored} from './platform'
 
-type Progress={id:string;done:number;total:number}
-export function useHealth(sources:Source[],items:Item[],raw:Source[],ready:boolean,updating:boolean,notify:(message:string)=>void){
-  const [enabled,setEnabled]=useState(()=>read('weeklyHealth',true))
+type Progress={id:string;done:number;total:number;selection?:Set<string>}
+export function useHealth(sources:Source[],items:Item[],raw:Source[],ready:boolean,updating:boolean,notify:(message:string)=>void,maintenance:Maintenance={}){
+  const {waitForIdle,manualByDefault}=maintenance
+  const preference=manualByDefault?'tvAutoChecks':'weeklyHealth'
+  const [enabled,setEnabled]=useState(()=>read(preference,!manualByDefault))
   const [results,setResults]=useState<Results>()
   const [manual,setManual]=useState<Progress>()
-  const [live,setLive]=useState({url:'',since:0})
+  const [live,setLive]=useState({url:'',since:0,connecting:false})
   const [awake,setAwake]=useState(!document.hidden&&navigator.onLine)
   const [clock,setClock]=useState(Date.now)
   const [error,setError]=useState(false)
@@ -44,11 +47,13 @@ export function useHealth(sources:Source[],items:Item[],raw:Source[],ready:boole
     setManual(undefined)
     stop()
   },[stop])
-  const onPlayback=useCallback((url:string)=>{
-    if(!url){stop();setManual(undefined)}
-    setLive(old=>old.url===url?old:{url,since:Date.now()})
+  const onPlayback=useCallback((url:string,connecting=false)=>{
+    // Do not lose a manual scan when changing channels. The next probe waits
+    // for the playback grace period and skips the active stream.
+    if(!url){stop();setManual(job=>job?{...job}:undefined)}
+    setLive(old=>old.url===url&&old.connecting===connecting?old:{url,since:Date.now(),connecting})
   },[stop])
-  useEffect(()=>{storePreference('weeklyHealth',JSON.stringify(enabled))},[enabled])
+  useEffect(()=>{storePreference(preference,JSON.stringify(enabled))},[enabled,preference])
   useEffect(()=>{
     let cancelled=false
     Promise.all([loadInspections(),stored<Results>('lineHealth')]).then(async([checks,prior])=>{
@@ -124,24 +129,39 @@ export function useHealth(sources:Source[],items:Item[],raw:Source[],ready:boole
   function run(id:string){
     if(!awake||!navigator.onLine){notify('请联网后再检测');return}
     if(!ready||!results||manual||error)return
-    const count=pending(feeds.get(id)||[],results).length
-    if(!count){notify('这些线路在七天内已检测过');return}
+    const waiting=pending(feeds.get(id)||[],results)
+    if(!waiting.length){notify('这些线路在七天内已检测过');return}
+    const count=waiting.filter(url=>url!==live.url).length
+    if(!count){notify('已跳过正在播放的线路');return}
     stop()
     setManual({id,total:Math.min(count,batchSize),done:0})
   }
+  function runCountries(selected:ReadonlySet<string>){
+    if(!selected.size){notify('请先选择国家');return}
+    if(!awake||!navigator.onLine){notify('请联网后再检测');return}
+    if(!ready||!results||error){notify('检测进度不可用，请稍后重试');return}
+    if(manual||updating){notify('请等待当前任务完成');return}
+    // Snapshot only eligible routes. A later feed refresh cannot silently expand this job.
+    const eligible=inspectionPlan(items,selected).urls
+    const selection=new Set(pending(eligible,results).filter(url=>url!==live.url))
+    if(!selection.size){notify('没有待检线路，已跳过大陆、在播及七天内检测过的线路');return}
+    stop()
+    setManual({id:'countries',selection,total:selection.size,done:0})
+  }
   function cancel(){stop();setManual(undefined)}
   useEffect(()=>{
-    if(!ready||!results||!awake||error||updating||document.hidden||!navigator.onLine)return
+    if(!ready||!results||!awake||error||updating||live.connecting||document.hidden||!navigator.onLine)return
     if(!manual&&(!enabled||!live.url))return
-    const list=manual?pending(feeds.get(manual.id)||[],results):queue
-    const url=list.find(u=>u!==live.url)
+    const list=manual&&!manual.selection?pending(feeds.get(manual.id)||[],results):queue
+    const url=list.find(u=>u!==live.url&&(!manual?.selection||manual.selection.has(u)))
     if(!url){if(manual)setManual(undefined);return}
     const controller=new AbortController()
     checking.current=controller
     const {signal}=controller
     const now=Date.now()
-    const delay=live.url?Math.max(0,live.since+settleMs-now,last.current+gapMs-now):200
+    const delay=live.url?Math.max(0,live.since+settleMs-now,last.current+gapMs-now):manual?.selection?700:200
     const timer=window.setTimeout(async()=>{
+      if(waitForIdle)await waitForIdle()
       if(signal.aborted||document.hidden||!navigator.onLine)return
       last.current=Date.now()
       const result=await inspectRoute(url,plan.pages.has(url),signal,
@@ -149,15 +169,19 @@ export function useHealth(sources:Source[],items:Item[],raw:Source[],ready:boole
       if(!result||signal.aborted||document.hidden||!navigator.onLine)return
       last.current=Date.now()
       record(url,manual?{...result,manual:true}:result)
-      if(manual)setManual(manual.done+1>=manual.total?undefined:{...manual,done:manual.done+1})
+      if(manual){
+        if(manual.selection&&manual.done+1>=manual.total)notify('已完成 '+manual.total+' 条线路检测')
+        setManual(manual.done+1>=manual.total?undefined:{...manual,done:manual.done+1})
+      }
     },delay)
     return ()=>{
       clearTimeout(timer);controller.abort()
       if(checking.current===controller)checking.current=null
     }
-  },[enabled,manual,ready,results,awake,updating,error,queue,feeds,plan,live,record])
+  },[enabled,manual,ready,results,awake,updating,error,queue,feeds,plan,live,record,waitForIdle])
   const total=plan.urls.size
-  const state=error?'无法保存，检测暂停':!loaded||!ready?'正在读取进度':!enabled?'已暂停':
+  const state=error?'无法保存，检测暂停':!loaded||!ready?'正在读取进度':
+    manual?(updating?'检测等待更新完成':live.connecting?'检测等待播放稳定':'手动检测中'):!enabled?'已暂停':
     done===total?'本周已完成':!awake?'等待联网':updating?'等待更新完成':!live.url?'等待播放':queue.length===1&&queue[0]===live.url?'等待换台':'低速检测'
-  return {enabled,setEnabled,feeds,results,onPlayback,run,progress:manual,cancel,state,done,total,error}
+  return {enabled,setEnabled,feeds,results,onPlayback,run,runCountries,progress:manual,cancel,state,done,total,error}
 }

@@ -5,6 +5,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.text.InputType;
 import android.view.KeyEvent;
 import android.view.View;
@@ -42,10 +43,20 @@ public final class TvActivity extends MainActivity {
     private boolean pending,consumed;
     private long lastRepeat;
     private final Runnable hold=()->{
-        if(pending&&!consumed){consumed=true;send("hold",0);}
+        if(pending&&!consumed){consumed=true;release("ok",false);send("hold",0);}
     };
+    static boolean channelKey(String key){
+        return "up".equals(key)||"down".equals(key)||"next".equals(key)||"prev".equals(key);
+    }
+    static boolean staleRepeat(KeyEvent e,long last){
+        // Keep individual taps. Do not replay an old auto-repeat backlog after a busy frame.
+        return e.getRepeatCount()>0&&(e.getEventTime()-last<85||SystemClock.uptimeMillis()-e.getEventTime()>120);
+    }
     private void send(String key,int count){
-        js("window.remoteKey && window.remoteKey("+JSONObject.quote(key)+","+count+")");
+        js("window.remoteKey && window.remoteKey("+JSONObject.quote(key)+","+count+","+channelKey(key)+")");
+    }
+    private void release(String key,boolean cancelled){
+        js("window.remoteRelease && window.remoteRelease("+JSONObject.quote(key)+","+cancelled+")");
     }
     @Override protected Class<TvStationActivity> stationClass(){return TvStationActivity.class;}
     @Override protected void configureBrowser(WebView view){
@@ -60,9 +71,17 @@ public final class TvActivity extends MainActivity {
         super.onWindowFocusChanged(focus);
         if(focus)getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-        else reset();
+        else {
+            reset();
+            if(ready)release("all",true);
+        }
     }
-    private void reset(){handler.removeCallbacks(hold);pending=false;}
+    private void reset(){reset(true);}
+    private void reset(boolean cancelled){
+        handler.removeCallbacks(hold);
+        if(pending&&!consumed)release("ok",cancelled);
+        pending=false;
+    }
     @Override protected void onPause(){
         foreground=false;
         handler.removeCallbacks(deadline);
@@ -109,10 +128,10 @@ public final class TvActivity extends MainActivity {
             return true;
         }
         if("ok".equals(key)){
-            if(down&&repeat==0){reset();pending=true;consumed=false;handler.postDelayed(hold,580);}
+            if(down&&repeat==0){reset();pending=true;consumed=false;send("press",0);handler.postDelayed(hold,580);}
             else if(!down){
                 boolean click=pending&&!consumed&&!event.isCanceled();
-                reset();
+                reset(!click);
                 if(click)send("ok",0);
             }
             return true;
@@ -120,12 +139,13 @@ public final class TvActivity extends MainActivity {
         if(down){
             reset();
             if(repeat>0){
-                if(!key.matches("up|down|left|right|prev|next|pageUp|pageDown"))return true;
-                if(event.getEventTime()-lastRepeat<85)return true;
+                if(!channelKey(key)&&!"left".equals(key)&&!"right".equals(key)&&!"pageUp".equals(key)&&!"pageDown".equals(key))return true;
+                if(staleRepeat(event,lastRepeat))return true;
+                repeat=Math.max(1,(int)((event.getEventTime()-event.getDownTime())/100));
             }
             lastRepeat=event.getEventTime();
             send(key,repeat);
-        }
+        }else if(channelKey(key))release(key,event.isCanceled());
         return true;
     }
 
@@ -144,15 +164,26 @@ public final class TvActivity extends MainActivity {
             });
         }
         @JavascriptInterface public void edit(String field,String initial){
-            if(!"search".equals(field)&&!"feed".equals(field)&&!"mirror".equals(field))return;
+            String title=switch(field==null?"":field){
+                case "search" -> "搜索频道";
+                case "sourceSearch" -> "搜索电视源名称或域名";
+                case "feed" -> "添加电视源网址";
+                case "mirror" -> "镜像目录（留空恢复默认）";
+                case "feedName" -> "修改电视源名称";
+                case "feedAddress" -> "新订阅地址（检查通过后替换）";
+                default -> null;
+            };
+            if(title==null)return;
             runOnUiThread(()->{
                 if(isFinishing()||isDestroyed())return;
                 EditText input=new EditText(TvActivity.this);
                 input.setSingleLine();
-                input.setInputType(InputType.TYPE_CLASS_TEXT|("search".equals(field)?0:InputType.TYPE_TEXT_VARIATION_URI));
+                boolean text="search".equals(field)||"sourceSearch".equals(field)||"feedName".equals(field);
+                input.setInputType(InputType.TYPE_CLASS_TEXT|(text?0:InputType.TYPE_TEXT_VARIATION_URI));
+                if("feedName".equals(field))input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});
                 input.setText(initial);input.selectAll();
                 AlertDialog dialog=new AlertDialog.Builder(TvActivity.this)
-                    .setTitle("search".equals(field)?"搜索频道":"feed".equals(field)?"添加电视源网址":"镜像目录（留空恢复默认）")
+                    .setTitle(title)
                     .setView(input).setNegativeButton("取消",null)
                     .setPositiveButton("确定",(d,which)->js("window.remoteText && window.remoteText("+JSONObject.quote(field)+","+
                         JSONObject.quote(input.getText().toString())+")")).create();

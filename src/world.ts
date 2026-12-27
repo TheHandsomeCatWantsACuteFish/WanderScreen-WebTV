@@ -10,8 +10,9 @@ export const directoryGroups=['countries','languages'] as const
 export type Kind=typeof directoryGroups[number]
 // The public preset reads the China playlist, but only selects a few stations.
 // A subscription to the full country list is a separate choice.
-export function subscribedSource(sources:Source[],url:string){
-  return sources.find(s=>s.id!=='public'&&s.id!==worldId&&!s.id.startsWith('pack/')&&s.url===url)
+export function subscribedSource(sources:Source[],url:string,except?:string){
+  const address=url.split('#')[0]
+  return sources.find(s=>s.id!==except&&s.id!=='public'&&s.id!==worldId&&!s.id.startsWith('pack/')&&s.url.split('#')[0]===address)
 }
 const pinned={
   countries:['us','uk','jp','kr','fr','de','ca','au','sg','in','es','it','cn','hk','tw','br','qa','tr'],

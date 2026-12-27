@@ -14,6 +14,8 @@ test('跳过大陆，保留中国香港、中国澳门、中国台湾和其他�
   const plan=inspectionPlan([cn,hk,mo,tw,us,us])
   assert.deepEqual([...plan.urls],['hk','mo','tw','us'].map(code=>url+code+'.m3u8'))
   assert.deepEqual([cn,hk,mo,tw].map(c=>c.nation),['cn','cn','cn','cn'])
+  assert.deepEqual([...inspectionPlan([cn,hk,mo,tw,us],new Set(['us'])).urls],[url+'us.m3u8'])
+  assert.deepEqual([...inspectionPlan([cn,hk,mo,tw,us],new Set(['cn'])).urls],['hk','mo','tw'].map(code=>url+code+'.m3u8'))
 })
 test('逐地址冷却七天，目录重排与新增时优先续检未完成的项',()=>{
   const t=1e12,results:Results=new Map([['B',{at:t+5,ok:false}],['A',{at:t,ok:true}]])

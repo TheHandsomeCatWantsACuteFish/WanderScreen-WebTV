@@ -1,6 +1,7 @@
 import {publisherNames as labels,feedList,matchUpdates} from './provenance'
 import {editions,webFeed,parseEdition} from './regional'
 import {chinaFeeds} from './mainland'
+import {guovinDate,guovinFeed} from './guovin'
 import {freeURL,newsURL,worldId,regionPrefix} from './world'
 import {indexURL} from './global'
 import {directory} from './catalog'
@@ -21,7 +22,7 @@ const files=new Map<string,string>([
   [freeURL,'Free-TV/IPTV@master/playlist.m3u8'],
   [chinaFeeds[0].url,'ralph2009/live@main/output/live.m3u'],
   [chinaFeeds[1].url,'vbskycn/iptv@master/tv/iptv4.m3u'],
-  [chinaFeeds[2].url,'Guovin/iptv-api@gd/output/result.m3u']
+  [guovinFeed.url,'Guovin/iptv-api@pages/result.m3u']
 ])
 for(const {inputs} of [...editions,{inputs:feedList}])for(const {url} of inputs){
   if(url.startsWith('https://raw.githubusercontent.com/')){
@@ -49,10 +50,12 @@ export function managed(source:Source,url:string){
 export function candidates(source:Source,url:string,config:Delivery){
   const path=resourcePath(url)
   if(!path||!managed(source,url)||config.mode==='origin')return [url]
-  const options=['https://cdn.jsdelivr.net/gh/'+path,'https://fastly.jsdelivr.net/gh/'+path]
+  // Guovin deploys Pages artifacts. jsDelivr can only serve the frozen Git branch.
+  const cdnPath=url===guovinFeed.url?'Guovin/iptv-api@gd/output/result.m3u':path
+  const options=['https://cdn.jsdelivr.net/gh/'+cdnPath,'https://fastly.jsdelivr.net/gh/'+cdnPath]
   const github=/^https:\/\/(?:raw\.githubusercontent\.com|[a-z0-9-]+\.github\.io)\//.test(url)
   if(!github||config.mode!=='cdn')options.unshift(url)
-  if(config.mode==='auto'&&source.via){
+  if(config.mode==='auto'&&source.via&&url!==guovinFeed.url){
     const last=source.via.split(' · ')[0].split('、')
     options.sort((a,b)=>Number(last.includes(new URL(b).hostname))-Number(last.includes(new URL(a).hostname)))
   }
@@ -65,6 +68,22 @@ export function candidates(source:Source,url:string,config:Delivery){
 }
 
 type Download=(url:string,timeout:number)=>Promise<{text:string;base:string}>
+// A shared, multilingual backup may cover several countries. Keep only those
+// public responses for one refresh pass. Each country still verifies its own rows.
+const sharedPaths=new Set(feedList.filter(f=>feedList.some(other=>
+  other.url===f.url&&other.region!==f.region)).map(f=>resourcePath(f.url)).filter(Boolean))
+export function batchDownload(download:Download):Download{
+  const cache=new Map<string,ReturnType<Download>>()
+  return (address,timeout)=>{
+    const path=resourcePath(address)
+    if(!(path&&sharedPaths.has(path))&&![...sharedPaths].some(p=>address.endsWith('/'+p)))return download(address,timeout)
+    const prior=cache.get(address)
+    if(prior)return prior
+    const request=download(address,timeout)
+    cache.set(address,request)
+    return request
+  }
+}
 export async function delivered<T>(source:Source,url:string,config:Delivery,download:Download,
   verify:(text:string,base:string)=>T){
   const choices=candidates(source,url,config)
@@ -78,8 +97,15 @@ export async function delivered<T>(source:Source,url:string,config:Delivery,down
           if(!text.trimStart().startsWith('{'))throw Error('网页频道目录格式异常')
         }else if(!text.trimStart().startsWith('#EXTM3U')||!/^#EXTINF:/m.test(text))throw Error('不是有效的频道清单')
       }
-      const data=verify(text,base)
-      return {data,host:new URL(address).hostname}
+      const host=new URL(address).hostname
+      if(source.id===guovinFeed.id&&url===guovinFeed.url){
+        const date=guovinDate(text)
+        const previous=source.via?.match(/(\d{4}-\d{2}-\d{2})$/)?.[1]
+        if(previous&&(!date||date<previous))throw Error('Guovin 清单较旧，已保留 '+previous+' 版')
+        const archive=address.endsWith('/Guovin/iptv-api@gd/output/result.m3u')
+        return {data:verify(text,base),host:host+(archive?' · 历史归档':' · 清单')+(date?' '+date:'')}
+      }
+      return {data:verify(text,base),host}
     }catch(error){
       errors.push((error as Error).message)
       return undefined
@@ -87,7 +113,7 @@ export async function delivered<T>(source:Source,url:string,config:Delivery,down
   }
   // If a public origin stalls, let one alternate race it. Do not hedge personal or custom mirror traffic.
   let i=0
-  if(choices.length>1&&managed(source,url)&&!config.mirror){
+  if(choices.length>1&&managed(source,url)&&!config.mirror&&url!==guovinFeed.url){
     let timer:ReturnType<typeof setTimeout>|undefined
     const first=check(choices[0],0)
     const delay=new Promise<'slow'>(resolve=>{timer=setTimeout(()=>resolve('slow'),3000)})
@@ -111,34 +137,47 @@ export async function delivered<T>(source:Source,url:string,config:Delivery,down
 }
 
 export async function refreshEdition(source:Source,pack:typeof editions[number],config:Delivery,
-  download:Download,active:()=>boolean){
+  download:Download,active:()=>boolean,retryOnly=false){
   const channels:Source['channels']=[]
   const hosts=new Set<string>()
   const missing:string[]=[]
   const backups=feedList.filter(f=>f.region===pack.code)
   const lineUpdates={...source.lineUpdates}
-  let count=0
+  const pending=new Set(retryOnly?source.pendingInputs:undefined)
+  const primaryKey=(name:string)=>'primary:'+name
+  const reserveKey=(key:string)=>'backup:'+key
+  const keys=[...pack.inputs.map(i=>primaryKey(i.provider)),...backups.map(f=>reserveKey(f.key))]
+  // If a release retired every failed input, fall back to a normal refresh.
+  const selective=keys.some(k=>pending.has(k))
+  const needed=(key:string)=>!selective||pending.has(key)
+  const failed=new Set<string>()
+  let changedPrimary=false
   for(const {provider,url} of pack.inputs){
     if(!active())throw Error('模式已切换')
     const previous=source.channels.filter(ch=>ch.provider===provider)
+    if(!needed(primaryKey(provider))){channels.push(...previous);continue}
+    const feed=backups.find(f=>f.url===url&&needed(reserveKey(f.key)))
     try{
       const next=await delivered(source,url,config,download,(text,base)=>{
         const rows=parseEdition(text,pack.code,provider,base)
-        const feed=backups.find(f=>f.url===url)
         return {list:accept({...source,channels:previous},rows).channels,changes:feed?matchUpdates(feed.key,text):{}}
       })
       hosts.add(next.host)
+      changedPrimary=true
       channels.push(...next.data.list)
-      if(Object.keys(next.data.changes).length){Object.assign(lineUpdates,next.data.changes);count++}
+      if(Object.keys(next.data.changes).length)Object.assign(lineUpdates,next.data.changes)
+      else if(feed)failed.add(reserveKey(feed.key))
     }catch{
       channels.push(...previous)
       missing.push(labels[provider]||provider)
+      failed.add(primaryKey(provider))
+      if(feed)failed.add(reserveKey(feed.key))
     }
   }
   if(!active())throw Error('模式已切换')
-  if(!hosts.size)throw Error('地区清单更新失败，保留原频道')
   // Reuse matching regional downloads. Limit additional downloads to two at a time.
-  const queue=backups.filter(f=>!pack.inputs.some(i=>i.url===f.url))
+  const queue=backups.filter(f=>needed(reserveKey(f.key))&&
+    !pack.inputs.some(i=>i.url===f.url&&needed(primaryKey(i.provider))))
   async function collect(){
     while(queue.length&&active()){
       const feed=queue.shift()!
@@ -149,14 +188,20 @@ export async function refreshEdition(source:Source,pack:typeof editions[number],
           return changes
         })
         Object.assign(lineUpdates,next.data)
-        count++
-      }catch{/* Keep the previous mapping, including during partial CDN failures. */}
+        hosts.add(next.host)
+      }catch{failed.add(reserveKey(feed.key))}
     }
   }
   await Promise.all([collect(),collect()])
   if(!active())throw Error('模式已切换')
-  channels.push(...source.channels.filter(c=>c.provider==='extra'))
+  if(!hosts.size)throw Error('地区清单更新失败，保留原频道')
+  const count=backups.filter(f=>!failed.has(reserveKey(f.key))).length
+  if(changedPrimary)channels.push(...source.channels.filter(c=>c.provider==='extra'))
   const via=[...hosts].join('、')+' · '+(pack.inputs.length-missing.length)+'/'+pack.inputs.length+' 份已更新'
   const extra=backups.length?' · 备用清单 '+count+'/'+backups.length:''
-  return {...accept(source,channels),lineUpdates,via:via+extra+(missing.length?' · 未更新 '+missing.join('、'):'')}
+  // A valid reserve can rotate while every primary is offline. Keep the
+  // original ordering and all cached providers, including legacy providers.
+  return {...accept(source,changedPrimary?channels:source.channels),lineUpdates,
+    pendingInputs:failed.size?keys.filter(k=>failed.has(k)):undefined,
+    via:via+extra+(missing.length?' · 未更新 '+missing.join('、'):'')}
 }

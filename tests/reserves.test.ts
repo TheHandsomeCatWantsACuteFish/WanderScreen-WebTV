@@ -86,7 +86,7 @@ test('同一英语新闻流可服务两个不同目录，更新或停用其中�
   const common=jp.lines.filter(url=>au.lines.includes(url))
   assert.ok(common.length>=2)
   const feeds=[jp,au].map(r=>({...globalNews,id:'pack/'+r.region,channels:[{...channel(r),name:'Euronews'}]}))
-  const {all}=indexChannels(feeds)
+  const all=indexChannels(feeds).all.filter(c=>c.name==='Euronews')
   assert.equal(all.length,2)
   for(const r of [jp,au]){
     const item=all.find(c=>c.region===r.region)!
@@ -96,7 +96,7 @@ test('同一英语新闻流可服务两个不同目录，更新或停用其中�
   const fresh='https://example.org/replacement.m3u8'
   const updated=indexChannels([{...feeds[0],channels:[{...feeds[0].channels[0],urls:[fresh]}]},feeds[1]]).all
   assert.deepEqual(updated.find(c=>c.region==='jp')!.urls,[fresh,...jp.lines])
-  const only=indexChannels([feeds[1]]).all
+  const only=indexChannels([feeds[1]]).all.filter(c=>c.name==='Euronews')
   assert.equal(only.length,1)
   assert.deepEqual(updated.find(c=>c.region==='au')!.urls,only[0].urls)
 })

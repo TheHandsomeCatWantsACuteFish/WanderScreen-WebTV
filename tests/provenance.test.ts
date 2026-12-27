@@ -5,7 +5,7 @@ import catalog from '../src/line-catalog.json'
 import {feedList,matchUpdates,origin} from '../src/provenance'
 import {editions} from '../src/regional'
 import {indexChannels} from '../src/global'
-import {candidates,defaultDelivery,refreshEdition} from '../src/delivery'
+import {batchDownload,candidates,defaultDelivery,refreshEdition,resourcePath} from '../src/delivery'
 import {inspectionPlan} from '../src/weekly'
 import {type Source} from '../src/playlist'
 
@@ -39,6 +39,7 @@ test('只接受同标识、同名、同域的唯一替代项，拒绝重复台�
   assert.deepEqual(matchUpdates(feed!,body(rotated),23),{[url]:{url:rotated,at:23}})
   for(const unsafe of [
     body(rotated).replace(title!,'另一台'),body(rotated).replace('tvg-id=""','tvg-id="other"'),
+    body(rotated).replace('#EXTINF:-1','#EXTINF:-1 group-title="宗教频道"'),
     body(rotated.replace('https:','http:')),body('https://example.org/other.m3u8'),
     body(rotated+'?token=private'),body('#EXTVLCOPT:http-referrer=https://example.org\n'+rotated),
     body(rotated)+body(rotated.replace('updated','second')),body(rotated)+body(rotated).replace(title!,'另一台')
@@ -99,4 +100,92 @@ test('同一服务商下的社区频道不互换已登记的地址，允许同�
   assert.deepEqual(matchUpdates(key,row(a,b.url)+row(b,a.url)),{})
   const updated=new URL('/live/updated.m3u8',a.url).href
   assert.deepEqual(matchUpdates(key,row(a,updated),89),{[a.url]:{url:updated,at:89}})
+})
+
+test('主清单全部超时仍可接收备用线路，主频道顺序不变，全断网时保留上次结果',async()=>{
+  const config={...defaultDelivery,mode:'origin' as const}
+  const row=catalog.rows.find(r=>r.feed==='huangsuming-cn-tvlist')!
+  const address=feedList.find(f=>f.key===row.feed)!.url
+  const replacement=new URL('/live/replacement.m3u8',row.url).href
+  const download=async(base:string)=>{
+    if(base!==address)throw Error('offline')
+    return {base,text:'#EXTM3U\n#EXTINF:-1 tvg-id="'+row.tvg+'",'+row.title+'\n'+replacement}
+  }
+  const received=await refreshEdition(source,pack,config,download,()=>true)
+  assert.deepEqual(received.channels,source.channels)
+  assert.ok(received.pendingInputs?.includes('primary:org'))
+  assert.ok(!received.pendingInputs?.includes('backup:'+row.feed))
+  const calls:string[]=[]
+  const retried=await refreshEdition(received,pack,config,async base=>{
+    calls.push(base)
+    if(base!==pack.inputs[0].url)throw Error('offline')
+    return {base,text:'#EXTM3U\n#EXTINF:-1 tvg-id="Rotation.cn",测试台\nhttps://example.org/new.m3u8'}
+  },()=>true,true)
+  assert.ok(!calls.includes(address),'do not re-fetch a successful reserve')
+  assert.ok(!retried.pendingInputs?.includes('primary:org'))
+  assert.ok(retried.pendingInputs?.includes('primary:raw'))
+  assert.equal(retried.lineUpdates[row.url].url,replacement)
+  assert.match(received.via,/0\/\d+ 份已更新 · 备用清单 1\//)
+  assert.equal(received.lineUpdates[row.url].url,replacement)
+  const station=indexChannels([received]).all.find(c=>c.id===row.id)!
+  assert.ok(station.urls.indexOf(replacement)>=0&&station.urls.indexOf(replacement)<station.urls.indexOf(row.url))
+  assert.equal(origin(station,replacement,false).mode,'可手动更新')
+  assert.equal(origin(station,replacement,true).mode,'自动更新')
+  await assert.rejects(refreshEdition(received,pack,config,async()=>{throw Error('offline')},()=>true),/保留原频道/)
+  assert.equal(received.lineUpdates[row.url].url,replacement)
+})
+
+test('只补一份缺少的备用清单，保留全部频道及顺序，清除待重试状态',async()=>{
+  const calls:string[]=[]
+  const cached={...source,pendingInputs:['backup:'+feed]}
+  const result=await refreshEdition(cached,pack,{...defaultDelivery,mode:'origin'},async base=>{
+    calls.push(base)
+    return {base,text:body(rotated)}
+  },()=>true,true)
+  assert.deepEqual(calls,[entry.url])
+  assert.deepEqual(result.channels,cached.channels)
+  assert.equal(result.pendingInputs,undefined)
+  assert.equal(result.lineUpdates[url].url,rotated)
+})
+
+test('同一轮只下载一次共享清单，按地区分别核对，下一轮重新获取',async()=>{
+  const common=feedList.filter(f=>f.name==='IMAN-Py/open-tv-atlas')
+  const au=common.find(f=>f.region==='au')!,nz=common.find(f=>f.region==='nz')!
+  assert.equal(au.url,nz.url)
+  const lines=[au,nz].map(f=>catalog.rows.find(r=>r.feed===f.key&&r.id==='FUELTV.'+f.region)!)
+  const text='#EXTM3U\n'+lines.map(r=>'#EXTINF:-1 tvg-id="'+r.tvg+'",'+r.title+'\n'+r.url).join('\n')
+  const cdn='https://cdn.jsdelivr.net/gh/'+resourcePath(au.url)
+  let calls=0
+  const download=async(base:string)=>{calls++;return {base,text}}
+  for(const mode of ['origin','cdn'] as const){
+    const batch=batchDownload(download)
+    const base=mode==='origin'?au.url:cdn
+    for(const f of [au,nz]){
+      const result=matchUpdates(f.key,(await batch(base,1000)).text)
+      assert.deepEqual(Object.keys(result),[lines.find(r=>r.region===f.region)!.url])
+    }
+    await batchDownload(download)(base,1000)
+  }
+  assert.equal(calls,4)
+})
+
+test('不同清单共用媒体域名时，不能占用同地区另一台的地址',()=>{
+  const row=catalog.rows.find(r=>r.feed==='huangsuming-cn-tvlist'&&r.id==='local:方正综合.cn')!
+  const other=catalog.rows.find(r=>r.region==='cn'&&r.feed!==row.feed&&r.url.startsWith('https://ali-m-l.cztv.com/'))!
+  const local=catalog.rows.find(r=>r.feed===row.feed&&r.url.startsWith('https://ali-m-l.cztv.com/'))!
+  const text='#EXTM3U\n#EXTINF:-1 tvg-id="'+local.tvg+'",'+local.title+'\n'+other.url
+  assert.deepEqual(matchUpdates(local.feed!,text),{})
+})
+
+test('新增清单里的新闻频道和地方台保持完整身份，已停用国家包不会单独生成频道',()=>{
+  const feeds=editions.filter(e=>['cn','us','au','nz'].includes(e.code))
+    .map(e=>({...e,updated:0,channels:[]}))
+  const {all}=indexChannels(feeds)
+  for(const name of ['洛阳新闻综合','洛阳科教','MeTV','FUEL TV · 澳大利亚','FUEL TV · 新西兰']){
+    const item=all.filter(c=>c.name===name)
+    assert.equal(item.length,1,name)
+    assert.ok(item[0].urls.length)
+    assert.equal(origin(item[0],item[0].urls[0]).mode,'自动更新')
+  }
+  assert.equal(indexChannels(feeds.map(f=>({...f,disabled:true}))).all.length,0)
 })

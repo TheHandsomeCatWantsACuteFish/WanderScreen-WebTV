@@ -9,6 +9,19 @@ function channelName(text:string){
     (_,n:string,plus:string)=>'cctv'+(Number(n)||cnNumbers.indexOf(n))+(plus?'+':'')+' ').trim()
 }
 
+// An index rebuild creates new items. Cache normalized names only while the
+// associated item is reachable, so typing doesn't re-normalize every title.
+const names=new WeakMap<Item,{title:string;compact:string}>()
+function searchableName(item:Item){
+  let cached=names.get(item)
+  if(!cached){
+    const title=channelName(item.name)
+    cached={title,compact:title.replaceAll(' ','')}
+    names.set(item,cached)
+  }
+  return cached
+}
+
 // Match the station name before descriptive tags. Keep the original list
 // order inside each tier so an empty query never reorders recent stations.
 export function searchChannels(items:Item[],query:string){
@@ -18,10 +31,12 @@ export function searchChannels(items:Item[],query:string){
   const exact:Item[]=[],prefix:Item[]=[],others:Item[]=[]
   const plain=name.replaceAll(' ','')
   const number=/^#?\d+$/.test(name)?Number(name.replace('#','')):0
+  const channelNumber=terms.find(t=>/^#\d+$/.test(t))
+  const required=channelNumber?Number(channelNumber.slice(1)):undefined
   const cctv=terms.find(t=>/^cctv\d+\+?$/.test(t))
   for(const item of items){
-    const title=channelName(item.name)
-    const compact=title.replaceAll(' ','')
+    if(required!==undefined&&item.number!==required)continue
+    const {title,compact}=searchableName(item)
     if(number===item.number||compact===plain){exact.push(item);continue}
     if(cctv&&!title.split(' ').includes(cctv))continue
     if(compact.startsWith(plain)){prefix.push(item);continue}

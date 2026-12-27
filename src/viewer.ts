@@ -58,7 +58,7 @@ export function useViewer(onStop:()=>void){
 export type Viewer=ReturnType<typeof useViewer>
 
 // Listen only during an interrupted session. Explicit pause, stop or channel changes disarm it.
-export function useNetworkRecovery(interrupted:boolean,restart:()=>void){
+export function useNetworkRecovery(interrupted:boolean,restart:()=>void,wasOffline=false){
   const action=useRef(restart)
   action.current=restart
   useEffect(()=>{
@@ -71,17 +71,20 @@ export function useNetworkRecovery(interrupted:boolean,restart:()=>void){
     }
     // An online event can arrive while the app is hidden. Do not reconnect
     // on an ordinary focus change after an unrelated server error.
-    let reconnected=false
+    // The connection can return between the native error and this React effect.
+    // Only a confirmed offline failure permits immediate recovery in that case.
+    let reconnected=wasOffline&&navigator.onLine
     const online=()=>{reconnected=true;resume()}
     const visible=()=>{if(reconnected)resume()}
     window.addEventListener('online',online)
     document.addEventListener('visibilitychange',visible)
     window.addEventListener('resume',visible)
+    if(reconnected)resume()
     return ()=>{
       done=true
       window.removeEventListener('online',online)
       document.removeEventListener('visibilitychange',visible)
       window.removeEventListener('resume',visible)
     }
-  },[interrupted])
+  },[interrupted,wasOffline])
 }

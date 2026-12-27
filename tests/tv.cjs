@@ -11,6 +11,7 @@ async function test(){
   const browser=await chromium.launch({executablePath,headless:true})
   try{
     await require('./tv-startup.cjs')(browser)
+    await require('./tv-maintenance.cjs')(browser)
     const page=await browser.newPage({viewport:{width:960,height:540},deviceScaleFactor:2})
     const errors=[]
     page.on('pageerror',e=>errors.push(String(e)))
@@ -35,7 +36,10 @@ async function test(){
     await page.goto('http://tv.localhost/index.html')
     await page.waitForSelector('.channel.focus')
     // Multiple commands in one JS turn reproduce fast D-pad events without frame delays.
-    const key=(...events)=>page.evaluate(events=>events.forEach(k=>Array.isArray(k)?window.remoteKey(...k):window.remoteKey(k)),events)
+    const key=(...events)=>page.evaluate(events=>{
+      events.forEach(k=>Array.isArray(k)?window.remoteKey(...k):window.remoteKey(k))
+      return new Promise(requestAnimationFrame)
+    },events)
     const read=sel=>page.locator(sel).first().innerText()
     const log=()=>page.evaluate(()=>window.log)
     const state=(s,id)=>page.evaluate(([s,id])=>window.mobileState(id||log.start.at(-1)[0],s,0),[s,id])
@@ -43,6 +47,7 @@ async function test(){
     const selected=()=>read('.focus')
     const number=async()=>Number(await read('.channel.focus .number'))
     assert.equal(await number(),1)
+    await require('./tv-remote.cjs')(page,key,number)
     // No native pause acknowledgement is guaranteed during startup. A late
     // video frame or decoder error must not start a stream behind a menu.
     await key('ok')
@@ -97,7 +102,7 @@ async function test(){
     assert.match(await read('.catalog-name'),/我的收藏/)
     assert.equal(await number(),4)
     await key('back','pageDown',['down',11],['down',33])
-    assert.equal(await number(),37)
+    assert.equal(await number(),12)
     await key('right','ok','down','ok','right','right','ok')
     const regions=await read('.options')
     for(const region of ['中国大陆','中国香港','中国澳门','中国台湾'])assert.ok(regions.includes(region))
@@ -125,7 +130,7 @@ async function test(){
     assert.equal(await number(),12)
     assert.equal((await log()).start.length,1)
     await key('back','down')
-    assert.equal((await log()).start.length,2)
+    await page.waitForFunction(()=>log.start.length===2)
     await state('error',(await log()).start.at(-2)[0])
     assert.equal(await page.locator('.state.failed').count(),0)
     await state('playing')
@@ -142,7 +147,7 @@ async function test(){
     await key('last')
     assert.equal((await log()).start.length,4)
     await key('back','menu','down','ok','back','ok','up')
-    assert.equal((await log()).start.length,5)
+    await page.waitForFunction(()=>log.start.length===5)
     assert.match(await read('.hud .title'),/006/)
     await state('playing')
     await key('stop','menu','down','down','down','ok')
@@ -178,7 +183,7 @@ async function test(){
     await page.waitForSelector('.empty.focus')
     await key('ok','menu','down','down','down','down')
     assert.match(await selected(),/精简模式/)
-    await key('down','down','down','ok','down','ok','back')
+    await key('down','down','down','down','ok','down','ok','back')
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.delivery).mode),'cdn')
     await key('menu','ok','back')
     await page.reload()

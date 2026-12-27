@@ -32,6 +32,7 @@ module.exports=async function startup(browser){
       })
       await page.addInitScript(mode=>{
         window.signals={ready:0,downloads:0,writes:0,snapshots:0,starts:0}
+        if(mode==='slow-network')localStorage.tvUpdateHours='6'
         window.LivingRoom={ready(){signals.ready++}}
         if(mode==='bad-preferences'){
           localStorage.history='{}'
@@ -100,6 +101,7 @@ module.exports=async function startup(browser){
       await page.evaluate(()=>{
         if(window.releaseRead)window.releaseRead()
         remoteKey('down')
+        return new Promise(requestAnimationFrame)
       })
       assert.equal(await page.locator('.channel.focus .number').textContent(),mode==='bad-autoplay'?'005':'002',mode)
       if(mode==='legacy-offline'){

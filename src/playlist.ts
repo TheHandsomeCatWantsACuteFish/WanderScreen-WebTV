@@ -2,6 +2,8 @@ import {religious} from './scope'
 export interface Channel { id: string; name: string; group: string; urls: string[]; code?: string; art?: number; country?:string; groups?:string[]; website?:string; pages?:string[]; provider?:string }
 export interface Source {
   lineUpdates?:Record<string,{url:string;at:number}>
+  // Keys from the built-in region catalogue, never arbitrary download URLs.
+  pendingInputs?:string[]
   partial?:boolean
   id: string; name: string; url: string; channels: Channel[]; updated: number
   attempted?: number; error?: string; failures?: number; disabled?: boolean; via?:string
@@ -15,12 +17,31 @@ export function webUrl(raw:string, base?:string) {
   } catch { return '' }
 }
 
+// Treat an HLS URL as a single station only when its response actually
+// contains a variant, segment or low-latency part. Never fetch the media.
+function hasMediaAddress(input:string,base:string){
+  let expecting=false
+  for(const row of input.split(/\r?\n/)){
+    const line=row.trim()
+    if(!line)continue
+    if(/^#EXT-X-PART:/i.test(line)){
+      const part=line.match(/(?:[:,])\s*URI="([^"]+)"/i)?.[1]
+      if(part&&!/[<>]/.test(part)&&webUrl(part,base))return true
+    }
+    if(/^#(?:EXT-X-STREAM-INF|EXTINF):/i.test(line))expecting=true
+    if(line.startsWith('#'))continue
+    if(expecting&&!/[<>]/.test(line)&&webUrl(line,base))return true
+    expecting=false
+  }
+  return false
+}
+
 export function parse(text:string, base='', title='直播频道',limit=12000): Channel[] {
   const input = text.trim()
   if (!input || /^</.test(input) || input.includes('\0')) return []
   // HLS media and master manifests describe a single channel, never import segments as channels.
   if (/^#EXTM3U/i.test(input) && /^#EXT-X-(?:TARGETDURATION|STREAM-INF|MEDIA-SEQUENCE|PART):/im.test(input)) {
-    return webUrl(base) ? [{id:'direct', name:title, group:'直播', urls:[base]}] : []
+    return webUrl(base)&&hasMediaAddress(input,base) ? [{id:'direct', name:title, group:'直播', urls:[base]}] : []
   }
   const result = new Map<string,Channel>()
   const excluded = new Set<string>()
@@ -69,7 +90,9 @@ export function parse(text:string, base='', title='直播频道',limit=12000): C
 
 export function due(s:Source, hours:number, now=Date.now()){
   if(!hours || !s.url || s.disabled) return false
-  if (s.error && s.attempted) {
+  // A failed manual retry of missing inputs must not trigger an early
+  // automatic download of the entire region, including successful inputs.
+  if (s.error && s.attempted && !s.pendingInputs?.length) {
     const retry=Math.min(3600, 60 * Math.pow(2,Math.min(6,(s.failures||1)-1)))
     return now >= s.attempted + retry*1000 || s.attempted>now
   }

@@ -7,10 +7,11 @@ type Props<T>={
 }
 
 // A fixed row pitch also allows a direct jump to the last channel without building previous pages.
-export function ChannelRows<T>({items,resetKey,reveal,selected,render,empty}:Props<T>){
+export function ChannelRows<T extends {uid:string;aliases:string[]}>({items,resetKey,reveal,selected,render,empty}:Props<T>){
   const root=useRef<HTMLDivElement>(null)
   const [view,setView]=useState({top:0,height:600,pitch:58})
   const revealAt=useRef(selected)
+  const previous=useRef({items,resetKey,reveal})
   revealAt.current=selected
   useLayoutEffect(()=>{
     const el=root.current!
@@ -29,9 +30,31 @@ export function ChannelRows<T>({items,resetKey,reveal,selected,render,empty}:Pro
     return ()=>{resize.disconnect();el.removeEventListener('scroll',scroll);cancelAnimationFrame(frame)}
   },[items.length])
   useLayoutEffect(()=>{
-    root.current!.scrollTop=0
-    setView(old=>old.top?{...old,top:0}:old)
-  },[resetKey])
+    const prior=previous.current
+    previous.current={items,resetKey,reveal}
+    const el=root.current!
+    if(prior.resetKey!==resetKey){
+      el.scrollTop=0
+      setView(old=>old.top?{...old,top:0}:old)
+      return
+    }
+    // A refreshed source can add hundreds of rows above the visible channel.
+    // Respect explicit navigation, otherwise keep the first visible row and
+    // its sub-row offset. If removed, use the next surviving neighbour.
+    if(prior.items===items||prior.reveal!==reveal||!el.scrollTop)return
+    const pitch=parseFloat(getComputedStyle(el).getPropertyValue('--pitch'))||58
+    const first=Math.floor(el.scrollTop/pitch)
+    for(let i=first;i<Math.min(first+3,prior.items.length);i++){
+      const uid=prior.items[i].uid
+      const next=items.findIndex(item=>item.uid===uid||item.aliases.includes(uid))
+      if(next<0)continue
+      if(next!==i){
+        el.scrollTop+=(next-i)*pitch
+        setView({height:el.clientHeight,top:el.scrollTop,pitch})
+      }
+      break
+    }
+  },[items,resetKey,reveal])
   useLayoutEffect(()=>{
     if(!reveal||revealAt.current<0)return
     const el=root.current!

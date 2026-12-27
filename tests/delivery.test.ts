@@ -52,6 +52,10 @@ test('超时与失效镜像保留上次成功时间及内容，逐次延迟重�
  assert.equal(due(a,6,65000),true)
  assert.equal(due(b,6,125000),false)
  assert.equal(due(b,6,185000),true)
+ const partial=rejected({...source,pendingInputs:['backup:sample']},'offline',5000)
+ assert.equal(due(partial,6,65000),false)
+ assert.equal(due(partial,6,6*3600000+1),true)
+ assert.equal(due(partial,0,7*3600000),false)
 })
 test('中国大陆的央视与省级卫视官网不作为视频地址，兼容原订阅和旧收藏',()=>{
  const previous=includeGlobal([source,globalNews],catalog)

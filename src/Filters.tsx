@@ -4,18 +4,18 @@ import {Globe2,LayoutGrid,ChevronDown} from 'lucide-react'
 import {chinaRegions,countryOptions,labelRegion,labelNation,type Item} from './global'
 
 interface Props {
-  items:Item[];country:string;area:string;tier:string;pickTier:(value:string)=>void;group:string;active:boolean
+  items:Item[];located:Item[];country:string;area:string;tier:string;pickTier:(value:string)=>void;group:string;active:boolean
   pickCountry:(code:string)=>void;pickArea:(code:string)=>void;pickGroup:(value:string)=>void
   reset:()=>void
 }
 const priority=['央视','卫视','地方台','新闻','综合','财经','体育','影视','电影','剧集','纪录','文旅','少儿','娱乐','音乐']
-export function Filters({items,country,area,tier,pickTier,group,active,pickCountry,pickArea,pickGroup,reset}:Props){
+export function Filters({items,located,country,area,tier,pickTier,group,active,pickCountry,pickArea,pickGroup,reset}:Props){
   const countries=useMemo(()=>countryOptions(items),[items])
   const groups=useMemo(()=>{
-    const found=new Set(items.flatMap(c=>c.categories))
+    const found=new Set(located.flatMap(c=>c.categories))
     const order=(s:string)=>priority.includes(s)?priority.indexOf(s):s==='其他'?999:100
     return [...found].sort((a,b)=>order(a)-order(b)||a.localeCompare(b,'zh-CN'))
-  },[items])
+  },[located])
   const china=country==='cn'
   return <div className={'facets'+(china?' withAreas':'')}>
     <button className={!active?'on':''} onClick={reset} aria-pressed={!active} title="重置筛选">全部</button>
@@ -38,7 +38,7 @@ export function Filters({items,country,area,tier,pickTier,group,active,pickCount
       {!china&&<LayoutGrid size={15}/>}<span>{group||'全部类别'}</span><ChevronDown size={14}/>
       <select aria-label="类别" value={group} onChange={e=>pickGroup(e.target.value)}>
         <option value="">全部类别</option>
-        {group&&!groups.includes(group)&&<option value={group}>{group}</option>}
+        {group&&!groups.includes(group)&&<option value={group}>{group} · 0 台</option>}
         {groups.map(g=><option key={g}>{g}</option>)}
       </select>
     </label>

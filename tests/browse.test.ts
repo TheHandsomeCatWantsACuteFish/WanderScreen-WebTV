@@ -4,8 +4,8 @@ import type {Item} from '../src/global'
 import {searchChannels,nextChannel} from '../src/browse'
 import {preference,storePreference} from '../src/preferences'
 import {week} from '../src/weekly'
-import {preferredLine,saveLine,clearLines} from '../src/routeMemory'
-import {normalizeText,playOrder,rememberFailure} from '../src/tuning'
+import {preferredLine,saveLine,clearLines,forgetLine} from '../src/routeMemory'
+import {normalizeText,playOrder,rememberFailure,rememberLine} from '../src/tuning'
 
 function channel(name:string,number:number,region='us'){
   return {name,number,region,uid:'uid-'+number,urls:['https://example.org/'+number+'.m3u8'],
@@ -23,6 +23,8 @@ test('央视别名区分套数及体育赛事，支持键入连续英文台名�
   assert.equal(searchChannels(rows,'ABC News Live')[0],rows[5])
   assert.equal(searchChannels(rows,'1')[0],rows[0])
   assert.deepEqual(searchChannels(rows,'＃００２ 新闻'),[rows[1]])
+  assert.deepEqual(searchChannels([...rows,channel('赛事 #002',90)],'#002'),[rows[1]])
+  assert.deepEqual(searchChannels(rows,'#002 体育'),[])
   assert.equal(searchChannels(rows,''),rows)
 })
 test('顺序换台始终在结果内循环，跳过开关不影响手动选择、国内频道或未测线路',()=>{
@@ -66,6 +68,32 @@ test('上次线路独立于编号顺序，地址更换、手动选线和最近�
     clearLines()
     store.set('record','true')
     assert.equal(preferredLine(c,now),undefined)
+  }finally{Reflect.deleteProperty(globalThis,'localStorage')}
+})
+
+test('移除一条观看记录只清除该台和旧别名的线路，保留同一个分区里的其他台',()=>{
+  const store=new Map<string,string>()
+  const storage={getItem:(k:string)=>store.get(k)??null,setItem:(k:string,v:string)=>store.set(k,v)}
+  Object.defineProperty(globalThis,'localStorage',{value:storage,configurable:true})
+  try{
+    const item={uid:'a',aliases:['a','old'],urls:['https://example.org/one.m3u8']}
+    const other={uid:'q',urls:['https://example.org/two.m3u8']}
+    saveLine('a',item.urls[0])
+    saveLine('old',item.urls[0])
+    saveLine('q',other.urls[0])
+    store.set('recentLineHints',JSON.stringify([{uid:'old'},{uid:'q'}]))
+    const first='https://example.org/default.m3u8'
+    const next=(url:string)=>playOrder([first,url])[0].url
+    rememberLine(item.urls[0])
+    rememberLine(other.urls[0])
+    assert.equal(next(item.urls[0]),item.urls[0])
+    forgetLine(item)
+    assert.equal(preferredLine(item),undefined)
+    assert.equal(next(item.urls[0]),first)
+    assert.equal(next(other.urls[0]),other.urls[0])
+    assert.equal(preferredLine(other),other.urls[0])
+    assert.deepEqual(JSON.parse(store.get('recentLineHints')!),[{uid:'q'}])
+    clearLines()
   }finally{Reflect.deleteProperty(globalThis,'localStorage')}
 })
 

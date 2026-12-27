@@ -12,7 +12,7 @@ export function fresh(value:Result|undefined,now:number){
 
 // Use the final, merged station list. A mainland address may also be listed
 // by an international directory. Never probe that address under another alias.
-export function inspectionPlan(items:Item[]){
+export function inspectionPlan(items:Item[],selected?:ReadonlySet<string>){
   const exclude=new Set<string>()
   const pages=new Set<string>()
   const routes=(c:Item)=>c.website?[...c.urls,c.website]:c.urls
@@ -23,7 +23,7 @@ export function inspectionPlan(items:Item[]){
   }
   const urls=new Set<string>()
   for(const c of items){
-    if(c.region==='cn')continue
+    if(c.region==='cn'||selected&&!selected.has(c.nation))continue
     for(const url of routes(c)){
       if(exclude.has(url)||!webUrl(url))continue
       urls.add(url)

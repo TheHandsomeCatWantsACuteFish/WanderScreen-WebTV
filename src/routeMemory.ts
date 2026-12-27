@@ -1,6 +1,5 @@
 import {clearRecentLines} from './tuning'
 import {preference,storePreference} from './preferences'
-import {useEffect} from 'react'
 import type {Item} from './global'
 
 type Station=Pick<Item,'uid'|'urls'> & {aliases?:string[]}
@@ -65,9 +64,22 @@ export function clearLines(){
   for(let i=0;i<count;i++)storePreference(prefix+i,'{}')
 }
 
-export function usePlayedLine(item:Station|undefined,url?:string){
-  const uid=item?.uid
-  useEffect(()=>{
-    if(uid&&url)saveLine(uid,url)
-  },[uid,url])
+export function forgetLine(item:Station){
+  clearRecentLines(item.urls)
+  const ids=new Set([item.uid,...(item.aliases||[])])
+  const buckets=new Map<string,Record<string,Hint>>()
+  for(const id of ids){
+    const key=bucket(id)
+    if(!Object.prototype.hasOwnProperty.call(read(key),id))continue
+    if(!buckets.has(key))buckets.set(key,{...read(key)})
+    delete buckets.get(key)![id]
+  }
+  for(const [key,entries] of buckets)storePreference(key,JSON.stringify(entries))
+  // Older installs can fall back to this array if the per-channel entry is gone.
+  try{
+    const previous=JSON.parse(preference(legacy)||'[]')
+    if(!Array.isArray(previous))return
+    const next=previous.filter(h=>h&&!ids.has(h.uid))
+    if(next.length!==previous.length)storePreference(legacy,JSON.stringify(next))
+  }catch{/* Ignore a damaged legacy preference. */}
 }

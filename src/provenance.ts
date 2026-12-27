@@ -1,5 +1,7 @@
 import type {Channel,Source} from './playlist'
 import catalog from './line-catalog.json'
+import {guovinFeed,guovinVerified} from './guovin'
+import {religious} from './scope'
 
 export const publisherNames:Record<string,string>={
   org:'IPTV-org',raw:'IPTV-org Raw',free:'Free-TV',nex:'Nexonic',ocean:'zero-context/tv',daily:'IPTV Daily',
@@ -23,7 +25,7 @@ for(const r of catalog.rows as Row[]){
 export function offlineChannels(region:string):Channel[]{
   return catalog.offline.filter(c=>c.region===region).map(({id,name,group})=>({
     id,name,group,country:region,provider:'extra',
-    urls:(routes.get(region+'|'+id)||[]).filter(r=>r.extra).map(r=>r.url)
+    urls:(routes.get(region+'|'+id)||[]).filter(r=>r.extra||r.feed).map(r=>r.url)
   }))
 }
 export function hostname(url:string){
@@ -31,16 +33,20 @@ export function hostname(url:string){
 }
 export function noteOrigins(item:Station,ch:Channel,feed:Source){
   const data=item.origins??={}
-  const source=feed.id==='cn-broadcast'?'WebViewTV':feed.id==='cn-api'?'Guovin/iptv-api':
+  const source=feed.id==='cn-broadcast'?'WebViewTV':feed.id===guovinFeed.id?'Guovin/iptv-api':
     feed.id==='cn-vb'?'vbskycn/iptv':feed.id==='cn-live'?'ralph2009/live':publisherNames[ch.provider||'']||
     (/https?:\/\/|[?&=]/i.test(feed.name)?'自定义清单':feed.name)
   const mode=feed.disabled?'已暂停':feed.url&&ch.provider!=='extra'?'随清单更新':'随版本更新'
   for(const url of [...ch.urls,...(ch.pages||[]),...(ch.website?[ch.website]:[])]){
-    if(item.urls.includes(url)||ch.website===url||ch.pages?.includes(url))data[url]??={source,mode}
+    if(!item.urls.includes(url)&&ch.website!==url&&!ch.pages?.includes(url))continue
+    data[url]??=feed.id===guovinFeed.id&&guovinVerified.get(url)===ch.name
+      ?{source,mode:'实播抽检 · 随版本保留',reviewed:true}:{source,mode}
   }
 }
-export function origin(item:Station,url:string):Origin{
-  return item.origins?.[url]||{source:item.pages?.includes(url)?'电视台网页':'内置直连',mode:'随版本更新'}
+export function origin(item:Station,url:string,automatic=true):Origin{
+  const entry=item.origins?.[url]
+  if(entry)return !automatic&&entry.mode==='自动更新'?{...entry,mode:'可手动更新'}:entry
+  return {source:item.pages?.includes(url)?'电视台网页':'内置直连',mode:'随版本更新'}
 }
 function valid(seed:string,url:string){
   if(typeof url!=='string'||url.length>512||!/^https:\/\/[a-z\d.-]+\/[^?#\\|\s]+\.m3u8$/i.test(url))return false
@@ -53,10 +59,14 @@ function valid(seed:string,url:string){
 export function matchUpdates(key:string,text:string,at=Date.now()){
   const result:NonNullable<Source['lineUpdates']>={}
   const wanted=byFeed.get(key)||[]
+  if(!wanted.length)return result
+  const tags=new Set(wanted.map(r=>JSON.stringify([r.title,r.tvg])))
+  const hosts=new Set(wanted.map(r=>hostname(r.url)))
   // Several community channels share a CDN host. A published address already
   // assigned to a different station must never rotate into this station.
   const knownOwners=new Map<string,Set<string>>()
-  for(const r of wanted){
+  for(const r of catalog.rows){
+    if(r.region!==wanted[0].region)continue
     if(!knownOwners.has(r.url))knownOwners.set(r.url,new Set())
     knownOwners.get(r.url)!.add(r.id)
   }
@@ -67,12 +77,19 @@ export function matchUpdates(key:string,text:string,at=Date.now()){
     const line=raw.trim()
     if(!line)continue
     if(/^#EXTINF:/i.test(line)){
-      tag=JSON.stringify([line.slice(line.lastIndexOf(',')+1).trim(),line.match(/tvg-id="([^"]*)"/i)?.[1]||''])
+      const title=line.slice(line.lastIndexOf(',')+1).trim()
+      const id=line.match(/tvg-id="([^"]*)"/i)?.[1]||''
+      const group=line.match(/group-title="([^"]*)"/i)?.[1]||''
+      tag=religious({id,group})||/付费|付費|购物|購物|测试|測試/.test(group)?'':JSON.stringify([title,id])
       continue
     }
-    if(tag&&line.startsWith('https://')){
-      if(!matches.has(tag))matches.set(tag,new Set())
-      matches.get(tag)!.add(line)
+    // Avoid retaining the entire international catalogue on a TV. A different
+    // title on the same host still counts as a possible ownership conflict.
+    if(tag&&line.startsWith('https://')&&hosts.has(line.slice(8,line.indexOf('/',8)).toLowerCase())){
+      if(tags.has(tag)){
+        if(!matches.has(tag))matches.set(tag,new Set())
+        matches.get(tag)!.add(line)
+      }
       owners.set(line,owners.has(line)&&owners.get(line)!==tag?'':tag)
     }
     tag=''

@@ -44,6 +44,8 @@ ABC News Live 24/7: https://abcnews.com/US/abc-news-live/story?id=65127516
 US official players: https://www.cbsnews.com/live/ and https://www.bloomberg.com/live/us
 International listings: https://github.com/Free-TV/IPTV and https://github.com/iptv-org/iptv/blob/master/PLAYLISTS.md
 Regional listing references: https://github.com/ralph2009/live, https://github.com/vbskycn/iptv, https://github.com/Guovin/iptv-api
+Guovin IPTV-API listings: https://guovin.github.io/iptv-api/result.m3u and https://github.com/Guovin/iptv-api/releases
+Selected public station links were checked against the result, IPv4 and IPv6 lists and earlier snapshots. No generator code, media or programme data is bundled from this project.
 Official web players: https://tv.cctv.com/live/ and https://www.yangshipin.cn/tv/home
 Optional playlist CDN: https://www.jsdelivr.com/
 Listings link to independent services. Access, availability and rights are governed by each provider.
@@ -442,3 +444,17 @@ https://www.cablecast.tv/
 https://github.com/trms/cablecast-public-site
 美国各台的公开播放器见 public/verified/us.m3u。
 Public player links for individual US stations are listed in public/verified/us.m3u.
+
+0.8.11 / TV 0.3.14 线路核对与更新清单 / Playlist references for verified routes
+https://github.com/huangsuming/iptv
+https://github.com/suxuang/myIPTV
+https://github.com/akiralereal/iptv
+https://github.com/Metruee/IPTV4self
+https://github.com/yuechan/Live
+https://github.com/revuoeu/tv-streams
+https://github.com/MazinAlzubaidi/canada-m3u-playlist
+https://github.com/theflyingdutch789/iptv-verified
+https://github.com/IMAN-Py/open-tv-atlas
+https://github.com/BuddyChewChew/app-m3u-generator
+https://github.com/DMcFee711/free-iptv-playlist
+https://github.com/iptv-org/iptv

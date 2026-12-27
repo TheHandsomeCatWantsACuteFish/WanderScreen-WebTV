@@ -9,6 +9,7 @@ import {resolve,dirname} from 'node:path'
 import {directory,curated} from '../src/catalog'
 import {globalFeeds,indexURL,parseGlobal} from '../src/global'
 import {chinaFeeds,parseChina,isChinaFeed} from '../src/mainland'
+import {guovinFeed} from '../src/guovin'
 import {newsURL,worldId,freeURL,options,compatible} from '../src/world'
 import {defaultDelivery,delivered,resourcePath} from '../src/delivery'
 import {decode,parse} from '../src/playlist'
@@ -24,14 +25,17 @@ async function refresh(){
     if(!entry)throw Error('Unknown directory '+code)
     jobs.push(entry)
   }
+  const seen=new Set<string>()
   for(const job of jobs){
     const url=job.url
+    if(seen.has(url))continue
+    seen.add(url)
     const dest=resolve(target,resourcePath(url)!)
     function count(text:string){
-      const backup=feedList.find(f=>f.url===url)
-      if(backup)return Object.keys(matchUpdates(backup.key,text)).length
+      const backups=feedList.filter(f=>f.url===url)
+      if(backups.length)return backups.reduce((n,f)=>n+Object.keys(matchUpdates(f.key,text)).length,0)
       if(job.id==='public')return curated(parse(text,url)).length
-      if(isChinaFeed(job.id))return parseChina(text).length
+      if(isChinaFeed(job.id))return parseChina(text,job.id).length
       if(url===newsURL){
         const news=parse(text,url)
         return news.some(c=>c.id==='ABCNewsLive.us@SD'||c.id==='NBCNewsNOW.us@SD')?news.length:0
@@ -41,7 +45,9 @@ async function refresh(){
     }
     try{
       const previous=existsSync(dest)?count(readFileSync(dest,'utf8')):0
-      const res=await delivered({...job,channels:[],updated:0,name:job.id},url,defaultDelivery,
+      // Do not publish the frozen Git archive under the Pages mirror path.
+      const delivery=job.id===guovinFeed.id?{...defaultDelivery,mode:'origin' as const}:defaultDelivery
+      const res=await delivered({...job,channels:[],updated:0,name:job.id},url,delivery,
         async (address)=>{
           const body=execFileSync('curl',['--fail','--silent','--show-error','--location','--proto','=https',
             '--max-redirs','4','--max-filesize','4194304','--max-time','45',address],{maxBuffer:4194304,windowsHide:true})

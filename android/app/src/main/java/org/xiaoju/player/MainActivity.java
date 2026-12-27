@@ -304,8 +304,8 @@ public class MainActivity extends Activity {
             if(key.matches("lastLine[.](?:[0-9]|1[0-5])"))return true;
             return switch(key){
                 case "history","record","favorites","recentLineHints","skipRed",
-                     "autoPlay","tvAutoplay","tvReverse","big","videoFit",
-                     "volume","previousVolume","lite","interval","weeklyHealth","delivery" -> true;
+                     "autoPlay","tvAutoplay","tvReverse","tvLowEffects","tvUpdateHours","tvAutoChecks","big","videoFit",
+                     "volume","previousVolume","lite","interval","weeklyHealth","delivery","maintenanceCountries" -> true;
                 default -> false;
             };
         }

@@ -1,16 +1,17 @@
 import {origin,hostname} from './provenance'
 import {storePreference} from './preferences'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Play, Pause, SkipBack, SkipForward, RotateCw, Maximize, Minimize, Volume2, VolumeX, LoaderCircle, TriangleAlert, ChevronLeft, PictureInPicture2, Radio, Heart, LockKeyhole, LockKeyholeOpen, Ellipsis, Timer, Square, X, Undo2 } from 'lucide-react'
 import { mobile, read } from './platform'
 import type {Item} from './global'
-import {preferredLine,usePlayedLine} from './routeMemory'
+import {preferredLine} from './routeMemory'
 import {ListVideo,ChevronDown} from 'lucide-react'
 import type { Results } from './health'
-import {playOrder,rememberLine,lineLabel,rememberFailure,playbackIssue,pageLabel} from './tuning'
+import {playOrder,reconcilePlan,rememberLine,lineLabel,rememberFailure,playbackIssue,pageLabel} from './tuning'
 import {sizes,sizing,durationName,durations,useNetworkRecovery,type Viewer} from './viewer'
 
 interface Props {
+  automatic:boolean
   panel:'tools'|'locked'|'lines'|''
   setPanel:(value:'tools'|'locked'|'lines'|'')=>void
   viewer:Viewer
@@ -27,26 +28,31 @@ interface Props {
   results?:Results
   openChannels:()=>void
   onPlaying:(value:boolean)=>void
-  onPlayback:(url:string)=>void
+  onPlayback:(url:string,connecting?:boolean)=>void
   step:(direction:number)=>void
-  onWatched:()=>void
+  onWatched:(url:string)=>void
   onSources:()=>void
 }
 
 let sequence=0
-export default function Player({item,session,full,setFull,onPlay,step,onWatched,onSources,firstLine,results,openChannels,onPlaying,onPlayback,panel,setPanel,viewer,onStop,previous,onStar,favorite}:Props) {
+export default function Player({item,session,full,setFull,onPlay,step,onWatched,onSources,firstLine,results,openChannels,onPlaying,onPlayback,panel,setPanel,viewer,onStop,previous,onStar,favorite,automatic}:Props) {
   const box=useRef<HTMLDivElement>(null)
   const film=useRef<HTMLVideoElement>(null)
   const [state,setState]=useState('idle')
   // A session owns its route order. Background catalog updates cannot interrupt a healthy stream.
-  const [station]=useState(item)
-  const [plan]=useState(()=>playOrder(item?.urls||[],results,firstLine,preferredLine(item)))
-  const [position,setPosition]=useState(0)
+  const [{station,plan,position},setAttempt]=useState(()=>({
+    station:item,plan:playOrder(item?.urls||[],results,firstLine,preferredLine(item)),position:0
+  }))
   const [retried,setRetried]=useState(false)
   const [networkError,setNetworkError]=useState(false)
+  const disconnected=useRef(false)
   const [issue,setIssue]=useState('')
   const route=plan[position]
-  const choices=session?plan:playOrder(item?.urls||[],results,-1,preferredLine(item))
+  const choices=useMemo(()=>playOrder(item?.urls||[],results,-1,preferredLine(item)),[item,results,session])
+  const upcoming=useMemo(()=>station===item?plan:reconcilePlan(plan,position,item?.urls||[],results,preferredLine(item)),
+    [station,item,position,plan,results])
+  const live=useRef({upcoming,item})
+  useLayoutEffect(()=>{live.current={upcoming,item}},[upcoming,item])
   const [quality,setQuality]=useState(0)
   const [volume,setVolume]=useState(()=>read('volume',0.75))
   const savedVolume=useRef(read('previousVolume',0.75))
@@ -57,9 +63,10 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   const hideTimer=useRef<number>(0)
   const playing=state==='playing', loading=state==='loading', failed=state==='error'
   const userPaused=useRef(false)
+  const playbackIntent=useRef<(pause:boolean)=>boolean>(()=>false)
   const locked=panel==='locked'
-  const [pages]=useState(item?.pages)
-  const inline=!!route&&!!pages?.includes(route.url)
+  const pages=item?.pages
+  const inline=!!route&&!!station?.pages?.includes(route.url)
   const webId=useRef(0)
   const show=!panel&&(visible||!playing)
   const showTools=useRef(show)
@@ -67,21 +74,25 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   const [hasFrame,setHasFrame]=useState(false)
   const swipe=useRef<{x:number;y:number}|null>(null)
   const waiting=networkError&&failed&&!userPaused.current
-  useNetworkRecovery(waiting,()=>{if(!userPaused.current)onPlay()})
   const url=route?.url
-  usePlayedLine(station,playing?url:undefined)
-  const canAdvance=position+1<plan.length
+  useNetworkRecovery(waiting,()=>{
+    if(!userPaused.current&&item?.urls.length)onPlay(disconnected.current?item.urls.indexOf(url):undefined)
+  },disconnected.current)
+  const currentIndex=session?(item?.urls.indexOf(url)??-1):choices[0]?.index
+  const canSwitch=choices.length>1||currentIndex===-1&&choices.length>0
+  const canAdvance=position+1<upcoming.length
+  function advance(){
+    const {upcoming:next,item:latestItem}=live.current
+    if(!latestItem||position+1>=next.length)return false
+    setAttempt({station:latestItem,plan:next,position:position+1})
+    setRetried(false)
+    return true
+  }
   function nextLine(){
-    if(!item||choices.length<2||locked)return
-    if(session&&!failed&&canAdvance){
-      // Advance inside this plan so skipped lines aren't tried again after a failure.
-      // A manual skip is not evidence of an outage.
-      setPosition(position+1)
-      setRetried(false)
-    }else{
-      const next=choices[(position+1)%choices.length]
-      onPlay(item.urls.indexOf(next.url))
-    }
+    if(!item||!canSwitch||locked)return
+    if(session&&!failed&&advance())return
+    const at=choices.findIndex(c=>c.index===currentIndex)
+    onPlay(choices[(at+1)%choices.length].index)
   }
   const webOnly=!!item?.website&&!item.urls.length
   function visit(external=false){
@@ -102,9 +113,9 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   }
   useEffect(()=>{
     onPlaying(playing)
-    onPlayback(playing?url:'')
-    return ()=>onPlayback('')
-  },[playing,url,onPlaying,onPlayback])
+    onPlayback(playing?url:'',loading)
+  },[playing,loading,url,onPlaying,onPlayback])
+  useEffect(()=>()=>onPlayback(''),[onPlayback])
   useEffect(()=>()=>clearTimeout(clickTimer.current),[])
   useEffect(()=>{reveal();return ()=>clearTimeout(hideTimer.current)},[state,full,panel])
   useEffect(()=>{
@@ -130,37 +141,73 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     const video=film.current!
     let dead=false,handled=false,watched=false
     let teardown=()=>{}
-    let timer=0,monitor=0,buffering=false
+    let timer=0,monitor=0,buffering=false,pausePending=false,restartOnPlay=false,reconnecting=false
     setHasFrame(false)
     setNetworkError(false)
+    disconnected.current=false
     userPaused.current=false
     setState('loading');setQuality(0);setHint(retried?'正在重新连接':position?'正在尝试备用线路 '+(route.index+1):'')
     const fail=(network=false,reason=playbackIssue(network?'network':'error'))=>{
       if(dead || handled) return
+      if(userPaused.current){restartOnPlay=true;return}
       handled=true
       clearTimeout(timer)
       clearInterval(monitor)
       if(navigator.onLine&&!document.hidden&&!userPaused.current)rememberFailure(route.url,reason)
-      setIssue(navigator.onLine?reason:'网络已断开')
+      disconnected.current=!navigator.onLine
+      setIssue(disconnected.current?'网络已断开':reason)
       network=network||!navigator.onLine
-      if(!userPaused.current&&position+1<plan.length&&navigator.onLine) setPosition(position+1)
-      else {
-        teardown();teardown=()=>{}
-        if(network&&!userPaused.current&&!retried&&navigator.onLine&&!document.hidden){
-          setState('loading');setHint('连接中断，即将重试')
-          timer=window.setTimeout(()=>{
-            if(!dead&&navigator.onLine&&!document.hidden&&!userPaused.current)setRetried(true)
-            else if(!dead){setHint('');setNetworkError(true);setState('error')}
-          },1000)
-        }else{setHint('');setNetworkError(network);setState('error')}
-      }
+      if(!userPaused.current&&navigator.onLine&&advance())return
+      teardown();teardown=()=>{}
+      const canRetry=()=>navigator.onLine&&!document.hidden&&!userPaused.current
+      if(network&&!retried&&canRetry()&&live.current.item?.urls.includes(url)){
+        reconnecting=true
+        setState('loading');setHint('连接中断，即将重试')
+        timer=window.setTimeout(()=>{
+          reconnecting=false
+          if(dead||canRetry()&&advance())return
+          if(canRetry()&&live.current.item?.urls.includes(url))setRetried(true)
+          else{disconnected.current=!navigator.onLine;setHint('');setNetworkError(true);setState('error')}
+        },1000)
+      }else{setHint('');setNetworkError(network);setState('error')}
+    }
+    function pause(pending:boolean){
+      if(dead||handled&&!reconnecting)return
+      clearTimeout(timer)
+      restartOnPlay=restartOnPlay||reconnecting
+      pausePending=pending
+      buffering=false
+      userPaused.current=true
+      setState('paused');setHint('')
+    }
+    function suspend(){if(!userPaused.current)pause(true)}
+    playbackIntent.current=paused=>{
+      if(paused){pause(true);return false}
+      if(restartOnPlay)return true
+      userPaused.current=false
+      event('loading')
+      return false
     }
     function event(kind:string,value=0){
       if(dead||handled)return
       if(kind==='error'||kind==='ended'||kind==='network'||kind==='unavailable') {fail(kind==='network',playbackIssue(kind,value));return}
+      if(kind==='paused'){
+        if(pausePending){pausePending=false;return}
+        pause(false)
+        return
+      }
+      // Media3 and embedded pages may report a queued frame after a pause.
+      // Stay paused until a new, explicit play request arrives.
+      if(userPaused.current){
+        if(kind==='playing'){
+          if(mobile)mobile.transport('pause')
+          else if(inline)window.desktop?.inlineControl(id,'pause')
+          else video.pause()
+        }
+        return
+      }
       if(kind==='quality'){setQuality(value);return}
-      if(kind==='paused')userPaused.current=true
-      if(kind==='playing')userPaused.current=false
+      if(kind==='playing')pausePending=false
       if(kind==='loading'&&buffering)return
       buffering=kind==='loading'
       clearTimeout(timer)
@@ -169,12 +216,13 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
       if(kind==='playing' && !watched){
         watched=true;setHasFrame(true)
         rememberLine(route.url)
-        latest.current()
+        latest.current(route.url)
       }
-      if(kind==='loading')timer=window.setTimeout(()=>fail(true,playbackIssue('timeout')),inline?21000:position+1<plan.length?12500:16000)
+      if(kind==='loading')timer=window.setTimeout(()=>fail(true,playbackIssue('timeout')),inline?21000:position+1<live.current.upcoming.length?12500:16000)
     }
     event('loading')
     if(mobile){
+      window.addEventListener('pause',suspend)
       window.mobileState=(i,kind,data)=>{if(i===id)event(kind,data)}
       if(inline){
         if(mobile.inlineStart)mobile.inlineStart(id,url)
@@ -241,7 +289,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
           hls.on(Events.ERROR,(_,data)=>{
             const status=data.response?.code||0
             const denied=[401,403,404,410,451].includes(status)&&data.details==='manifestLoadError'
-            if(!data.fatal&&!(denied&&position+1<plan.length))return
+            if(!data.fatal&&!(denied&&position+1<live.current.upcoming.length))return
             const network=data.type==='networkError'&&(!status||status>=500)
             fail(network,playbackIssue(network&&!status?'network':'error',status))
           })
@@ -253,6 +301,8 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     }
     return ()=>{
       dead=true; clearTimeout(timer);clearInterval(monitor)
+      if(mobile)window.removeEventListener('pause',suspend)
+      playbackIntent.current=()=>false
       video.onerror=video.onplaying=video.onwaiting=video.onresize=video.onpause=video.onended=null
       teardown()
       if(!mobile){video.pause(); video.removeAttribute('src');video.load()}
@@ -284,7 +334,10 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
     if(webOnly){visit();return}
     if(state==='idle'||failed){start();return}
     if(loading){onStop();return}
-    userPaused.current=playing
+    if(playbackIntent.current(playing)){
+      onPlay(currentIndex>=0?currentIndex:undefined)
+      return
+    }
     if(mobile)mobile.transport(playing?'pause':'play')
     else if(inline)window.desktop?.inlineControl(webId.current,playing?'pause':'play')
     else {
@@ -312,7 +365,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
       if(e.repeat)return
       if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();step(e.code==='ArrowUp'?-1:1);return}
       if(e.code==='KeyL')previous?.()
-      if(e.code==='KeyR'&&choices.length>1){e.preventDefault();nextLine();reveal()}
+      if(e.code==='KeyR'&&canSwitch){e.preventDefault();nextLine();reveal()}
       if(e.code==='Space'&&(e.target as HTMLElement)?.matches('.officialPage button,.officialLink'))return
       if(e.code==='Space'){e.preventDefault();toggle()}
       if(e.code==='KeyF') setFull(!full)
@@ -323,16 +376,16 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
   })
 
   const sorted=[...choices].sort((a,b)=>a.index-b.index)
-  const source=station||item
+  const source=item
   const last=preferredLine(source)
-  const lineOptions=choices.length>1&&source&&sorted.map(c=>
+  const lineOptions=canSwitch&&source&&sorted.map(c=>
     <option key={c.url} value={c.index}>线路 {c.index+1}{last===c.url?' · 上次播放':''} · {origin(source,c.url).source} · {lineLabel(c.url,!!pages?.includes(c.url),results)}</option>)
   const failureInfo=failed&&lineOptions&&item?<select className="retryLine" aria-label="失败后选择线路" value=""
     onChange={e=>{
       const chosen=choices.find(c=>c.index===Number(e.target.value))
-      if(chosen)onPlay(item.urls.indexOf(chosen.url))
+      if(chosen)onPlay(chosen.index)
     }}>
-    <option value="" disabled>{issue} · 查看 {choices.length} 条线路</option>
+    <option value="" disabled>{issue} · {waiting?'联网后自动重试':'查看 '+choices.length+' 条线路'}</option>
     {lineOptions}
   </select>:<span>{issue}{source&&url?' · '+origin(source,url).source:''}{waiting?' · 联网后自动重试':''}</span>
   return <div ref={box} className={'screen '+(full?'cinema ':'')+(show?'':'quiet')}
@@ -394,15 +447,15 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
         onChange={e=>setVolume(Number(e.target.value))} style={{background:'linear-gradient(to right, white '+volume*100+'%, #ffffff55 0)'}}/>
       <div className="spacer"/>
       {quality>0&&<span className="quality">{quality}P</span>}
-      {choices.length>1&&<label className="linePick" title="切换线路">
-        线路 {(choices[position]?.index??0)+1}/{choices.length}<ChevronDown size={14}/>
-        <select aria-label="切换线路" value={choices[position]?.index} onFocus={()=>{choosing.current=true}}
+      {canSwitch&&<label className="linePick" title="切换线路">
+        {currentIndex<0?'原线路':'线路 '+(currentIndex+1)+'/'+choices.length}<ChevronDown size={14}/>
+        <select aria-label="切换线路" value={currentIndex} onFocus={()=>{choosing.current=true}}
           onBlur={()=>{choosing.current=false;reveal()}}
           onChange={e=>{
             const chosen=choices.find(c=>c.index===Number(e.target.value))
-            const index=chosen?item.urls.indexOf(chosen.url):-1
-            onPlay(index)
+            if(chosen)onPlay(chosen.index)
           }}>
+          {currentIndex<0&&<option disabled value={-1}>原线路 · 清单已更新</option>}
           {lineOptions}
         </select>
       </label>}
@@ -422,7 +475,7 @@ export default function Player({item,session,full,setFull,onPlay,step,onWatched,
           <button title="关闭线路详情" onClick={()=>setPanel('')}><X size={18}/></button>
         </div>
         {sorted.map(c=>{
-          const info=origin(source,c.url)
+          const info=origin(source,c.url,automatic)
           const current=!!session&&url===c.url
           const index=item.urls.indexOf(c.url)
           return <button className="routeEntry" key={c.url} aria-current={current} disabled={index<0}

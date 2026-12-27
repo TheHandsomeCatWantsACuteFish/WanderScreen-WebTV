@@ -64,7 +64,10 @@ export function lineLabel(url:string,web:boolean,results?:Results){
   const status=lastFailure(url)||(recentLines.has(url)?'播放成功':web?'':check===true?'清单可达':check===false?'清单异常':'')
   return [source,status].filter(Boolean).join(' · ')||'未检测'
 }
-export function clearRecentLines(){recentLines.clear()}
+export function clearRecentLines(urls?:readonly string[]){
+  if(!urls)recentLines.clear()
+  else for(const url of urls)recentLines.delete(url)
+}
 export function rememberLine(url:string){
   faults.delete(url)
   recentLines.delete(url)
@@ -124,6 +127,15 @@ export function playOrder(urls:string[],results?:Results,first=-1,preferred?:str
     i=end
   }
   return lines
+}
+
+// A catalogue update must not restart the decoder. Keep the attempted prefix
+// (including manual skips) and replace only the untried part of the queue.
+export function reconcilePlan(plan:ReturnType<typeof playOrder>,at:number,urls:string[],results?:Results,preferred?:string){
+  if(plan.length===urls.length&&plan.every(r=>urls[r.index]===r.url))return plan
+  const past=plan.slice(0,at+1)
+  const tried=new Set(past.map(r=>r.url))
+  return [...past,...playOrder(urls,results,-1,preferred).filter(r=>!tried.has(r.url))]
 }
 
 export function searchMatch(index:string,number:number,terms:string[]){

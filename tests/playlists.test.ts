@@ -58,3 +58,13 @@ test('空结果和频道数骤减不得覆盖，失败按退避计时，成功�
  assert.equal(saved.channels.length,10)
  assert.equal(saved.error,undefined)
 })
+test('只有 HLS 标头、缺失地址或只剩错误页时不能当成一个频道',()=>{
+  const url='https://example.org/stream.m3u8'
+  for(const tail of ['#EXT-X-TARGETDURATION:5','#EXT-X-TARGETDURATION:5\n#EXTINF:5,',
+    '#EXT-X-STREAM-INF:BANDWIDTH=123\n# stopped','#EXT-X-STREAM-INF:BANDWIDTH=123\n<html>error</html>',
+    '#EXT-X-TARGETDURATION:5\n#EXTINF:5,\nfile:///bad.ts']){
+    assert.deepEqual(parse('#EXTM3U\n'+tail,url),[])
+  }
+  const ll='#EXTM3U\n#EXT-X-PART:DURATION=0.3,URI="p1.m4s"'
+  assert.equal(parse(ll,url)[0]?.id,'direct')
+})

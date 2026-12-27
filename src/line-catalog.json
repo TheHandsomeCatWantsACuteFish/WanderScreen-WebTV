@@ -124,6 +124,86 @@
       "region": "nz",
       "url": "https://raw.githubusercontent.com/TheHandsomeCatWantsACuteFish/WanderScreen-WebTV/main/public/verified/nz.m3u",
       "name": "Channel 200"
+    },
+    "huangsuming-cn-tvlist": {
+      "region": "cn",
+      "url": "https://raw.githubusercontent.com/huangsuming/iptv/main/list/tvlist.m3u8",
+      "name": "huangsuming/iptv"
+    },
+    "suxuang-cn-ipv4": {
+      "region": "cn",
+      "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
+      "name": "suxuang/myIPTV"
+    },
+    "akiralereal-cn-IPTV": {
+      "region": "cn",
+      "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV.m3u",
+      "name": "akiralereal/iptv"
+    },
+    "metruee-cn-cn": {
+      "region": "cn",
+      "url": "https://raw.githubusercontent.com/Metruee/IPTV4self/main/output/cn.m3u",
+      "name": "Metruee/IPTV4self"
+    },
+    "yuechan-cn-GNTV": {
+      "region": "cn",
+      "url": "https://raw.githubusercontent.com/yuechan/Live/main/GNTV.m3u",
+      "name": "yuechan/Live"
+    },
+    "revuoeu-cn-cn": {
+      "region": "cn",
+      "url": "https://raw.githubusercontent.com/revuoeu/tv-streams/master/streams/cn.m3u",
+      "name": "revuoeu/tv-streams"
+    },
+    "mazinalzubaidi-ca-canada": {
+      "region": "ca",
+      "url": "https://raw.githubusercontent.com/MazinAlzubaidi/canada-m3u-playlist/main/canada.m3u",
+      "name": "MazinAlzubaidi/canada-m3u-playlist"
+    },
+    "theflyingdutch789-us-us": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/theflyingdutch789/iptv-verified/main/countries/us.m3u",
+      "name": "theflyingdutch789/iptv-verified"
+    },
+    "iman-py-au-all": {
+      "region": "au",
+      "url": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/playlists/eng/all.m3u",
+      "name": "IMAN-Py/open-tv-atlas"
+    },
+    "iman-py-nz-all": {
+      "region": "nz",
+      "url": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/playlists/eng/all.m3u",
+      "name": "IMAN-Py/open-tv-atlas"
+    },
+    "yuechan-us-GNTV": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/yuechan/Live/main/GNTV.m3u",
+      "name": "yuechan/Live"
+    },
+    "yuechan-uk-GNTV": {
+      "region": "uk",
+      "url": "https://raw.githubusercontent.com/yuechan/Live/main/GNTV.m3u",
+      "name": "yuechan/Live"
+    },
+    "buddychewchew-us-roku-all": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/roku_all.m3u",
+      "name": "BuddyChewChew/app-m3u-generator"
+    },
+    "dmcfee711-us-free-channels": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/DMcFee711/free-iptv-playlist/main/free_channels.m3u",
+      "name": "DMcFee711/free-iptv-playlist"
+    },
+    "iman-py-us-all": {
+      "region": "us",
+      "url": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/playlists/eng/all.m3u",
+      "name": "IMAN-Py/open-tv-atlas"
+    },
+    "iman-py-uk-all": {
+      "region": "uk",
+      "url": "https://raw.githubusercontent.com/IMAN-Py/open-tv-atlas/main/playlists/eng/all.m3u",
+      "name": "IMAN-Py/open-tv-atlas"
     }
   },
   "offline": [
@@ -210,6 +290,396 @@
       "name": "松原新闻综合",
       "group": "新闻",
       "region": "cn"
+    },
+    {
+      "id": "local:方正综合.cn",
+      "name": "方正综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:呼兰综合.cn",
+      "name": "呼兰综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:尚志综合.cn",
+      "name": "尚志综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:通河综合.cn",
+      "name": "通河综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:漠河综合.cn",
+      "name": "漠河综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:黑河新闻综合.cn",
+      "name": "黑河新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:依兰综合.cn",
+      "name": "依兰综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:鸡西新闻综合.cn",
+      "name": "鸡西新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:虎林综合.cn",
+      "name": "虎林综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:汤原综合.cn",
+      "name": "汤原综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:海林综合.cn",
+      "name": "海林综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:嫩江综合.cn",
+      "name": "嫩江综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:穆棱综合.cn",
+      "name": "穆棱综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:绥芬河综合.cn",
+      "name": "绥芬河综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:七台河新闻综合.cn",
+      "name": "七台河新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:勃利综合.cn",
+      "name": "勃利综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:拜泉综合.cn",
+      "name": "拜泉综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:甘南综合.cn",
+      "name": "甘南综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:克东综合.cn",
+      "name": "克东综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:龙江综合.cn",
+      "name": "龙江综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:讷河综合.cn",
+      "name": "讷河综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:泰来综合.cn",
+      "name": "泰来综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:依安综合.cn",
+      "name": "依安综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:绥化新闻综合高清.cn",
+      "name": "绥化新闻综合高清",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:青冈综合.cn",
+      "name": "青冈综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:东宁综合.cn",
+      "name": "东宁综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:望奎综合.cn",
+      "name": "望奎综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:伊春综合.cn",
+      "name": "伊春综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:铁力综合.cn",
+      "name": "铁力综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "CGTNDocumentary.cn@SD",
+      "name": "CGTN Documentary (1080p)",
+      "group": "其他",
+      "region": "cn"
+    },
+    {
+      "id": "local:浙江影视娱乐.cn",
+      "name": "浙江影视娱乐",
+      "group": "影视",
+      "region": "cn"
+    },
+    {
+      "id": "web:河南:洛阳新闻综合.cn",
+      "name": "洛阳新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "web:河南:洛阳科教.cn",
+      "name": "洛阳科教",
+      "group": "教育",
+      "region": "cn"
+    },
+    {
+      "id": "local:洛阳文旅.cn",
+      "name": "洛阳文旅",
+      "group": "文旅",
+      "region": "cn"
+    },
+    {
+      "id": "local:吉林市新闻综合.cn",
+      "name": "吉林市新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:白山新闻综合.cn",
+      "name": "白山新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:通化新闻综合.cn",
+      "name": "通化新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:石狮新闻综合.cn",
+      "name": "石狮新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:梅州客家生活.cn",
+      "name": "梅州客家生活",
+      "group": "生活",
+      "region": "cn"
+    },
+    {
+      "id": "local:内江综合.cn",
+      "name": "内江综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:南京文旅纪录.cn",
+      "name": "南京文旅纪录",
+      "group": "纪录",
+      "region": "cn"
+    },
+    {
+      "id": "local:宁德文化旅游.cn",
+      "name": "宁德文化旅游",
+      "group": "文旅",
+      "region": "cn"
+    },
+    {
+      "id": "local:上虞新闻综合.cn",
+      "name": "上虞新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:上虞新商都.cn",
+      "name": "上虞新商都",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:上虞经济文化.cn",
+      "name": "上虞经济文化",
+      "group": "财经",
+      "region": "cn"
+    },
+    {
+      "id": "local:农安新闻综合.cn",
+      "name": "农安新闻综合",
+      "group": "新闻",
+      "region": "cn"
+    },
+    {
+      "id": "local:嵊州综合.cn",
+      "name": "嵊州综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "local:集安综合.cn",
+      "name": "集安综合",
+      "group": "综合",
+      "region": "cn"
+    },
+    {
+      "id": "JackHanna.ca",
+      "name": "The Jack Hanna Channel · 加拿大",
+      "group": "自然",
+      "region": "ca"
+    },
+    {
+      "id": "MeTV.us",
+      "name": "MeTV",
+      "group": "娱乐",
+      "region": "us"
+    },
+    {
+      "id": "FUELTV.au",
+      "name": "FUEL TV · 澳大利亚",
+      "group": "体育",
+      "region": "au"
+    },
+    {
+      "id": "FUELTV.nz",
+      "name": "FUEL TV · 新西兰",
+      "group": "体育",
+      "region": "nz"
+    },
+    {
+      "id": "NewsmaxTV.us@SD",
+      "name": "Newsmax TV (720p)",
+      "group": "新闻",
+      "region": "us"
+    },
+    {
+      "id": "OneAmericaNewsNetwork.us@SD",
+      "name": "One America News Network (720p)",
+      "group": "其他",
+      "region": "us"
+    },
+    {
+      "id": "Big12Studios.us",
+      "name": "Big 12 Studios",
+      "group": "体育",
+      "region": "us"
+    },
+    {
+      "id": "CraftsyTV.us",
+      "name": "CraftsyTV",
+      "group": "生活",
+      "region": "us"
+    },
+    {
+      "id": "FamilyFeudClassic.us",
+      "name": "Family Feud Classic",
+      "group": "娱乐",
+      "region": "us"
+    },
+    {
+      "id": "PropertyAndReno.us",
+      "name": "Property & Reno",
+      "group": "生活",
+      "region": "us"
+    },
+    {
+      "id": "RealDisasterChannel.us",
+      "name": "Real Disaster Channel",
+      "group": "纪录",
+      "region": "us"
+    },
+    {
+      "id": "RigTV.us",
+      "name": "Rig TV",
+      "group": "纪录",
+      "region": "us"
+    },
+    {
+      "id": "TrueHistory.us@SD",
+      "name": "True History (720p)",
+      "group": "其他",
+      "region": "us"
+    },
+    {
+      "id": "UFC.us",
+      "name": "UFC",
+      "group": "体育",
+      "region": "us"
+    },
+    {
+      "id": "WildWestTV.us",
+      "name": "Wild West TV",
+      "group": "影视",
+      "region": "us"
+    },
+    {
+      "id": "ReutersTV.us@SD",
+      "name": "Reuters TV",
+      "group": "新闻",
+      "region": "us"
+    },
+    {
+      "id": "HistoryHit.uk@SD",
+      "name": "History Hit",
+      "group": "纪录",
+      "region": "uk"
     }
   ],
   "rows": [
@@ -246,7 +716,11 @@
       "id": "BilliardTV.us@SD",
       "url": "https://jmp2.uk/rok-0b4814b9a5e53029e2b9aba64ddc1df0.m3u8",
       "extra": false,
-      "source": "iptvjs/m3u"
+      "source": "BuddyChewChew/app-m3u-generator",
+      "originalSource": "iptvjs/m3u",
+      "feed": "buddychewchew-us-roku-all",
+      "tvg": "0b4814b9a5e53029e2b9aba64ddc1df0",
+      "title": "Billiard TV"
     },
     {
       "region": "us",
@@ -267,21 +741,31 @@
       "id": "ElectricNow.us@SD",
       "url": "https://jmp2.uk/rok-15cc44e50d8453e18f21ea37713319c5.m3u8",
       "extra": false,
-      "source": "DMcFee711/free-iptv-playlist"
+      "source": "DMcFee711/free-iptv-playlist",
+      "feed": "dmcfee711-us-free-channels",
+      "tvg": "15cc44e50d8453e18f21ea37713319c5",
+      "title": "Electric Now"
     },
     {
       "region": "us",
       "id": "FilmRiseForensicFiles.us@SD",
       "url": "https://jmp2.uk/rok-62945e18ab825bfd8b4995d9bd14917b.m3u8",
       "extra": false,
-      "source": "DMcFee711/free-iptv-playlist"
+      "source": "DMcFee711/free-iptv-playlist",
+      "feed": "dmcfee711-us-free-channels",
+      "tvg": "62945e18ab825bfd8b4995d9bd14917b",
+      "title": "FilmRise Forensic Files"
     },
     {
       "region": "us",
       "id": "FuboSportsNetwork.us@SD",
       "url": "https://jmp2.uk/rok-b4273871759a5631bd536d2214f175e5.m3u8",
       "extra": false,
-      "source": "iptvjs/m3u"
+      "source": "BuddyChewChew/app-m3u-generator",
+      "originalSource": "iptvjs/m3u",
+      "feed": "buddychewchew-us-roku-all",
+      "tvg": "b4273871759a5631bd536d2214f175e5",
+      "title": "Fubo Sports Network"
     },
     {
       "region": "us",
@@ -326,14 +810,22 @@
       "id": "Newsy.us@SD",
       "url": "https://content.uplynk.com/channel/4bb4901b934c4e029fd4c1abfc766c37.m3u8",
       "extra": false,
-      "source": "xkloveme/iptv-m3u"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "xkloveme/iptv-m3u",
+      "feed": "iman-py-us-all",
+      "tvg": "ScrippsNews.us",
+      "title": "Scripps News"
     },
     {
       "region": "us",
       "id": "NHRATV.us@SD",
       "url": "https://jmp2.uk/rok-82bd10ceb52152a7adb6bdc5d776e794.m3u8",
       "extra": false,
-      "source": "iptvjs/m3u"
+      "source": "BuddyChewChew/app-m3u-generator",
+      "originalSource": "iptvjs/m3u",
+      "feed": "buddychewchew-us-roku-all",
+      "tvg": "82bd10ceb52152a7adb6bdc5d776e794",
+      "title": "NHRA TV"
     },
     {
       "region": "us",
@@ -364,7 +856,10 @@
       "id": "TheDoctors.us@HD",
       "url": "https://jmp2.uk/rok-1a2266aeb6892914c687ebb3b58c2324.m3u8",
       "extra": false,
-      "source": "DMcFee711/free-iptv-playlist"
+      "source": "DMcFee711/free-iptv-playlist",
+      "feed": "dmcfee711-us-free-channels",
+      "tvg": "1a2266aeb6892914c687ebb3b58c2324",
+      "title": "The Doctors"
     },
     {
       "region": "us",
@@ -758,35 +1253,55 @@
       "id": "Au|Antiques Road Trip",
       "url": "https://d3v8uchko88gmi.cloudfront.net/PBSART_GB.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "AntiquesRoadTrip.us",
+      "title": "Antiques Road Trip"
     },
     {
       "region": "au",
       "id": "Au|Antiques Road Trip",
       "url": "https://jmp2.uk/plu-66f135b45e4a6e0008b80606.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "AntiquesRoadTrip.us",
+      "title": "Antiques Road Trip"
     },
     {
       "region": "au",
       "id": "Au|Antiques Road Trip",
       "url": "https://jmp2.uk/plu-615b8ec39e878900073f419a.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "AntiquesRoadTrip.us",
+      "title": "Antiques Road Trip"
     },
     {
       "region": "au",
       "id": "Au|Hells Kitchen",
       "url": "https://itv-hellskitchen-rakuten.amagi.tv/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "HellsKitchen.us",
+      "title": "Hell's Kitchen"
     },
     {
       "region": "au",
       "id": "Au|Hells Kitchen",
       "url": "https://jmp2.uk/plu-5e6f38792075160007d85823.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "HellsKitchen.us",
+      "title": "Hell's Kitchen"
     },
     {
       "region": "au",
@@ -821,7 +1336,11 @@
       "id": "Au|BBC News",
       "url": "https://jmp2.uk/plu-65d92a8c8b24c80008e285c0.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "BBCNews.uk",
+      "title": "BBC News"
     },
     {
       "region": "au",
@@ -877,7 +1396,11 @@
       "id": "Au|Undercover Boss",
       "url": "https://all3media-international-undercoverboss-1-au.samsung.wurl.tv/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "UndercoverBossGlobal.us",
+      "title": "Undercover Boss Global"
     },
     {
       "region": "au",
@@ -905,35 +1428,55 @@
       "id": "Au|Deadly Women",
       "url": "https://d1mgh147xpmgs8.cloudfront.net/DeadlyWomen_GB.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "DeadlyWomen.us",
+      "title": "Deadly Women"
     },
     {
       "region": "au",
       "id": "Au|Deadly Women",
       "url": "https://jmp2.uk/plu-5ca1df0d50be2571e393ad31.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "DeadlyWomen.us",
+      "title": "Deadly Women"
     },
     {
       "region": "au",
       "id": "Au|Haunt TV",
       "url": "https://amg01446-blueantmediacan-haunttvaus-samsungnz-xo5xf.amagi.tv/playlist/amg01446-blueantmediacan-haunttvaus-samsungnz/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "HauntTV.ca",
+      "title": "HauntTV"
     },
     {
       "region": "au",
       "id": "Au|Haunt TV",
       "url": "https://jmp2.uk/plu-6319f06067a3ee000708af95.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "HauntTV.ca",
+      "title": "HauntTV"
     },
     {
       "region": "au",
       "id": "Au|Haunt TV",
       "url": "https://jmp2.uk/plu-63934c218ef524000757b122.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "HauntTV.ca",
+      "title": "HauntTV"
     },
     {
       "region": "au",
@@ -947,14 +1490,22 @@
       "id": "Au|Haunt TV",
       "url": "https://amg01446-blueantmediacan-haunttvaussam-samsungau-vcnai.amagi.tv/playlist/amg01446-blueantmediacan-haunttvaussam-samsungau/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "HauntTV.ca",
+      "title": "HauntTV"
     },
     {
       "region": "au",
       "id": "Au|Haunt TV",
       "url": "https://bamcahaunttvrakuten.amagi.tv/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "HauntTV.ca",
+      "title": "HauntTV"
     },
     {
       "region": "au",
@@ -968,7 +1519,11 @@
       "id": "Au|Moviesphere",
       "url": "https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "MovieSphere.us",
+      "title": "MovieSphere"
     },
     {
       "region": "au",
@@ -982,49 +1537,77 @@
       "id": "Au|Moviesphere",
       "url": "https://jmp2.uk/plu-645e7828e1979c00087b75b4.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "MovieSphere.us",
+      "title": "MovieSphere"
     },
     {
       "region": "au",
       "id": "Au|France 24",
       "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "France24.fr",
+      "title": "France 24"
     },
     {
       "region": "au",
       "id": "Au|France 24",
       "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_900.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "France24.fr",
+      "title": "France 24"
     },
     {
       "region": "au",
       "id": "Au|France 24",
       "url": "https://amg00106-france24-france24-samsunguk-qvpp8.amagi.tv/playlist/amg00106-france24-france24-samsunguk/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "France24.fr",
+      "title": "France 24"
     },
     {
       "region": "au",
       "id": "Au|France 24",
       "url": "https://a-cdn.klowdtv.com/live2/france24_720p/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "France24.fr",
+      "title": "France 24"
     },
     {
       "region": "au",
       "id": "Au|France 24",
       "url": "https://dash3.antik.sk/live/test_france24_eng/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "France24.fr",
+      "title": "France 24"
     },
     {
       "region": "au",
       "id": "Au|France 24",
       "url": "https://mumbai-edge.smartplaytv.in/france24/index.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "France24.fr",
+      "title": "France 24"
     },
     {
       "region": "au",
@@ -1038,21 +1621,33 @@
       "id": "Au|FIFA+",
       "url": "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "FIFAPlus.uk",
+      "title": "FIFA+"
     },
     {
       "region": "au",
       "id": "Au|FIFA+",
       "url": "https://ba3e2e93.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c0VuZ2xpc2hfSExT/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "FIFAPlus.uk",
+      "title": "FIFA+"
     },
     {
       "region": "au",
       "id": "Au|FIFA+",
       "url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "FIFAPlus.uk",
+      "title": "FIFA+"
     },
     {
       "region": "au",
@@ -1066,21 +1661,33 @@
       "id": "Au|FIFA+",
       "url": "https://jmp2.uk/plu-660c29b5aec9680008f5b4a4.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "FIFAPlus.uk",
+      "title": "FIFA+"
     },
     {
       "region": "au",
       "id": "Au|FIFA+",
       "url": "https://jmp2.uk/plu-63d91d2560bc8f0008a225e4.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "FIFAPlus.uk",
+      "title": "FIFA+"
     },
     {
       "region": "au",
       "id": "Au|Sky Racing #1",
       "url": "https://636ffd31f0e12.streamlock.net/RacingStream1/RacingStream1/playlist.m3u8",
       "extra": false,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-au-all",
+      "tvg": "SkyRacing1.au",
+      "title": "Sky Racing 1"
     },
     {
       "region": "au",
@@ -1205,14 +1812,20 @@
       "id": "web:河南:洛阳新闻综合.cn",
       "url": "https://live.lytv.com.cn/live/LYTV1.m3u8",
       "extra": false,
-      "source": "akiralereal/iptv"
+      "source": "akiralereal/iptv",
+      "feed": "akiralereal-cn-IPTV",
+      "tvg": "",
+      "title": "洛阳新闻综合"
     },
     {
       "region": "cn",
       "id": "web:河南:洛阳科教.cn",
       "url": "https://live.lytv.com.cn/live/LYTV2.m3u8",
       "extra": false,
-      "source": "akiralereal/iptv"
+      "source": "akiralereal/iptv",
+      "feed": "akiralereal-cn-IPTV",
+      "tvg": "",
+      "title": "洛阳科教"
     },
     {
       "region": "de",
@@ -1485,7 +2098,11 @@
       "id": "Circle.us@SD",
       "url": "https://vizioaaaa-circle-vizio-ydmfg.amagi.tv/playlist/vizioAAAA-circle-vizio/playlist.m3u8",
       "extra": true,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-us-all",
+      "tvg": "Circle.us",
+      "title": "Circle"
     },
     {
       "region": "us",
@@ -1676,14 +2293,22 @@
       "id": "Buzzr.us@SD",
       "url": "https://buzzrota-ono.amagi.tv/playlist720p.m3u8",
       "extra": true,
-      "source": "Whitey2024/Custom_US_IPTV_No_Sportz"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "Whitey2024/Custom_US_IPTV_No_Sportz",
+      "feed": "iman-py-us-all",
+      "tvg": "Buzzr.us",
+      "title": "Buzzr"
     },
     {
       "region": "uk",
       "id": "RugbyPassTV.uk@SD",
       "url": "https://97bf7b92.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9SdWdieVBhc3NUVl9ITFM/playlist.m3u8",
       "extra": true,
-      "source": "IPTV-org"
+      "source": "IMAN-Py/open-tv-atlas",
+      "originalSource": "IPTV-org",
+      "feed": "iman-py-uk-all",
+      "tvg": "RugbyPassTV.uk",
+      "title": "RugbyPass TV"
     },
     {
       "region": "uk",
@@ -1994,7 +2619,11 @@
       "id": "CGTNDocumentary.cn@SD",
       "url": "https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8",
       "extra": true,
-      "source": "Meroser/IPTV"
+      "source": "yuechan/Live",
+      "originalSource": "Meroser/IPTV",
+      "feed": "yuechan-cn-GNTV",
+      "tvg": "",
+      "title": "CGTN Documentary"
     },
     {
       "region": "sg",
@@ -2140,21 +2769,30 @@
       "id": "FilmRiseClassicTV.us@SD",
       "url": "https://jmp2.uk/rok-e2e10d08139b56aba73a448f5555b6fd.m3u8",
       "extra": true,
-      "source": "DMcFee711/free-iptv-playlist"
+      "source": "DMcFee711/free-iptv-playlist",
+      "feed": "dmcfee711-us-free-channels",
+      "tvg": "e2e10d08139b56aba73a448f5555b6fd",
+      "title": "FilmRise Classic TV"
     },
     {
       "region": "us",
       "id": "JohnnyCarsonTV.us@SD",
       "url": "https://jmp2.uk/rok-92b50144a69f5862a6d398c478fa6aa0.m3u8",
       "extra": true,
-      "source": "DMcFee711/free-iptv-playlist"
+      "source": "DMcFee711/free-iptv-playlist",
+      "feed": "dmcfee711-us-free-channels",
+      "tvg": "92b50144a69f5862a6d398c478fa6aa0",
+      "title": "Johnny Carson TV"
     },
     {
       "region": "us",
       "id": "TheCarolBurnettShow.us@SD",
       "url": "https://jmp2.uk/rok-e3cd976116d5578ab9be32baa738ade2.m3u8",
       "extra": true,
-      "source": "DMcFee711/free-iptv-playlist"
+      "source": "DMcFee711/free-iptv-playlist",
+      "feed": "dmcfee711-us-free-channels",
+      "tvg": "e3cd976116d5578ab9be32baa738ade2",
+      "title": "The Carol Burnett Show"
     },
     {
       "region": "us",
@@ -2171,14 +2809,21 @@
       "id": "Crunchyroll.us@SD",
       "url": "https://jmp2.uk/rok-307b3b9ea321539b9688148fc97a8bfd.m3u8",
       "extra": true,
-      "source": "DMcFee711/free-iptv-playlist"
+      "source": "DMcFee711/free-iptv-playlist",
+      "feed": "dmcfee711-us-free-channels",
+      "tvg": "307b3b9ea321539b9688148fc97a8bfd",
+      "title": "Crunchyroll"
     },
     {
       "region": "us",
       "id": "CineRomantico.us@SD",
       "url": "https://jmp2.uk/rok-79eb3a43680e5a9f9689fee074502a3b.m3u8",
       "extra": true,
-      "source": "iptvjs/m3u"
+      "source": "BuddyChewChew/app-m3u-generator",
+      "originalSource": "iptvjs/m3u",
+      "feed": "buddychewchew-us-roku-all",
+      "tvg": "79eb3a43680e5a9f9689fee074502a3b",
+      "title": "Cine Romantico"
     },
     {
       "region": "us",
@@ -2614,6 +3259,636 @@
       "feed": "ws-nz",
       "tvg": "Channel200.nz@SD",
       "title": "Channel 200"
+    },
+    {
+      "region": "cn",
+      "id": "local:方正综合.cn",
+      "url": "https://rmplive.hljtv.com/live/fangzheng.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "哈尔滨.方正综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:呼兰综合.cn",
+      "url": "https://rmplive.hljtv.com/live/hulan.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "哈尔滨.呼兰综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:尚志综合.cn",
+      "url": "https://rmplive.hljtv.com/live/shangzhi.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "哈尔滨.尚志综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:通河综合.cn",
+      "url": "https://rmplive.hljtv.com/live/tonghe.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "哈尔滨.通河县综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:漠河综合.cn",
+      "url": "https://rmplive.hljtv.com/live/mohe.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "大兴安岭.漠河综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:黑河新闻综合.cn",
+      "url": "https://rmplive.hljtv.com/live/heihe.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "黑河新闻综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:依兰综合.cn",
+      "url": "https://rmplive.hljtv.com/live/yilan.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "哈尔滨.依兰综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:鸡西新闻综合.cn",
+      "url": "https://rmplive.hljtv.com/live/jixi.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "鸡西新闻综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:虎林综合.cn",
+      "url": "https://rmplive.hljtv.com/live/hulin.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "鸡西.虎林综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:汤原综合.cn",
+      "url": "https://rmplive.hljtv.com/live/tangyuan.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "佳木斯.汤原综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:海林综合.cn",
+      "url": "https://rmplive.hljtv.com/live/hailin.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "牡丹江.海林综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:嫩江综合.cn",
+      "url": "https://rmplive.hljtv.com/live/nenjiang.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "黑河.嫩江综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:穆棱综合.cn",
+      "url": "https://rmplive.hljtv.com/live/muleng.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "牡丹江.穆棱综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:绥芬河综合.cn",
+      "url": "https://rmplive.hljtv.com/live/suifenhe.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "牡丹江.绥芬河综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:七台河新闻综合.cn",
+      "url": "https://rmplive.hljtv.com/live/qitaihe.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "七台河新闻综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:勃利综合.cn",
+      "url": "https://rmplive.hljtv.com/live/boli.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "七台河.勃利综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:拜泉综合.cn",
+      "url": "https://rmplive.hljtv.com/live/baiquan.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "齐齐哈尔.拜泉综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:甘南综合.cn",
+      "url": "https://rmplive.hljtv.com/live/gannan.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "齐齐哈尔.甘南综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:克东综合.cn",
+      "url": "https://rmplive.hljtv.com/live/kedong.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "齐齐哈尔.克东综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:龙江综合.cn",
+      "url": "https://rmplive.hljtv.com/live/longjiang.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "齐齐哈尔.龙江综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:讷河综合.cn",
+      "url": "https://rmplive.hljtv.com/live/nehe.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "齐齐哈尔.讷河综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:泰来综合.cn",
+      "url": "https://rmplive.hljtv.com/live/tailai.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "齐齐哈尔.泰来综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:依安综合.cn",
+      "url": "https://rmplive.hljtv.com/live/yian.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "齐齐哈尔.依安综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:绥化新闻综合高清.cn",
+      "url": "https://rmplive.hljtv.com/live/suihua.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "绥化新闻综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:青冈综合.cn",
+      "url": "https://rmplive.hljtv.com/live/qinggang.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "绥化.青冈综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:东宁综合.cn",
+      "url": "https://rmplive.hljtv.com/live/dongning.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "牡丹江.东宁综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:望奎综合.cn",
+      "url": "https://rmplive.hljtv.com/live/wangkui.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "绥化.望奎综合频道"
+    },
+    {
+      "region": "cn",
+      "id": "local:伊春综合.cn",
+      "url": "https://rmplive.hljtv.com/live/yichun.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "伊春综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:铁力综合.cn",
+      "url": "https://rmplive.hljtv.com/live/tieli.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "伊春.铁力综合"
+    },
+    {
+      "region": "cn",
+      "id": "CGTNDocumentary.cn@SD",
+      "url": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8",
+      "extra": true,
+      "source": "suxuang/myIPTV",
+      "feed": "suxuang-cn-ipv4",
+      "tvg": "",
+      "title": "CGTN记录"
+    },
+    {
+      "region": "cn",
+      "id": "local:浙江影视娱乐.cn",
+      "url": "https://ali-m-l.cztv.com/channels/lantian/channel005/1080p.m3u8",
+      "extra": true,
+      "source": "huangsuming/iptv",
+      "feed": "huangsuming-cn-tvlist",
+      "tvg": "",
+      "title": "浙江影视娱乐"
+    },
+    {
+      "region": "cn",
+      "id": "local:洛阳文旅.cn",
+      "url": "https://live.lytv.com.cn/live/LYTV3.m3u8",
+      "extra": true,
+      "source": "akiralereal/iptv",
+      "feed": "akiralereal-cn-IPTV",
+      "tvg": "",
+      "title": "洛阳文旅"
+    },
+    {
+      "region": "cn",
+      "id": "local:吉林市新闻综合.cn",
+      "url": "https://stream2.jlntv.cn/jilin1/sd/live.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "tvg": "",
+      "title": "吉林市新闻综合 [Geo-blocked]"
+    },
+    {
+      "region": "cn",
+      "id": "local:白山新闻综合.cn",
+      "url": "https://stream2.jlntv.cn/baishan1/sd/live.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "tvg": "",
+      "title": "白山新闻综合 [Geo-blocked]"
+    },
+    {
+      "region": "cn",
+      "id": "local:通化新闻综合.cn",
+      "url": "https://live-master.jlntv.cn/thhd/sd/live.m3u8",
+      "extra": true,
+      "source": "Metruee/IPTV4self",
+      "feed": "metruee-cn-cn",
+      "tvg": "",
+      "title": "通化新闻综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:石狮新闻综合.cn",
+      "url": "https://live-new.chinashishi.net/SSTV/sd/live.m3u8",
+      "extra": true,
+      "source": "Metruee/IPTV4self",
+      "feed": "metruee-cn-cn",
+      "tvg": "",
+      "title": "石狮新闻综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:梅州客家生活.cn",
+      "url": "https://livepull.hellohakka.cn/live/ch_kejiashenghuo.m3u8",
+      "extra": true,
+      "source": "Metruee/IPTV4self",
+      "feed": "metruee-cn-cn",
+      "tvg": "",
+      "title": "梅州客家生活"
+    },
+    {
+      "region": "cn",
+      "id": "local:内江综合.cn",
+      "url": "https://njzb.scnj.tv/hls_njtv_direct/1.m3u8",
+      "extra": true,
+      "source": "Metruee/IPTV4self",
+      "feed": "metruee-cn-cn",
+      "tvg": "",
+      "title": "内江综合"
+    },
+    {
+      "region": "cn",
+      "id": "local:南京文旅纪录.cn",
+      "url": "https://nklive.nbs.cn/hls/9b2005c4-046c-422f-ba45-e6adc4f4de07/index.m3u8",
+      "extra": true,
+      "source": "yuechan/Live",
+      "feed": "yuechan-cn-GNTV",
+      "tvg": "",
+      "title": "文旅纪录"
+    },
+    {
+      "region": "cn",
+      "id": "local:宁德文化旅游.cn",
+      "url": "https://live.0593tv.cn/live/d1znvar7tabf.m3u8",
+      "extra": true,
+      "source": "yuechan/Live",
+      "feed": "yuechan-cn-GNTV",
+      "tvg": "",
+      "title": "文化旅游"
+    },
+    {
+      "region": "cn",
+      "id": "local:上虞新闻综合.cn",
+      "url": "https://l.cztvcloud.com/channels/lantian/SXshangyu1/720p.m3u8",
+      "extra": true,
+      "source": "revuoeu/tv-streams",
+      "feed": "revuoeu-cn-cn",
+      "tvg": "",
+      "title": "上虞1新闻综合 (720p) [Not 24/7]"
+    },
+    {
+      "region": "cn",
+      "id": "local:上虞新商都.cn",
+      "url": "https://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8",
+      "extra": true,
+      "source": "revuoeu/tv-streams",
+      "feed": "revuoeu-cn-cn",
+      "tvg": "",
+      "title": "上虞3新商都 (720p) [Not 24/7]"
+    },
+    {
+      "region": "cn",
+      "id": "local:上虞经济文化.cn",
+      "url": "https://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8",
+      "extra": true,
+      "source": "revuoeu/tv-streams",
+      "feed": "revuoeu-cn-cn",
+      "tvg": "",
+      "title": "上虞經濟文化 (720p) [Not 24/7]"
+    },
+    {
+      "region": "cn",
+      "id": "local:农安新闻综合.cn",
+      "url": "https://stream2.jlntv.cn/naxw/sd/live.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "tvg": "",
+      "title": "农安新闻综合 [Geo-blocked]"
+    },
+    {
+      "region": "cn",
+      "id": "local:嵊州综合.cn",
+      "url": "https://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8",
+      "extra": true,
+      "source": "revuoeu/tv-streams",
+      "feed": "revuoeu-cn-cn",
+      "tvg": "",
+      "title": "嵊州综合 (720p) [Not 24/7]"
+    },
+    {
+      "region": "cn",
+      "id": "local:集安综合.cn",
+      "url": "https://stream2.jlntv.cn/ja/sd/live.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-4",
+      "tvg": "",
+      "title": "集安综合 [Geo-blocked]"
+    },
+    {
+      "region": "ca",
+      "id": "JackHanna.ca",
+      "url": "https://littonjackhannah-samsungca.amagi.tv/playlist.m3u8",
+      "extra": true,
+      "source": "MazinAlzubaidi/canada-m3u-playlist",
+      "feed": "mazinalzubaidi-ca-canada",
+      "tvg": "",
+      "title": "The Jack Hanna Channel"
+    },
+    {
+      "region": "us",
+      "id": "MeTV.us",
+      "url": "https://sr-live-weigel1.akamaized.net/out/v1/ec1a82ca1e6b438daf35445bfbec9ad8/index_5.m3u8",
+      "extra": true,
+      "source": "theflyingdutch789/iptv-verified",
+      "feed": "theflyingdutch789-us-us",
+      "tvg": "MeTV.us@SD",
+      "title": "MeTV"
+    },
+    {
+      "region": "au",
+      "id": "FUELTV.au",
+      "url": "https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8",
+      "extra": true,
+      "source": "IMAN-Py/open-tv-atlas",
+      "feed": "iman-py-au-all",
+      "tvg": "FUELTV.pt",
+      "title": "FUEL TV"
+    },
+    {
+      "region": "nz",
+      "id": "FUELTV.nz",
+      "url": "https://amg01074-fueltv-fueltvnz-samsungnz-i8ani.amagi.tv/playlist/amg01074-fueltv-fueltvnz-samsungnz/playlist.m3u8",
+      "extra": true,
+      "source": "IMAN-Py/open-tv-atlas",
+      "feed": "iman-py-nz-all",
+      "tvg": "FUELTV.pt",
+      "title": "FUEL TV"
+    },
+    {
+      "region": "us",
+      "id": "NewsmaxTV.us@SD",
+      "url": "https://nmx1ota.akamaized.net/hls/live/2107010/Live_1/3.m3u8",
+      "extra": true,
+      "source": "yuechan/Live",
+      "feed": "yuechan-us-GNTV",
+      "tvg": "",
+      "title": "NEWSMAX"
+    },
+    {
+      "region": "us",
+      "id": "OneAmericaNewsNetwork.us@SD",
+      "url": "https://oneamericanews-roku-us.amagi.tv/playlistR1080p.m3u8",
+      "extra": true,
+      "source": "yuechan/Live",
+      "feed": "yuechan-us-GNTV",
+      "tvg": "",
+      "title": "One American News"
+    },
+    {
+      "region": "us",
+      "id": "Big12Studios.us",
+      "url": "https://amg01258-raycom-amg01258c7-xumo-us-5514.playouts.now.amagi.tv/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "Big 12 Studios (1080p)"
+    },
+    {
+      "region": "us",
+      "id": "CraftsyTV.us",
+      "url": "https://linear-492.frequency.stream/dist/xumo/492/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "CraftsyTV (1080p)"
+    },
+    {
+      "region": "us",
+      "id": "FamilyFeudClassic.us",
+      "url": "https://amg00145-amg00145c3-xumo-us-3802.playouts.now.amagi.tv/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "Family Feud Classic (1080p)"
+    },
+    {
+      "region": "us",
+      "id": "PropertyAndReno.us",
+      "url": "https://linear-476.frequency.stream/dist/xumo/476/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "Property & Reno (1080p) [Geo-blocked]"
+    },
+    {
+      "region": "us",
+      "id": "RealDisasterChannel.us",
+      "url": "https://linear-475.frequency.stream/dist/xumo/475/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "Real Disaster Channel (1080p) [Geo-blocked]"
+    },
+    {
+      "region": "us",
+      "id": "RigTV.us",
+      "url": "https://buzzr-rigtv-xumo.amagi.tv/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "Rig TV (1080p)"
+    },
+    {
+      "region": "us",
+      "id": "TrueHistory.us@SD",
+      "url": "https://linear-188.frequency.stream/dist/xumo/188/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "True History Channel (720p)"
+    },
+    {
+      "region": "us",
+      "id": "UFC.us",
+      "url": "https://linear-893.frequency.stream/dist/xumo/893/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "UFC (1080p)"
+    },
+    {
+      "region": "us",
+      "id": "WildWestTV.us",
+      "url": "https://linear-799.frequency.stream/dist/xumo/799/hls/master/playlist.m3u8",
+      "extra": true,
+      "source": "iptv-org/iptv",
+      "feed": "s63-14",
+      "tvg": "",
+      "title": "Wild West TV (1080p)"
+    },
+    {
+      "region": "us",
+      "id": "ReutersTV.us@SD",
+      "url": "https://dbrb49pjoymg4.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/e7493ea5-5c1c-4d7a-a3f7-e95516048ad8/3.m3u8",
+      "extra": true,
+      "source": "yuechan/Live",
+      "feed": "yuechan-us-GNTV",
+      "tvg": "",
+      "title": "Reuters"
+    },
+    {
+      "region": "uk",
+      "id": "HistoryHit.uk@SD",
+      "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/ldsAAAAAA-timeline-samsungau/playlist.m3u8",
+      "extra": true,
+      "source": "yuechan/Live",
+      "feed": "yuechan-uk-GNTV",
+      "tvg": "",
+      "title": "History Hit"
     }
   ]
 }

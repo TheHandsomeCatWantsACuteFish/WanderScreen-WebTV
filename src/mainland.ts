@@ -1,10 +1,11 @@
-import {parse,type Channel,type Source} from './playlist'
+import {accept,parse,type Channel,type Source} from './playlist'
+import {guovinFeed,guovinStations,guovinMatch} from './guovin'
 
 export const officialId='cn-official'
 export const chinaFeeds=[
   {id:'cn-live',name:'国内地方台 · Live',url:'https://raw.githubusercontent.com/ralph2009/live/main/output/live.m3u'},
   {id:'cn-vb',name:'国内地方台 · VB',url:'https://live.zbds.top/tv/iptv4.m3u'},
-  {id:'cn-api',name:'国内地方台 · IPTV API',url:'https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u'}
+  guovinFeed
 ]
 export const isChinaFeed=(id:string)=>chinaFeeds.some(f=>f.id===id)
 const cctvPid=['600001859','600001800','600001801','600001814','600001818','600001817','600108442','600004092','600001803','600004078','600001805','600001806','600001807','600001811','600001809','600001815','600098637','600001810']
@@ -136,19 +137,55 @@ export function classify(name:string){
   if(/纪录|纪实/.test(name))return '纪录'
   return '综合'
 }
-export function parseChina(body:string){
+function domesticChannel(name:string,urls:string[]):Channel{
+  return {id:'local:'+name+'.cn',name,country:'CN',group:classify(name),urls}
+}
+
+// Several lists attach the same Ganzi stream to both stations, collapsing
+// their identities in the cross-feed URL index. Also repair cached copies.
+function matchingStation(name:string,url:string){
+  return name!=='泸县新闻综合'||!url.startsWith('https://m3u8channel.ganzitv.com/')
+}
+export function parseChina(body:string,id=''){
+  const guovin=id===guovinFeed.id
   // Filter before parsing so a dozen incompatible variants cannot crowd out a usable one.
   const text=body.split(/\r?\n/).filter(line=>line.startsWith('#')||line.trim().startsWith('https://')).join('\n')
   const channels=parse(text).flatMap(ch=>{
     if(!/频道|地方|卫视/.test(ch.group)||/港|澳|台灣|台湾|付费|购物|推广|测试|广播|音乐台/.test(ch.group+' '+ch.name))return []
     const name=ch.name.trim().replace(/^(东方卫视)4K$/,'$1')
-    const urls=ch.urls.filter(eligible)
+    const urls=ch.urls.filter(url=>eligible(url)&&matchingStation(name,url)&&(!guovin||guovinMatch(name,url)))
     if(!urls.length||!name||!/[一-龥]/.test(name))return []
-    const group=classify(name)
-    return [{id:'local:'+name+'.cn',name,country:'CN',group,urls}]
+    return [domesticChannel(name,urls)]
   })
   if(channels.length<8)throw Error('国内电视源内容不完整')
   return channels
+}
+
+// Merge only reviewed fallback lines, never the entire stale download. Mark
+// offline-only stations so they don't inflate the next refresh's shrink guard.
+function withGuovin(source:Source):Source{
+  const channels=new Map<string,Channel>()
+  for(const ch of source.channels){
+    if(ch.provider==='extra')continue
+    const urls=ch.urls.filter(url=>matchingStation(ch.name,url)&&guovinMatch(ch.name,url))
+    if(!urls.length)continue
+    const prev=channels.get(ch.name)
+    channels.set(ch.name,{...ch,urls:[...new Set([...(prev?.urls||[]),...urls])].slice(0,12)})
+  }
+  for(const {name,urls} of guovinStations){
+    const prev=channels.get(name)
+    channels.set(name,prev?{...prev,urls:[...new Set([...prev.urls,...urls])].slice(0,12)}:
+      {...domesticChannel(name,urls),provider:'extra'})
+  }
+  const reset=source.url===guovinFeed.url?{}:{updated:0,attempted:undefined,failures:0,error:undefined,via:undefined}
+  return {...source,...guovinFeed,...reset,channels:[...channels.values()]}
+}
+
+export function refreshChina(source:Source,body:string){
+  const rows=parseChina(body,source.id)
+  if(source.id!==guovinFeed.id)return accept(source,rows)
+  const previous=source.channels.filter(ch=>ch.provider!=='extra')
+  return withGuovin(accept({...source,channels:previous},rows))
 }
 
 export function includeChina(list:Source[],snapshot:Record<string,Channel[]>){
@@ -158,7 +195,15 @@ export function includeChina(list:Source[],snapshot:Record<string,Channel[]>){
   for(const feed of chinaFeeds){
     if(!result.some(s=>s.id===feed.id)) result.push({...feed,updated:0,disabled,channels:snapshot[feed.id]||[]})
   }
-  return result
+  return result.map(source=>{
+    if(source.id===guovinFeed.id)return withGuovin(source)
+    if(!isChinaFeed(source.id))return source
+    return {...source,channels:source.channels.flatMap(ch=>{
+      if(ch.name!=='泸县新闻综合')return [ch]
+      const urls=ch.urls.filter(url=>matchingStation(ch.name,url))
+      return urls.length?[{...ch,urls}]:[]
+    })}
+  })
 }
 
 export const mainlandTypes=['中央台','省级卫视','地方卫视'] as const
